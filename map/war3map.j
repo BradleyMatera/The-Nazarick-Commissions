@@ -46918,6 +46918,7 @@ function VaultReturn takes nothing returns nothing
     call VaultClose()
     if VaultInside(gg_unit_U000_0163) then
         call NzGate(gg_unit_U000_0163,LoadReal(udg_NzLedger,-14500,91),LoadReal(udg_NzLedger,-14500,92),false)
+        call SelectUnitForPlayerSingle(gg_unit_U000_0163,Player(5))
     endif
 endfunction
 function VaultGateCheck takes nothing returns nothing
@@ -47019,6 +47020,11 @@ function VaultSpawn takes integer entry, integer dest, integer side, integer siz
         endif
         if raw=='sDum' then
             call PauseUnit(u,true)
+            call CreateTextTagUnitBJ("Practice target",u,65.,10.,100.,90.,45.,0.)
+            call SetTextTagPermanent(bj_lastCreatedTextTag,false)
+            call SetTextTagLifespan(bj_lastCreatedTextTag,20.)
+            call SetTextTagFadepoint(bj_lastCreatedTextTag,16.)
+            call PingMinimapEx(GetUnitX(u),GetUnitY(u),3.,255,215,65,false)
         endif
         set n=n+1
     endloop
@@ -47543,7 +47549,7 @@ function VaultMenu takes integer page returns nothing
         call DialogSetMessage(d,"Clear all summons sent out from this room?")
         call NzButton(d,"Dismiss deployed units",9346)
     else
-        call DialogSetMessage(d,"Crucible | "+I2S(VaultGet(78))+" hits, "+I2S(VaultGet(79))+" damage")
+        call DialogSetMessage(d,"Crucible | Hits: "+I2S(VaultGet(78))+" | Damage: "+I2S(VaultGet(79)))
         call NzButton(d,"Place an enduring target",9340)
         call NzButton(d,"Restore health, mana and cooldowns",9341)
         call NzButton(d,"Reset the training floor",9342)
@@ -47571,8 +47577,14 @@ function VaultMenuClick takes nothing returns nothing
     elseif a>=9321 and a<=9323 then
         call VaultMenu(a-9320)
     elseif a==9340 then
-        call VaultSpawn(VaultGet(99)+1,0,1,1)
-        call VaultMenu(0)
+        if VaultSpawn(VaultGet(99)+1,0,1,1)>0 then
+            call VaultClose()
+            call SelectUnitForPlayerSingle(gg_unit_U000_0163,Player(5))
+            call NzSay("Practice target ready. Aim near its label. Use -lab and Trial controls to see your hits.")
+        else
+            call NzSay("No room for another target. Reset the training floor or recall deployed summons to free space.")
+            call VaultMenu(0)
+        endif
     elseif a==9341 then
         call VaultHeal()
         call VaultMenu(0)

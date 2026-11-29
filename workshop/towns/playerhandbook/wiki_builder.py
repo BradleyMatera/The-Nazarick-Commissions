@@ -60,7 +60,8 @@ def inspect_img(i,name):
 def officermoves(i):
  book=s.find(id=f'folio-{i}-1'); pg=book.summary.get_text(' ',strip=True)
  cards=book.select(':scope > article.spell')[:2]
- out=h('Try two skills yourself')+para(heroexamples[i])+steps((['Type <code>-ainz</code> to select Ainz. Type <code>-book 1</code> to put Death magic on his command card.'] if not i else [f'Type <code>-summon</code> and choose <b>{E(names[i])}</b>. Click the officer on the ground and check the name in the bottom panel.',f'Open <b>Character folio</b> and choose <b>{E(pg)}</b>. Check the first two buttons against the names below.']))
+ gate='Guardians and officers' if i<=8 else 'Pleiades' if i<=14 else 'Court and allies '+str(1+(i-15)//7)
+ out=h('Try two skills yourself')+para(heroexamples[i])+steps((['Type <code>-ainz</code> to select Ainz. Type <code>-book 1</code> to put Death magic on his command card.'] if not i else [f'Type <code>-summon</code> and choose <b>{gate}</b>, then <b>{E(names[i])}</b>. Click the officer on the ground and check the name in the bottom panel.',f'Open <b>Character folio</b> and choose <b>{E(pg)}</b>. Check the first two buttons against the names below.']))
  for c in cards:
   key=c.h5.kbd.get_text(strip=True); title=c['data-entry'];how=c.select('p')[1].get_text(' ',strip=True).split('How to use it.')[-1].strip()
   out+='<h3>'+E(title)+'</h3>'+para(E(how))+para('<b>What to watch for.</b> '+E(c.p.get_text(' ',strip=True)))+para(E(c.small.get_text(' ',strip=True))+'. '+ln(c['id'],'Read this skill’s full game card.'))
@@ -69,8 +70,8 @@ def officermoves(i):
 def notes_for(n):
  return [(li.strong.get_text(' ',strip=True),li.get_text(' ',strip=True).partition('·')[2].strip()) for li in n.find_next_sibling('ul').select('li') if li.strong]
 def registersteps(i,r,city):
- shell={1:'Reliquary',2:'Embassy',3:'Menagerie'}[r['group']]
- return steps([f'Type <code>-lab</code>. Open the <b>{shell}</b>. Use the search box or the list to find <b>{E(r["name"])}</b>.', 'Leave the destination on <b>Training floor</b>. Choose <b>Allied</b> as the side. Set the count to one, then press <b>Summon x1</b>. Click the new unit on the floor and check its name below the battlefield.'])
+ shell={1:'Court',2:'Cities',3:'Legions'}[r['group']]
+ return steps([f'Type <code>-lab</code>. In the register, click the <b>{shell}</b> tab. Use the search box or the list to find <b>{E(r["name"])}</b>.', 'Leave the destination on <b>Training floor</b>. Choose <b>Allied</b> as the side. Set the count to one, then press <b>Summon x1</b> and click <b>Close</b>. Click the new unit on the floor and check its name below the battlefield.'])
 def citymoves(i,r,hd):
  detail=hd.find_parent('details');name=r['name'];loc=detail.summary.get_text(' ',strip=True)
  out=h('Practice the two city skills')+para('To see this person at home, open <code>-cities</code>, choose <b>'+E(loc)+'</b>, and look for the resident by name. To operate a practice copy yourself, follow these steps.')+registersteps(i,r,True)
