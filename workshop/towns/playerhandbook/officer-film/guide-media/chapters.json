@@ -1,0 +1,8934 @@
+{
+ "1": {
+  "name": "Albedo",
+  "file": "officer-01.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Bodyguard's Oath"
+   ],
+   [
+    3.6,
+    "Black Wing Descent"
+   ],
+   [
+    5.4,
+    "Axe of the Overseer"
+   ],
+   [
+    7.2,
+    "Hold Behind Me"
+   ],
+   [
+    9.0,
+    "Shield Wall"
+   ],
+   [
+    10.3,
+    "Hold the Crossing"
+   ],
+   [
+    11.6,
+    "Shieldbreaker"
+   ],
+   [
+    12.9,
+    "Cover the Wounded"
+   ],
+   [
+    14.2,
+    "Take Cover"
+   ],
+   [
+    15.5,
+    "Guard Stance"
+   ],
+   [
+    16.8,
+    "Rush to Aid"
+   ],
+   [
+    18.1,
+    "Read Injuries"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Damage Transference · Deliberate"
+   ],
+   [
+    36.3,
+    "Black Wing Intercept · Deliberate"
+   ],
+   [
+    37.6,
+    "Ginnungagap Sweep · Deliberate"
+   ],
+   [
+    38.9,
+    "Hermes Trismegistus · Deliberate"
+   ],
+   [
+    40.2,
+    "Shield Wall · Deliberate"
+   ],
+   [
+    41.5,
+    "Hold the Crossing · Deliberate"
+   ],
+   [
+    42.8,
+    "Shieldbreaker · Deliberate"
+   ],
+   [
+    44.1,
+    "Cover the Wounded · Deliberate"
+   ],
+   [
+    45.4,
+    "Damage Transference · Quick"
+   ],
+   [
+    46.7,
+    "Black Wing Intercept · Quick"
+   ],
+   [
+    48.0,
+    "Ginnungagap Sweep · Quick"
+   ],
+   [
+    49.3,
+    "Hermes Trismegistus · Quick"
+   ],
+   [
+    50.6,
+    "Take Cover · Quick"
+   ],
+   [
+    51.9,
+    "Guard Stance · Quick"
+   ],
+   [
+    53.2,
+    "Rush to Aid · Quick"
+   ],
+   [
+    54.5,
+    "Read Injuries · Quick"
+   ],
+   [
+    55.8,
+    "Damage Transference"
+   ],
+   [
+    57.1,
+    "Black Wing Intercept"
+   ],
+   [
+    58.4,
+    "Ginnungagap Sweep"
+   ],
+   [
+    59.7,
+    "Hermes Trismegistus"
+   ],
+   [
+    61.0,
+    "Screen the Retreat"
+   ],
+   [
+    62.8,
+    "Sweep the Gate"
+   ],
+   [
+    64.6,
+    "Pin the Breach"
+   ],
+   [
+    66.4,
+    "Last Line"
+   ]
+  ]
+ },
+ "2": {
+  "name": "Aura Bella Fiora",
+  "file": "officer-02.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Set Fenn on the Trail"
+   ],
+   [
+    3.6,
+    "Drive the Quarry"
+   ],
+   [
+    5.4,
+    "Whip at the Mark"
+   ],
+   [
+    7.2,
+    "Beat the Cover"
+   ],
+   [
+    9.0,
+    "Pack Call"
+   ],
+   [
+    10.3,
+    "Tracker’s Bolt"
+   ],
+   [
+    11.6,
+    "Pin the Quarry"
+   ],
+   [
+    12.9,
+    "Pack Surge"
+   ],
+   [
+    14.2,
+    "Long Shot"
+   ],
+   [
+    15.5,
+    "Ranging Volley"
+   ],
+   [
+    16.8,
+    "Penetrating Shot"
+   ],
+   [
+    18.1,
+    "Anchor Target"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Fenrir Hunt · Deliberate"
+   ],
+   [
+    36.3,
+    "Whip of the Beast Tamer · Deliberate"
+   ],
+   [
+    37.6,
+    "Breath of Fear · Deliberate"
+   ],
+   [
+    38.9,
+    "Hunter’s Senses · Deliberate"
+   ],
+   [
+    40.2,
+    "Pack Call · Deliberate"
+   ],
+   [
+    41.5,
+    "Tracker’s Bolt · Deliberate"
+   ],
+   [
+    42.8,
+    "Pin the Quarry · Deliberate"
+   ],
+   [
+    44.1,
+    "Pack Surge · Deliberate"
+   ],
+   [
+    45.4,
+    "Fenrir Hunt · Quick"
+   ],
+   [
+    46.7,
+    "Whip of the Beast Tamer · Quick"
+   ],
+   [
+    48.0,
+    "Breath of Fear · Quick"
+   ],
+   [
+    49.3,
+    "Hunter’s Senses · Quick"
+   ],
+   [
+    50.6,
+    "Long Shot · Quick"
+   ],
+   [
+    51.9,
+    "Ranging Volley · Quick"
+   ],
+   [
+    53.2,
+    "Penetrating Shot · Quick"
+   ],
+   [
+    54.5,
+    "Anchor Target · Quick"
+   ],
+   [
+    55.8,
+    "Fenrir Hunt"
+   ],
+   [
+    57.1,
+    "Whip of the Beast Tamer"
+   ],
+   [
+    58.4,
+    "Breath of Fear"
+   ],
+   [
+    59.7,
+    "Hunter’s Senses"
+   ],
+   [
+    61.0,
+    "Scout the Canopy"
+   ],
+   [
+    62.8,
+    "Heel to the Handler"
+   ],
+   [
+    64.6,
+    "Scent of Dread"
+   ],
+   [
+    66.4,
+    "Loose the Hunt"
+   ]
+  ]
+ },
+ "3": {
+  "name": "Mare Bello Fiore",
+  "file": "officer-03.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Subsidence"
+   ],
+   [
+    3.6,
+    "Buried Fault"
+   ],
+   [
+    5.4,
+    "Sheltering Earth"
+   ],
+   [
+    7.2,
+    "Landslide"
+   ],
+   [
+    9.0,
+    "Stone Spire"
+   ],
+   [
+    10.3,
+    "Seismic Wake"
+   ],
+   [
+    11.6,
+    "Shelter the Line"
+   ],
+   [
+    12.9,
+    "Fault Line"
+   ],
+   [
+    14.2,
+    "Triage Circle"
+   ],
+   [
+    15.5,
+    "Restore Reserves"
+   ],
+   [
+    16.8,
+    "Cleansing Touch"
+   ],
+   [
+    18.1,
+    "Second Wind"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Earth Surge · Deliberate"
+   ],
+   [
+    36.3,
+    "Earthquake · Deliberate"
+   ],
+   [
+    37.6,
+    "Forest Shelter · Deliberate"
+   ],
+   [
+    38.9,
+    "Woodland Entanglement · Deliberate"
+   ],
+   [
+    40.2,
+    "Stone Spire · Deliberate"
+   ],
+   [
+    41.5,
+    "Seismic Wake · Deliberate"
+   ],
+   [
+    42.8,
+    "Shelter the Line · Deliberate"
+   ],
+   [
+    44.1,
+    "Fault Line · Deliberate"
+   ],
+   [
+    45.4,
+    "Earth Surge · Quick"
+   ],
+   [
+    46.7,
+    "Earthquake · Quick"
+   ],
+   [
+    48.0,
+    "Forest Shelter · Quick"
+   ],
+   [
+    49.3,
+    "Woodland Entanglement · Quick"
+   ],
+   [
+    50.6,
+    "Triage Circle · Quick"
+   ],
+   [
+    51.9,
+    "Restore Reserves · Quick"
+   ],
+   [
+    53.2,
+    "Cleansing Touch · Quick"
+   ],
+   [
+    54.5,
+    "Second Wind · Quick"
+   ],
+   [
+    55.8,
+    "Earth Surge"
+   ],
+   [
+    57.1,
+    "Earthquake"
+   ],
+   [
+    58.4,
+    "Forest Shelter"
+   ],
+   [
+    59.7,
+    "Woodland Entanglement"
+   ],
+   [
+    61.0,
+    "Screen the Entrance"
+   ],
+   [
+    62.8,
+    "Stone Snare"
+   ],
+   [
+    64.6,
+    "Break the Crust"
+   ],
+   [
+    66.4,
+    "Resting Grove"
+   ]
+  ]
+ },
+ "4": {
+  "name": "Cocytus",
+  "file": "officer-04.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Challenge a Warrior"
+   ],
+   [
+    3.6,
+    "Glacial Advance"
+   ],
+   [
+    5.4,
+    "Four Blades, One Opening"
+   ],
+   [
+    7.2,
+    "Executioner's Draw"
+   ],
+   [
+    9.0,
+    "Hoarfrost Lance"
+   ],
+   [
+    10.3,
+    "Frozen Ground"
+   ],
+   [
+    11.6,
+    "Glacier Front"
+   ],
+   [
+    12.9,
+    "Cold Sanctuary"
+   ],
+   [
+    14.2,
+    "Opening Cut"
+   ],
+   [
+    15.5,
+    "Riposte Ward"
+   ],
+   [
+    16.8,
+    "Crosscut"
+   ],
+   [
+    18.1,
+    "Finishing Thrust"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "God Slaying Emperor Blade · Deliberate"
+   ],
+   [
+    36.3,
+    "Frost Aura · Deliberate"
+   ],
+   [
+    37.6,
+    "Four-Armed Onslaught · Deliberate"
+   ],
+   [
+    38.9,
+    "Warrior’s Challenge · Deliberate"
+   ],
+   [
+    40.2,
+    "Hoarfrost Lance · Deliberate"
+   ],
+   [
+    41.5,
+    "Frozen Ground · Deliberate"
+   ],
+   [
+    42.8,
+    "Glacier Front · Deliberate"
+   ],
+   [
+    44.1,
+    "Cold Sanctuary · Deliberate"
+   ],
+   [
+    45.4,
+    "God Slaying Emperor Blade · Quick"
+   ],
+   [
+    46.7,
+    "Frost Aura · Quick"
+   ],
+   [
+    48.0,
+    "Four-Armed Onslaught · Quick"
+   ],
+   [
+    49.3,
+    "Warrior’s Challenge · Quick"
+   ],
+   [
+    50.6,
+    "Opening Cut · Quick"
+   ],
+   [
+    51.9,
+    "Riposte Ward · Quick"
+   ],
+   [
+    53.2,
+    "Crosscut · Quick"
+   ],
+   [
+    54.5,
+    "Finishing Thrust · Quick"
+   ],
+   [
+    55.8,
+    "God Slaying Emperor Blade"
+   ],
+   [
+    57.1,
+    "Frost Aura"
+   ],
+   [
+    58.4,
+    "Four-Armed Onslaught"
+   ],
+   [
+    59.7,
+    "Warrior’s Challenge"
+   ],
+   [
+    61.0,
+    "Winter Duel"
+   ],
+   [
+    62.8,
+    "Hook the Guard"
+   ],
+   [
+    64.6,
+    "Glacial Counter"
+   ],
+   [
+    66.4,
+    "Blade Beyond the Guard"
+   ]
+  ]
+ },
+ "5": {
+  "name": "Demiurge",
+  "file": "officer-05.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Kneel Before Me"
+   ],
+   [
+    3.6,
+    "Perimeter of Flame"
+   ],
+   [
+    5.4,
+    "Summon Evil Lord's Retinue"
+   ],
+   [
+    7.2,
+    "Claw of the Demon"
+   ],
+   [
+    9.0,
+    "Cinder Lance"
+   ],
+   [
+    10.3,
+    "Scorching Trail"
+   ],
+   [
+    11.6,
+    "Falling Embers"
+   ],
+   [
+    12.9,
+    "Furnace Ring"
+   ],
+   [
+    14.2,
+    "Muster Patrol"
+   ],
+   [
+    15.5,
+    "Camp Defense"
+   ],
+   [
+    16.8,
+    "Reconnaissance"
+   ],
+   [
+    18.1,
+    "Field Dressings"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Command Mantra · Deliberate"
+   ],
+   [
+    36.3,
+    "Demon Aspect Claws · Deliberate"
+   ],
+   [
+    37.6,
+    "Hellfire Wall · Deliberate"
+   ],
+   [
+    38.9,
+    "Infernal Summons · Deliberate"
+   ],
+   [
+    40.2,
+    "Cinder Lance · Deliberate"
+   ],
+   [
+    41.5,
+    "Scorching Trail · Deliberate"
+   ],
+   [
+    42.8,
+    "Falling Embers · Deliberate"
+   ],
+   [
+    44.1,
+    "Furnace Ring · Deliberate"
+   ],
+   [
+    45.4,
+    "Command Mantra · Quick"
+   ],
+   [
+    46.7,
+    "Demon Aspect Claws · Quick"
+   ],
+   [
+    48.0,
+    "Hellfire Wall · Quick"
+   ],
+   [
+    49.3,
+    "Infernal Summons · Quick"
+   ],
+   [
+    50.6,
+    "Muster Patrol · Quick"
+   ],
+   [
+    51.9,
+    "Camp Defense · Quick"
+   ],
+   [
+    53.2,
+    "Reconnaissance · Quick"
+   ],
+   [
+    54.5,
+    "Field Dressings · Quick"
+   ],
+   [
+    55.8,
+    "Command Mantra"
+   ],
+   [
+    57.1,
+    "Demon Aspect Claws"
+   ],
+   [
+    58.4,
+    "Hellfire Wall"
+   ],
+   [
+    59.7,
+    "Infernal Summons"
+   ],
+   [
+    61.0,
+    "Aspect of Wings"
+   ],
+   [
+    62.8,
+    "Aspect of Claws"
+   ],
+   [
+    64.6,
+    "Demonic Audience"
+   ],
+   [
+    66.4,
+    "Infernal Interdiction"
+   ]
+  ]
+ },
+ "6": {
+  "name": "Shalltear Bloodfallen",
+  "file": "officer-06.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Spuit Lance Lunge"
+   ],
+   [
+    3.6,
+    "Household Offering"
+   ],
+   [
+    5.4,
+    "Feed the Lance"
+   ],
+   [
+    7.2,
+    "Einherjar's Challenge"
+   ],
+   [
+    9.0,
+    "Bone Guard"
+   ],
+   [
+    10.3,
+    "Grave Chill"
+   ],
+   [
+    11.6,
+    "Steal Vitality"
+   ],
+   [
+    12.9,
+    "Death Sentence"
+   ],
+   [
+    14.2,
+    "Opening Cut"
+   ],
+   [
+    15.5,
+    "Riposte Ward"
+   ],
+   [
+    16.8,
+    "Crosscut"
+   ],
+   [
+    18.1,
+    "Finishing Thrust"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Spuit Lance · Deliberate"
+   ],
+   [
+    36.3,
+    "Einherjar · Deliberate"
+   ],
+   [
+    37.6,
+    "Negative Impact Shield · Deliberate"
+   ],
+   [
+    38.9,
+    "Purifying Javelin · Deliberate"
+   ],
+   [
+    40.2,
+    "Bone Guard · Deliberate"
+   ],
+   [
+    41.5,
+    "Grave Chill · Deliberate"
+   ],
+   [
+    42.8,
+    "Steal Vitality · Deliberate"
+   ],
+   [
+    44.1,
+    "Death Sentence · Deliberate"
+   ],
+   [
+    45.4,
+    "Spuit Lance · Quick"
+   ],
+   [
+    46.7,
+    "Einherjar · Quick"
+   ],
+   [
+    48.0,
+    "Negative Impact Shield · Quick"
+   ],
+   [
+    49.3,
+    "Purifying Javelin · Quick"
+   ],
+   [
+    50.6,
+    "Opening Cut · Quick"
+   ],
+   [
+    51.9,
+    "Riposte Ward · Quick"
+   ],
+   [
+    53.2,
+    "Crosscut · Quick"
+   ],
+   [
+    54.5,
+    "Finishing Thrust · Quick"
+   ],
+   [
+    55.8,
+    "Spuit Lance"
+   ],
+   [
+    57.1,
+    "Einherjar"
+   ],
+   [
+    58.4,
+    "Negative Impact Shield"
+   ],
+   [
+    59.7,
+    "Purifying Javelin"
+   ],
+   [
+    61.0,
+    "Vermilion Step"
+   ],
+   [
+    62.8,
+    "Blood Pool"
+   ],
+   [
+    64.6,
+    "Mist Withdrawal"
+   ],
+   [
+    66.4,
+    "Lance at the Throat"
+   ]
+  ]
+ },
+ "7": {
+  "name": "Sebas Tian",
+  "file": "officer-07.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Step Between"
+   ],
+   [
+    3.6,
+    "One-Inch Strike"
+   ],
+   [
+    5.4,
+    "Restore Circulation"
+   ],
+   [
+    7.2,
+    "Clear a Path"
+   ],
+   [
+    9.0,
+    "Palm Strike"
+   ],
+   [
+    10.3,
+    "Bone Breaker"
+   ],
+   [
+    11.6,
+    "Sweeping Kick"
+   ],
+   [
+    12.9,
+    "Finishing Blow"
+   ],
+   [
+    14.2,
+    "Take Cover"
+   ],
+   [
+    15.5,
+    "Guard Stance"
+   ],
+   [
+    16.8,
+    "Rush to Aid"
+   ],
+   [
+    18.1,
+    "Read Injuries"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Iron Fist · Deliberate"
+   ],
+   [
+    36.3,
+    "Martial Intercept · Deliberate"
+   ],
+   [
+    37.6,
+    "Pressure Point · Deliberate"
+   ],
+   [
+    38.9,
+    "Healing Ki · Deliberate"
+   ],
+   [
+    40.2,
+    "Palm Strike · Deliberate"
+   ],
+   [
+    41.5,
+    "Bone Breaker · Deliberate"
+   ],
+   [
+    42.8,
+    "Sweeping Kick · Deliberate"
+   ],
+   [
+    44.1,
+    "Finishing Blow · Deliberate"
+   ],
+   [
+    45.4,
+    "Iron Fist · Quick"
+   ],
+   [
+    46.7,
+    "Martial Intercept · Quick"
+   ],
+   [
+    48.0,
+    "Pressure Point · Quick"
+   ],
+   [
+    49.3,
+    "Healing Ki · Quick"
+   ],
+   [
+    50.6,
+    "Take Cover · Quick"
+   ],
+   [
+    51.9,
+    "Guard Stance · Quick"
+   ],
+   [
+    53.2,
+    "Rush to Aid · Quick"
+   ],
+   [
+    54.5,
+    "Read Injuries · Quick"
+   ],
+   [
+    55.8,
+    "Iron Fist"
+   ],
+   [
+    57.1,
+    "Martial Intercept"
+   ],
+   [
+    58.4,
+    "Pressure Point"
+   ],
+   [
+    59.7,
+    "Healing Ki"
+   ],
+   [
+    61.0,
+    "Assess the Injured"
+   ],
+   [
+    62.8,
+    "Carry to Shelter"
+   ],
+   [
+    64.6,
+    "Break the Encirclement"
+   ],
+   [
+    66.4,
+    "Palm Combination"
+   ]
+  ]
+ },
+ "8": {
+  "name": "Pandora's Actor",
+  "file": "officer-08.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Study a Visitor"
+   ],
+   [
+    3.6,
+    "Catalogue the Intruder"
+   ],
+   [
+    5.4,
+    "Counterfeit Salute"
+   ],
+   [
+    7.2,
+    "Call Vault Custodians"
+   ],
+   [
+    9.0,
+    "Audit"
+   ],
+   [
+    10.3,
+    "Vaultward"
+   ],
+   [
+    11.6,
+    "Borrowed Face"
+   ],
+   [
+    12.9,
+    "Secure the Passage"
+   ],
+   [
+    14.2,
+    "Misdirection"
+   ],
+   [
+    15.5,
+    "Encore"
+   ],
+   [
+    16.8,
+    "Company Rhythm"
+   ],
+   [
+    18.1,
+    "Curtain Call"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Doppelgänger Form · Deliberate"
+   ],
+   [
+    36.3,
+    "Treasury Appraisal · Deliberate"
+   ],
+   [
+    37.6,
+    "Counterfeit Presence · Deliberate"
+   ],
+   [
+    38.9,
+    "Treasury Guard · Deliberate"
+   ],
+   [
+    40.2,
+    "Audit · Deliberate"
+   ],
+   [
+    41.5,
+    "Vaultward · Deliberate"
+   ],
+   [
+    42.8,
+    "Borrowed Face · Deliberate"
+   ],
+   [
+    44.1,
+    "Secure the Passage · Deliberate"
+   ],
+   [
+    45.4,
+    "Doppelgänger Form · Quick"
+   ],
+   [
+    46.7,
+    "Treasury Appraisal · Quick"
+   ],
+   [
+    48.0,
+    "Counterfeit Presence · Quick"
+   ],
+   [
+    49.3,
+    "Treasury Guard · Quick"
+   ],
+   [
+    50.6,
+    "Misdirection · Quick"
+   ],
+   [
+    51.9,
+    "Encore · Quick"
+   ],
+   [
+    53.2,
+    "Company Rhythm · Quick"
+   ],
+   [
+    54.5,
+    "Curtain Call · Quick"
+   ],
+   [
+    55.8,
+    "Doppelgänger Form"
+   ],
+   [
+    57.1,
+    "Treasury Appraisal"
+   ],
+   [
+    58.4,
+    "Counterfeit Presence"
+   ],
+   [
+    59.7,
+    "Treasury Guard"
+   ],
+   [
+    61.0,
+    "Choose a Stand-In"
+   ],
+   [
+    62.8,
+    "Mark the Vault Door"
+   ],
+   [
+    64.6,
+    "Escort the Relic Bearer"
+   ],
+   [
+    66.4,
+    "Stage a False Exit"
+   ]
+  ]
+ },
+ "9": {
+  "name": "Yuri Alpha",
+  "file": "officer-09.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Lead with the Gauntlet"
+   ],
+   [
+    3.6,
+    "Pinning Throw"
+   ],
+   [
+    5.4,
+    "Brace the Front"
+   ],
+   [
+    7.2,
+    "Pleiades Rescue"
+   ],
+   [
+    9.0,
+    "Palm Strike"
+   ],
+   [
+    10.3,
+    "Bone Breaker"
+   ],
+   [
+    11.6,
+    "Sweeping Kick"
+   ],
+   [
+    12.9,
+    "Finishing Blow"
+   ],
+   [
+    14.2,
+    "Take Cover"
+   ],
+   [
+    15.5,
+    "Guard Stance"
+   ],
+   [
+    16.8,
+    "Rush to Aid"
+   ],
+   [
+    18.1,
+    "Read Injuries"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Iron Fist · Deliberate"
+   ],
+   [
+    36.3,
+    "Dullahan Guard · Deliberate"
+   ],
+   [
+    37.6,
+    "Shoulder Throw · Deliberate"
+   ],
+   [
+    38.9,
+    "Squad Intercept · Deliberate"
+   ],
+   [
+    40.2,
+    "Palm Strike · Deliberate"
+   ],
+   [
+    41.5,
+    "Bone Breaker · Deliberate"
+   ],
+   [
+    42.8,
+    "Sweeping Kick · Deliberate"
+   ],
+   [
+    44.1,
+    "Finishing Blow · Deliberate"
+   ],
+   [
+    45.4,
+    "Iron Fist · Quick"
+   ],
+   [
+    46.7,
+    "Dullahan Guard · Quick"
+   ],
+   [
+    48.0,
+    "Shoulder Throw · Quick"
+   ],
+   [
+    49.3,
+    "Squad Intercept · Quick"
+   ],
+   [
+    50.6,
+    "Take Cover · Quick"
+   ],
+   [
+    51.9,
+    "Guard Stance · Quick"
+   ],
+   [
+    53.2,
+    "Rush to Aid · Quick"
+   ],
+   [
+    54.5,
+    "Read Injuries · Quick"
+   ],
+   [
+    55.8,
+    "Iron Fist"
+   ],
+   [
+    57.1,
+    "Dullahan Guard"
+   ],
+   [
+    58.4,
+    "Shoulder Throw"
+   ],
+   [
+    59.7,
+    "Squad Intercept"
+   ],
+   [
+    61.0,
+    "Take Point"
+   ],
+   [
+    62.8,
+    "Break an Attacker's Rhythm"
+   ],
+   [
+    64.6,
+    "Cover a Sister"
+   ],
+   [
+    66.4,
+    "Drive the Line"
+   ]
+  ]
+ },
+ "10": {
+  "name": "Lupusregina Beta",
+  "file": "officer-10.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Watch the Village"
+   ],
+   [
+    3.6,
+    "Hidden Patrol"
+   ],
+   [
+    5.4,
+    "Guard the Designated Human"
+   ],
+   [
+    7.2,
+    "Cleric's Reprieve"
+   ],
+   [
+    9.0,
+    "Triage Circle"
+   ],
+   [
+    10.3,
+    "Restore Reserves"
+   ],
+   [
+    11.6,
+    "Cleansing Touch"
+   ],
+   [
+    12.9,
+    "Second Wind"
+   ],
+   [
+    14.2,
+    "Palm Strike"
+   ],
+   [
+    15.5,
+    "Bone Breaker"
+   ],
+   [
+    16.8,
+    "Sweeping Kick"
+   ],
+   [
+    18.1,
+    "Finishing Blow"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Healing Magic · Deliberate"
+   ],
+   [
+    36.3,
+    "Wolfskin Pursuit · Deliberate"
+   ],
+   [
+    37.6,
+    "Battle-Cleric’s Mace · Deliberate"
+   ],
+   [
+    38.9,
+    "Recovery Magic · Deliberate"
+   ],
+   [
+    40.2,
+    "Triage Circle · Deliberate"
+   ],
+   [
+    41.5,
+    "Restore Reserves · Deliberate"
+   ],
+   [
+    42.8,
+    "Cleansing Touch · Deliberate"
+   ],
+   [
+    44.1,
+    "Second Wind · Deliberate"
+   ],
+   [
+    45.4,
+    "Healing Magic · Quick"
+   ],
+   [
+    46.7,
+    "Wolfskin Pursuit · Quick"
+   ],
+   [
+    48.0,
+    "Battle-Cleric’s Mace · Quick"
+   ],
+   [
+    49.3,
+    "Recovery Magic · Quick"
+   ],
+   [
+    50.6,
+    "Palm Strike · Quick"
+   ],
+   [
+    51.9,
+    "Bone Breaker · Quick"
+   ],
+   [
+    53.2,
+    "Sweeping Kick · Quick"
+   ],
+   [
+    54.5,
+    "Finishing Blow · Quick"
+   ],
+   [
+    55.8,
+    "Healing Magic"
+   ],
+   [
+    57.1,
+    "Wolfskin Pursuit"
+   ],
+   [
+    58.4,
+    "Battle-Cleric’s Mace"
+   ],
+   [
+    59.7,
+    "Recovery Magic"
+   ],
+   [
+    61.0,
+    "Silent Approach"
+   ],
+   [
+    62.8,
+    "Reassure the Village"
+   ],
+   [
+    64.6,
+    "Field Restoration"
+   ],
+   [
+    66.4,
+    "Cleric's Counterblow"
+   ]
+  ]
+ },
+ "11": {
+  "name": "Narberal Gamma",
+  "file": "officer-11.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Range the Conductor"
+   ],
+   [
+    3.6,
+    "Dragon Lightning"
+   ],
+   [
+    5.4,
+    "Twin Discharge"
+   ],
+   [
+    7.2,
+    "Focused Thunderbolt"
+   ],
+   [
+    9.0,
+    "Storm Fork"
+   ],
+   [
+    10.3,
+    "Wind Step"
+   ],
+   [
+    11.6,
+    "Thunderhead"
+   ],
+   [
+    12.9,
+    "Gale Funnel"
+   ],
+   [
+    14.2,
+    "Arcane Missile"
+   ],
+   [
+    15.5,
+    "Twin Echo"
+   ],
+   [
+    16.8,
+    "Mana Spring"
+   ],
+   [
+    18.1,
+    "Sever the Weave"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Twin Maximize Magic Chain Dragon Lightning · Deliberate"
+   ],
+   [
+    36.3,
+    "Lightning · Deliberate"
+   ],
+   [
+    37.6,
+    "Electrosphere · Deliberate"
+   ],
+   [
+    38.9,
+    "Invisibility · Deliberate"
+   ],
+   [
+    40.2,
+    "Storm Fork · Deliberate"
+   ],
+   [
+    41.5,
+    "Wind Step · Deliberate"
+   ],
+   [
+    42.8,
+    "Thunderhead · Deliberate"
+   ],
+   [
+    44.1,
+    "Gale Funnel · Deliberate"
+   ],
+   [
+    45.4,
+    "Twin Maximize Magic Chain Dragon Lightning · Quick"
+   ],
+   [
+    46.7,
+    "Lightning · Quick"
+   ],
+   [
+    48.0,
+    "Electrosphere · Quick"
+   ],
+   [
+    49.3,
+    "Invisibility · Quick"
+   ],
+   [
+    50.6,
+    "Arcane Missile · Quick"
+   ],
+   [
+    51.9,
+    "Twin Echo · Quick"
+   ],
+   [
+    53.2,
+    "Mana Spring · Quick"
+   ],
+   [
+    54.5,
+    "Sever the Weave · Quick"
+   ],
+   [
+    55.8,
+    "Twin Maximize Magic Chain Dragon Lightning"
+   ],
+   [
+    57.1,
+    "Lightning"
+   ],
+   [
+    58.4,
+    "Electrosphere"
+   ],
+   [
+    59.7,
+    "Invisibility"
+   ],
+   [
+    61.0,
+    "Nabe's Disguise"
+   ],
+   [
+    62.8,
+    "Trace a Magical Presence"
+   ],
+   [
+    64.6,
+    "Flood the Conductor"
+   ],
+   [
+    66.4,
+    "Electrosphere Burst"
+   ]
+  ]
+ },
+ "12": {
+  "name": "CZ2128 Delta",
+  "file": "officer-12.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Designate Target"
+   ],
+   [
+    3.6,
+    "Single Precision Round"
+   ],
+   [
+    5.4,
+    "Three-Round Burst"
+   ],
+   [
+    7.2,
+    "Camouflaged Firing Position"
+   ],
+   [
+    9.0,
+    "Long Shot"
+   ],
+   [
+    10.3,
+    "Ranging Volley"
+   ],
+   [
+    11.6,
+    "Penetrating Shot"
+   ],
+   [
+    12.9,
+    "Anchor Target"
+   ],
+   [
+    14.2,
+    "Raking Burst"
+   ],
+   [
+    15.5,
+    "Full Auto"
+   ],
+   [
+    16.8,
+    "Spotter"
+   ],
+   [
+    18.1,
+    "Heavy Round"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Spellgun Snipe · Deliberate"
+   ],
+   [
+    36.3,
+    "Spellgun Burst · Deliberate"
+   ],
+   [
+    37.6,
+    "Optical Camouflage · Deliberate"
+   ],
+   [
+    38.9,
+    "Suppressing Fire · Deliberate"
+   ],
+   [
+    40.2,
+    "Long Shot · Deliberate"
+   ],
+   [
+    41.5,
+    "Ranging Volley · Deliberate"
+   ],
+   [
+    42.8,
+    "Penetrating Shot · Deliberate"
+   ],
+   [
+    44.1,
+    "Anchor Target · Deliberate"
+   ],
+   [
+    45.4,
+    "Spellgun Snipe · Quick"
+   ],
+   [
+    46.7,
+    "Spellgun Burst · Quick"
+   ],
+   [
+    48.0,
+    "Optical Camouflage · Quick"
+   ],
+   [
+    49.3,
+    "Suppressing Fire · Quick"
+   ],
+   [
+    50.6,
+    "Raking Burst · Quick"
+   ],
+   [
+    51.9,
+    "Full Auto · Quick"
+   ],
+   [
+    53.2,
+    "Spotter · Quick"
+   ],
+   [
+    54.5,
+    "Heavy Round · Quick"
+   ],
+   [
+    55.8,
+    "Spellgun Snipe"
+   ],
+   [
+    57.1,
+    "Spellgun Burst"
+   ],
+   [
+    58.4,
+    "Optical Camouflage"
+   ],
+   [
+    59.7,
+    "Suppressing Fire"
+   ],
+   [
+    61.0,
+    "Survey the Position"
+   ],
+   [
+    62.8,
+    "Withdraw to Cover"
+   ],
+   [
+    64.6,
+    "Pinning Round"
+   ],
+   [
+    66.4,
+    "Walking Suppression"
+   ]
+  ]
+ },
+ "13": {
+  "name": "Solution Epsilon",
+  "file": "officer-13.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Draw the Victim Close"
+   ],
+   [
+    3.6,
+    "Envelop"
+   ],
+   [
+    5.4,
+    "Digest Prey"
+   ],
+   [
+    7.2,
+    "Liquid Escape"
+   ],
+   [
+    9.0,
+    "Solvent Splash"
+   ],
+   [
+    10.3,
+    "Etch Armor"
+   ],
+   [
+    11.6,
+    "Corrosive Spit"
+   ],
+   [
+    12.9,
+    "Consume"
+   ],
+   [
+    14.2,
+    "Survey Mark"
+   ],
+   [
+    15.5,
+    "Concealment"
+   ],
+   [
+    16.8,
+    "Intercept"
+   ],
+   [
+    18.1,
+    "Tail Suspect"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Absorb Prey · Deliberate"
+   ],
+   [
+    36.3,
+    "Acid Digestion · Deliberate"
+   ],
+   [
+    37.6,
+    "Slime Body · Deliberate"
+   ],
+   [
+    38.9,
+    "Acid Spray · Deliberate"
+   ],
+   [
+    40.2,
+    "Solvent Splash · Deliberate"
+   ],
+   [
+    41.5,
+    "Etch Armor · Deliberate"
+   ],
+   [
+    42.8,
+    "Corrosive Spit · Deliberate"
+   ],
+   [
+    44.1,
+    "Consume · Deliberate"
+   ],
+   [
+    45.4,
+    "Absorb Prey · Quick"
+   ],
+   [
+    46.7,
+    "Acid Digestion · Quick"
+   ],
+   [
+    48.0,
+    "Slime Body · Quick"
+   ],
+   [
+    49.3,
+    "Acid Spray · Quick"
+   ],
+   [
+    50.6,
+    "Survey Mark · Quick"
+   ],
+   [
+    51.9,
+    "Concealment · Quick"
+   ],
+   [
+    53.2,
+    "Intercept · Quick"
+   ],
+   [
+    54.5,
+    "Tail Suspect · Quick"
+   ],
+   [
+    55.8,
+    "Absorb Prey"
+   ],
+   [
+    57.1,
+    "Acid Digestion"
+   ],
+   [
+    58.4,
+    "Slime Body"
+   ],
+   [
+    59.7,
+    "Acid Spray"
+   ],
+   [
+    61.0,
+    "Study the Mark"
+   ],
+   [
+    62.8,
+    "Dissolve the Evidence"
+   ],
+   [
+    64.6,
+    "Acid Reservoir"
+   ],
+   [
+    66.4,
+    "Escape Along the Alley"
+   ]
+  ]
+ },
+ "14": {
+  "name": "Entoma Vasilissa Zeta",
+  "file": "officer-14.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Bullet-Bug Salvo"
+   ],
+   [
+    3.6,
+    "Blade-Bug Riposte"
+   ],
+   [
+    5.4,
+    "Shield-Bug Carapace"
+   ],
+   [
+    7.2,
+    "Talisman Web"
+   ],
+   [
+    9.0,
+    "Brood Call"
+   ],
+   [
+    10.3,
+    "Venom Bite"
+   ],
+   [
+    11.6,
+    "Chitin Carapace"
+   ],
+   [
+    12.9,
+    "Swarm Collapse"
+   ],
+   [
+    14.2,
+    "Binding Thread"
+   ],
+   [
+    15.5,
+    "Insect Screen"
+   ],
+   [
+    16.8,
+    "Barbed Filament"
+   ],
+   [
+    18.1,
+    "Web Watch"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Bullet Bug · Deliberate"
+   ],
+   [
+    36.3,
+    "Blade Bug · Deliberate"
+   ],
+   [
+    37.6,
+    "Shield Bug · Deliberate"
+   ],
+   [
+    38.9,
+    "Spider Talisman · Deliberate"
+   ],
+   [
+    40.2,
+    "Brood Call · Deliberate"
+   ],
+   [
+    41.5,
+    "Venom Bite · Deliberate"
+   ],
+   [
+    42.8,
+    "Chitin Carapace · Deliberate"
+   ],
+   [
+    44.1,
+    "Swarm Collapse · Deliberate"
+   ],
+   [
+    45.4,
+    "Bullet Bug · Quick"
+   ],
+   [
+    46.7,
+    "Blade Bug · Quick"
+   ],
+   [
+    48.0,
+    "Shield Bug · Quick"
+   ],
+   [
+    49.3,
+    "Spider Talisman · Quick"
+   ],
+   [
+    50.6,
+    "Binding Thread · Quick"
+   ],
+   [
+    51.9,
+    "Insect Screen · Quick"
+   ],
+   [
+    53.2,
+    "Barbed Filament · Quick"
+   ],
+   [
+    54.5,
+    "Web Watch · Quick"
+   ],
+   [
+    55.8,
+    "Bullet Bug"
+   ],
+   [
+    57.1,
+    "Blade Bug"
+   ],
+   [
+    58.4,
+    "Shield Bug"
+   ],
+   [
+    59.7,
+    "Spider Talisman"
+   ],
+   [
+    61.0,
+    "Launch a Scout Bug"
+   ],
+   [
+    62.8,
+    "Barbed Thread"
+   ],
+   [
+    64.6,
+    "Brood on the Flank"
+   ],
+   [
+    66.4,
+    "Crushing Mandibles"
+   ]
+  ]
+ },
+ "15": {
+  "name": "Victim",
+  "file": "officer-15.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Float to the Breach"
+   ],
+   [
+    3.6,
+    "Mark the Sacrifice"
+   ],
+   [
+    5.4,
+    "Stay the Advance"
+   ],
+   [
+    7.2,
+    "Offer This Life"
+   ],
+   [
+    9.0,
+    "Triage Circle"
+   ],
+   [
+    10.3,
+    "Restore Reserves"
+   ],
+   [
+    11.6,
+    "Cleansing Touch"
+   ],
+   [
+    12.9,
+    "Second Wind"
+   ],
+   [
+    14.2,
+    "Take Cover"
+   ],
+   [
+    15.5,
+    "Guard Stance"
+   ],
+   [
+    16.8,
+    "Rush to Aid"
+   ],
+   [
+    18.1,
+    "Read Injuries"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Martyr’s Seal · Deliberate"
+   ],
+   [
+    36.3,
+    "Last Benediction · Deliberate"
+   ],
+   [
+    37.6,
+    "Halo of Mercy · Deliberate"
+   ],
+   [
+    38.9,
+    "Watch the Eighth · Deliberate"
+   ],
+   [
+    40.2,
+    "Triage Circle · Deliberate"
+   ],
+   [
+    41.5,
+    "Restore Reserves · Deliberate"
+   ],
+   [
+    42.8,
+    "Cleansing Touch · Deliberate"
+   ],
+   [
+    44.1,
+    "Second Wind · Deliberate"
+   ],
+   [
+    45.4,
+    "Martyr’s Seal · Quick"
+   ],
+   [
+    46.7,
+    "Last Benediction · Quick"
+   ],
+   [
+    48.0,
+    "Halo of Mercy · Quick"
+   ],
+   [
+    49.3,
+    "Watch the Eighth · Quick"
+   ],
+   [
+    50.6,
+    "Take Cover · Quick"
+   ],
+   [
+    51.9,
+    "Guard Stance · Quick"
+   ],
+   [
+    53.2,
+    "Rush to Aid · Quick"
+   ],
+   [
+    54.5,
+    "Read Injuries · Quick"
+   ],
+   [
+    55.8,
+    "Martyr’s Seal"
+   ],
+   [
+    57.1,
+    "Last Benediction"
+   ],
+   [
+    58.4,
+    "Halo of Mercy"
+   ],
+   [
+    59.7,
+    "Watch the Eighth"
+   ],
+   [
+    61.0,
+    "Designate the Passage"
+   ],
+   [
+    62.8,
+    "Gather the Defenders"
+   ],
+   [
+    64.6,
+    "Fragile Advance"
+   ],
+   [
+    66.4,
+    "Deathwatch"
+   ]
+  ]
+ },
+ "16": {
+  "name": "Gargantua",
+  "file": "officer-16.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Lift and Hurl"
+   ],
+   [
+    3.6,
+    "Tread of Stone"
+   ],
+   [
+    5.4,
+    "Braced Frame"
+   ],
+   [
+    7.2,
+    "Break the Formation"
+   ],
+   [
+    9.0,
+    "Shield Wall"
+   ],
+   [
+    10.3,
+    "Hold the Crossing"
+   ],
+   [
+    11.6,
+    "Shieldbreaker"
+   ],
+   [
+    12.9,
+    "Cover the Wounded"
+   ],
+   [
+    14.2,
+    "Opening Cut"
+   ],
+   [
+    15.5,
+    "Riposte Ward"
+   ],
+   [
+    16.8,
+    "Crosscut"
+   ],
+   [
+    18.1,
+    "Finishing Thrust"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Siege Fist · Deliberate"
+   ],
+   [
+    36.3,
+    "Thrown Monolith · Deliberate"
+   ],
+   [
+    37.6,
+    "Stone Rampart · Deliberate"
+   ],
+   [
+    38.9,
+    "Fortress Breaker · Deliberate"
+   ],
+   [
+    40.2,
+    "Shield Wall · Deliberate"
+   ],
+   [
+    41.5,
+    "Hold the Crossing · Deliberate"
+   ],
+   [
+    42.8,
+    "Shieldbreaker · Deliberate"
+   ],
+   [
+    44.1,
+    "Cover the Wounded · Deliberate"
+   ],
+   [
+    45.4,
+    "Siege Fist · Quick"
+   ],
+   [
+    46.7,
+    "Thrown Monolith · Quick"
+   ],
+   [
+    48.0,
+    "Stone Rampart · Quick"
+   ],
+   [
+    49.3,
+    "Fortress Breaker · Quick"
+   ],
+   [
+    50.6,
+    "Opening Cut · Quick"
+   ],
+   [
+    51.9,
+    "Riposte Ward · Quick"
+   ],
+   [
+    53.2,
+    "Crosscut · Quick"
+   ],
+   [
+    54.5,
+    "Finishing Thrust · Quick"
+   ],
+   [
+    55.8,
+    "Siege Fist"
+   ],
+   [
+    57.1,
+    "Thrown Monolith"
+   ],
+   [
+    58.4,
+    "Stone Rampart"
+   ],
+   [
+    59.7,
+    "Fortress Breaker"
+   ],
+   [
+    61.0,
+    "Survey the Foundation"
+   ],
+   [
+    62.8,
+    "Plant the Feet"
+   ],
+   [
+    64.6,
+    "Rift on Impact"
+   ],
+   [
+    66.4,
+    "Second Monolith"
+   ]
+  ]
+ },
+ "17": {
+  "name": "Aureole Omega",
+  "file": "officer-17.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Mark the Shrine"
+   ],
+   [
+    3.6,
+    "Summon the Guard"
+   ],
+   [
+    5.4,
+    "Bless the Formation"
+   ],
+   [
+    7.2,
+    "Sanctuary Offering"
+   ],
+   [
+    9.0,
+    "Triage Circle"
+   ],
+   [
+    10.3,
+    "Restore Reserves"
+   ],
+   [
+    11.6,
+    "Cleansing Touch"
+   ],
+   [
+    12.9,
+    "Second Wind"
+   ],
+   [
+    14.2,
+    "Take Cover"
+   ],
+   [
+    15.5,
+    "Guard Stance"
+   ],
+   [
+    16.8,
+    "Rush to Aid"
+   ],
+   [
+    18.1,
+    "Read Injuries"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Cherry Blossom Ward · Deliberate"
+   ],
+   [
+    36.3,
+    "Shrine Offering · Deliberate"
+   ],
+   [
+    37.6,
+    "Sanctuary Passage · Deliberate"
+   ],
+   [
+    38.9,
+    "Sacred Thread · Deliberate"
+   ],
+   [
+    40.2,
+    "Triage Circle · Deliberate"
+   ],
+   [
+    41.5,
+    "Restore Reserves · Deliberate"
+   ],
+   [
+    42.8,
+    "Cleansing Touch · Deliberate"
+   ],
+   [
+    44.1,
+    "Second Wind · Deliberate"
+   ],
+   [
+    45.4,
+    "Cherry Blossom Ward · Quick"
+   ],
+   [
+    46.7,
+    "Shrine Offering · Quick"
+   ],
+   [
+    48.0,
+    "Sanctuary Passage · Quick"
+   ],
+   [
+    49.3,
+    "Sacred Thread · Quick"
+   ],
+   [
+    50.6,
+    "Take Cover · Quick"
+   ],
+   [
+    51.9,
+    "Guard Stance · Quick"
+   ],
+   [
+    53.2,
+    "Rush to Aid · Quick"
+   ],
+   [
+    54.5,
+    "Read Injuries · Quick"
+   ],
+   [
+    55.8,
+    "Cherry Blossom Ward"
+   ],
+   [
+    57.1,
+    "Shrine Offering"
+   ],
+   [
+    58.4,
+    "Sanctuary Passage"
+   ],
+   [
+    59.7,
+    "Sacred Thread"
+   ],
+   [
+    61.0,
+    "Sacred Ground"
+   ],
+   [
+    62.8,
+    "Shelter an Attendant"
+   ],
+   [
+    64.6,
+    "Prepare a Procession"
+   ],
+   [
+    66.4,
+    "Blessed Arrival"
+   ]
+  ]
+ },
+ "18": {
+  "name": "Nigredo",
+  "file": "officer-18.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Locate the Missing"
+   ],
+   [
+    3.6,
+    "Read the Trace"
+   ],
+   [
+    5.4,
+    "Cradle Ward"
+   ],
+   [
+    7.2,
+    "Follow the Thread"
+   ],
+   [
+    9.0,
+    "Read Vital Signs"
+   ],
+   [
+    10.3,
+    "Watchtower Beacon"
+   ],
+   [
+    11.6,
+    "Break Enchantment"
+   ],
+   [
+    12.9,
+    "Return Route"
+   ],
+   [
+    14.2,
+    "Arcane Missile"
+   ],
+   [
+    15.5,
+    "Twin Echo"
+   ],
+   [
+    16.8,
+    "Mana Spring"
+   ],
+   [
+    18.1,
+    "Sever the Weave"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Cradle Vision · Deliberate"
+   ],
+   [
+    36.3,
+    "Sister’s Warning · Deliberate"
+   ],
+   [
+    37.6,
+    "Unmask Intent · Deliberate"
+   ],
+   [
+    38.9,
+    "Red Thread · Deliberate"
+   ],
+   [
+    40.2,
+    "Read Vital Signs · Deliberate"
+   ],
+   [
+    41.5,
+    "Watchtower Beacon · Deliberate"
+   ],
+   [
+    42.8,
+    "Break Enchantment · Deliberate"
+   ],
+   [
+    44.1,
+    "Return Route · Deliberate"
+   ],
+   [
+    45.4,
+    "Cradle Vision · Quick"
+   ],
+   [
+    46.7,
+    "Sister’s Warning · Quick"
+   ],
+   [
+    48.0,
+    "Unmask Intent · Quick"
+   ],
+   [
+    49.3,
+    "Red Thread · Quick"
+   ],
+   [
+    50.6,
+    "Arcane Missile · Quick"
+   ],
+   [
+    51.9,
+    "Twin Echo · Quick"
+   ],
+   [
+    53.2,
+    "Mana Spring · Quick"
+   ],
+   [
+    54.5,
+    "Sever the Weave · Quick"
+   ],
+   [
+    55.8,
+    "Cradle Vision"
+   ],
+   [
+    57.1,
+    "Sister’s Warning"
+   ],
+   [
+    58.4,
+    "Unmask Intent"
+   ],
+   [
+    59.7,
+    "Red Thread"
+   ],
+   [
+    61.0,
+    "Station a Lookout"
+   ],
+   [
+    62.8,
+    "Locate a Witness"
+   ],
+   [
+    64.6,
+    "Hide a Refugee"
+   ],
+   [
+    66.4,
+    "Ward the Cradle"
+   ]
+  ]
+ },
+ "19": {
+  "name": "Pestonya Shortcake Wanko",
+  "file": "officer-19.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Take the Wounded In"
+   ],
+   [
+    3.6,
+    "Prioritize the Wounded"
+   ],
+   [
+    5.4,
+    "Clear the Affliction"
+   ],
+   [
+    7.2,
+    "Mercy Station"
+   ],
+   [
+    9.0,
+    "Triage Circle"
+   ],
+   [
+    10.3,
+    "Restore Reserves"
+   ],
+   [
+    11.6,
+    "Cleansing Touch"
+   ],
+   [
+    12.9,
+    "Second Wind"
+   ],
+   [
+    14.2,
+    "Prepare Stores"
+   ],
+   [
+    15.5,
+    "Tend Wounds"
+   ],
+   [
+    16.8,
+    "Market Errand"
+   ],
+   [
+    18.1,
+    "Send Provisions"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Household Grace · Deliberate"
+   ],
+   [
+    36.3,
+    "Sanctuary Kitchen · Deliberate"
+   ],
+   [
+    37.6,
+    "Protect the Innocent · Deliberate"
+   ],
+   [
+    38.9,
+    "Dogged Rescue · Deliberate"
+   ],
+   [
+    40.2,
+    "Triage Circle · Deliberate"
+   ],
+   [
+    41.5,
+    "Restore Reserves · Deliberate"
+   ],
+   [
+    42.8,
+    "Cleansing Touch · Deliberate"
+   ],
+   [
+    44.1,
+    "Second Wind · Deliberate"
+   ],
+   [
+    45.4,
+    "Household Grace · Quick"
+   ],
+   [
+    46.7,
+    "Sanctuary Kitchen · Quick"
+   ],
+   [
+    48.0,
+    "Protect the Innocent · Quick"
+   ],
+   [
+    49.3,
+    "Dogged Rescue · Quick"
+   ],
+   [
+    50.6,
+    "Prepare Stores · Quick"
+   ],
+   [
+    51.9,
+    "Tend Wounds · Quick"
+   ],
+   [
+    53.2,
+    "Market Errand · Quick"
+   ],
+   [
+    54.5,
+    "Send Provisions · Quick"
+   ],
+   [
+    55.8,
+    "Household Grace"
+   ],
+   [
+    57.1,
+    "Sanctuary Kitchen"
+   ],
+   [
+    58.4,
+    "Protect the Innocent"
+   ],
+   [
+    59.7,
+    "Dogged Rescue"
+   ],
+   [
+    61.0,
+    "Prepare the Ward"
+   ],
+   [
+    62.8,
+    "Transfer a Patient"
+   ],
+   [
+    64.6,
+    "Remove a Curse"
+   ],
+   [
+    66.4,
+    "Night Rounds"
+   ]
+  ]
+ },
+ "20": {
+  "name": "Eclair Ecleir Eicler",
+  "file": "officer-20.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Inspect the Hall"
+   ],
+   [
+    3.6,
+    "Open the Guest Room"
+   ],
+   [
+    5.4,
+    "Show a Guest In"
+   ],
+   [
+    7.2,
+    "Refresh the Reception"
+   ],
+   [
+    9.0,
+    "Prepare Stores"
+   ],
+   [
+    10.3,
+    "Tend Wounds"
+   ],
+   [
+    11.6,
+    "Market Errand"
+   ],
+   [
+    12.9,
+    "Send Provisions"
+   ],
+   [
+    14.2,
+    "Find the Wounded"
+   ],
+   [
+    15.5,
+    "Escort Home"
+   ],
+   [
+    16.8,
+    "Distribute Rations"
+   ],
+   [
+    18.1,
+    "Council News"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Perfect Reception · Deliberate"
+   ],
+   [
+    36.3,
+    "Clean Passage · Deliberate"
+   ],
+   [
+    37.6,
+    "Service Bell · Deliberate"
+   ],
+   [
+    38.9,
+    "Polished Silver · Deliberate"
+   ],
+   [
+    40.2,
+    "Prepare Stores · Deliberate"
+   ],
+   [
+    41.5,
+    "Tend Wounds · Deliberate"
+   ],
+   [
+    42.8,
+    "Market Errand · Deliberate"
+   ],
+   [
+    44.1,
+    "Send Provisions · Deliberate"
+   ],
+   [
+    45.4,
+    "Perfect Reception · Quick"
+   ],
+   [
+    46.7,
+    "Clean Passage · Quick"
+   ],
+   [
+    48.0,
+    "Service Bell · Quick"
+   ],
+   [
+    49.3,
+    "Polished Silver · Quick"
+   ],
+   [
+    50.6,
+    "Find the Wounded · Quick"
+   ],
+   [
+    51.9,
+    "Escort Home · Quick"
+   ],
+   [
+    53.2,
+    "Distribute Rations · Quick"
+   ],
+   [
+    54.5,
+    "Council News · Quick"
+   ],
+   [
+    55.8,
+    "Perfect Reception"
+   ],
+   [
+    57.1,
+    "Clean Passage"
+   ],
+   [
+    58.4,
+    "Service Bell"
+   ],
+   [
+    59.7,
+    "Polished Silver"
+   ],
+   [
+    61.0,
+    "Inspect the Threshold"
+   ],
+   [
+    62.8,
+    "Usher in the Staff"
+   ],
+   [
+    64.6,
+    "Serve Warm Towels"
+   ],
+   [
+    66.4,
+    "Arrange the Pantry"
+   ]
+  ]
+ },
+ "21": {
+  "name": "Neuronist Painkill",
+  "file": "officer-21.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Examine the Subject"
+   ],
+   [
+    3.6,
+    "Fix the Subject in Place"
+   ],
+   [
+    5.4,
+    "Pressure Needle"
+   ],
+   [
+    7.2,
+    "Observe the Response"
+   ],
+   [
+    9.0,
+    "Solvent Splash"
+   ],
+   [
+    10.3,
+    "Etch Armor"
+   ],
+   [
+    11.6,
+    "Corrosive Spit"
+   ],
+   [
+    12.9,
+    "Consume"
+   ],
+   [
+    14.2,
+    "Survey Mark"
+   ],
+   [
+    15.5,
+    "Concealment"
+   ],
+   [
+    16.8,
+    "Intercept"
+   ],
+   [
+    18.1,
+    "Tail Suspect"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Truth Needle · Deliberate"
+   ],
+   [
+    36.3,
+    "Nerve Lock · Deliberate"
+   ],
+   [
+    37.6,
+    "Vital Examination · Deliberate"
+   ],
+   [
+    38.9,
+    "Essence Sample · Deliberate"
+   ],
+   [
+    40.2,
+    "Solvent Splash · Deliberate"
+   ],
+   [
+    41.5,
+    "Etch Armor · Deliberate"
+   ],
+   [
+    42.8,
+    "Corrosive Spit · Deliberate"
+   ],
+   [
+    44.1,
+    "Consume · Deliberate"
+   ],
+   [
+    45.4,
+    "Truth Needle · Quick"
+   ],
+   [
+    46.7,
+    "Nerve Lock · Quick"
+   ],
+   [
+    48.0,
+    "Vital Examination · Quick"
+   ],
+   [
+    49.3,
+    "Essence Sample · Quick"
+   ],
+   [
+    50.6,
+    "Survey Mark · Quick"
+   ],
+   [
+    51.9,
+    "Concealment · Quick"
+   ],
+   [
+    53.2,
+    "Intercept · Quick"
+   ],
+   [
+    54.5,
+    "Tail Suspect · Quick"
+   ],
+   [
+    55.8,
+    "Truth Needle"
+   ],
+   [
+    57.1,
+    "Nerve Lock"
+   ],
+   [
+    58.4,
+    "Vital Examination"
+   ],
+   [
+    59.7,
+    "Essence Sample"
+   ],
+   [
+    61.0,
+    "Prepare the Table"
+   ],
+   [
+    62.8,
+    "Read the Response"
+   ],
+   [
+    64.6,
+    "Restrain the Subject"
+   ],
+   [
+    66.4,
+    "Repeat the Examination"
+   ]
+  ]
+ },
+ "22": {
+  "name": "Kyouhukou",
+  "file": "officer-22.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Open the Capsule"
+   ],
+   [
+    3.6,
+    "Swarm the Exit"
+   ],
+   [
+    5.4,
+    "Lock the Chamber"
+   ],
+   [
+    7.2,
+    "Second Brood"
+   ],
+   [
+    9.0,
+    "Brood Call"
+   ],
+   [
+    10.3,
+    "Venom Bite"
+   ],
+   [
+    11.6,
+    "Chitin Carapace"
+   ],
+   [
+    12.9,
+    "Swarm Collapse"
+   ],
+   [
+    14.2,
+    "Binding Thread"
+   ],
+   [
+    15.5,
+    "Insect Screen"
+   ],
+   [
+    16.8,
+    "Barbed Filament"
+   ],
+   [
+    18.1,
+    "Web Watch"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Royal Brood · Deliberate"
+   ],
+   [
+    36.3,
+    "Black Tide · Deliberate"
+   ],
+   [
+    37.6,
+    "Carapace Court · Deliberate"
+   ],
+   [
+    38.9,
+    "Underfloor Passage · Deliberate"
+   ],
+   [
+    40.2,
+    "Brood Call · Deliberate"
+   ],
+   [
+    41.5,
+    "Venom Bite · Deliberate"
+   ],
+   [
+    42.8,
+    "Chitin Carapace · Deliberate"
+   ],
+   [
+    44.1,
+    "Swarm Collapse · Deliberate"
+   ],
+   [
+    45.4,
+    "Royal Brood · Quick"
+   ],
+   [
+    46.7,
+    "Black Tide · Quick"
+   ],
+   [
+    48.0,
+    "Carapace Court · Quick"
+   ],
+   [
+    49.3,
+    "Underfloor Passage · Quick"
+   ],
+   [
+    50.6,
+    "Binding Thread · Quick"
+   ],
+   [
+    51.9,
+    "Insect Screen · Quick"
+   ],
+   [
+    53.2,
+    "Barbed Filament · Quick"
+   ],
+   [
+    54.5,
+    "Web Watch · Quick"
+   ],
+   [
+    55.8,
+    "Royal Brood"
+   ],
+   [
+    57.1,
+    "Black Tide"
+   ],
+   [
+    58.4,
+    "Carapace Court"
+   ],
+   [
+    59.7,
+    "Underfloor Passage"
+   ],
+   [
+    61.0,
+    "Send Foragers"
+   ],
+   [
+    62.8,
+    "Guard the Royal Chamber"
+   ],
+   [
+    64.6,
+    "Drown the Threshold"
+   ],
+   [
+    66.4,
+    "Feast of the Colony"
+   ]
+  ]
+ },
+ "23": {
+  "name": "Guren",
+  "file": "officer-23.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Pool of Magma"
+   ],
+   [
+    3.6,
+    "Lava Undertow"
+   ],
+   [
+    5.4,
+    "Burst the Crust"
+   ],
+   [
+    7.2,
+    "Harden the Surface"
+   ],
+   [
+    9.0,
+    "Cinder Lance"
+   ],
+   [
+    10.3,
+    "Scorching Trail"
+   ],
+   [
+    11.6,
+    "Falling Embers"
+   ],
+   [
+    12.9,
+    "Furnace Ring"
+   ],
+   [
+    14.2,
+    "Rally the Line"
+   ],
+   [
+    15.5,
+    "Set the Watch"
+   ],
+   [
+    16.8,
+    "Reserve Company"
+   ],
+   [
+    18.1,
+    "Field Hospital"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Magma Basin · Deliberate"
+   ],
+   [
+    36.3,
+    "Lava Spout · Deliberate"
+   ],
+   [
+    37.6,
+    "Molten Grasp · Deliberate"
+   ],
+   [
+    38.9,
+    "Obsidian Shell · Deliberate"
+   ],
+   [
+    40.2,
+    "Cinder Lance · Deliberate"
+   ],
+   [
+    41.5,
+    "Scorching Trail · Deliberate"
+   ],
+   [
+    42.8,
+    "Falling Embers · Deliberate"
+   ],
+   [
+    44.1,
+    "Furnace Ring · Deliberate"
+   ],
+   [
+    45.4,
+    "Magma Basin · Quick"
+   ],
+   [
+    46.7,
+    "Lava Spout · Quick"
+   ],
+   [
+    48.0,
+    "Molten Grasp · Quick"
+   ],
+   [
+    49.3,
+    "Obsidian Shell · Quick"
+   ],
+   [
+    50.6,
+    "Rally the Line · Quick"
+   ],
+   [
+    51.9,
+    "Set the Watch · Quick"
+   ],
+   [
+    53.2,
+    "Reserve Company · Quick"
+   ],
+   [
+    54.5,
+    "Field Hospital · Quick"
+   ],
+   [
+    55.8,
+    "Magma Basin"
+   ],
+   [
+    57.1,
+    "Lava Spout"
+   ],
+   [
+    58.4,
+    "Molten Grasp"
+   ],
+   [
+    59.7,
+    "Obsidian Shell"
+   ],
+   [
+    61.0,
+    "Ember Trail"
+   ],
+   [
+    62.8,
+    "Molten Trap"
+   ],
+   [
+    64.6,
+    "Slough the Crust"
+   ],
+   [
+    66.4,
+    "Caldera"
+   ]
+  ]
+ },
+ "24": {
+  "name": "Pulcinella",
+  "file": "officer-24.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Announce the Performance"
+   ],
+   [
+    3.6,
+    "Change Places"
+   ],
+   [
+    5.4,
+    "Lower the Curtain"
+   ],
+   [
+    7.2,
+    "Curtain Call"
+   ],
+   [
+    9.0,
+    "Misdirection"
+   ],
+   [
+    10.3,
+    "Encore"
+   ],
+   [
+    11.6,
+    "Company Rhythm"
+   ],
+   [
+    12.9,
+    "Curtain Call"
+   ],
+   [
+    14.2,
+    "Rally the Line"
+   ],
+   [
+    15.5,
+    "Set the Watch"
+   ],
+   [
+    16.8,
+    "Reserve Company"
+   ],
+   [
+    18.1,
+    "Field Hospital"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "False Finale · Deliberate"
+   ],
+   [
+    36.3,
+    "Harlequin Step · Deliberate"
+   ],
+   [
+    37.6,
+    "Cruel Refrain · Deliberate"
+   ],
+   [
+    38.9,
+    "Stage Curtain · Deliberate"
+   ],
+   [
+    40.2,
+    "Misdirection · Deliberate"
+   ],
+   [
+    41.5,
+    "Encore · Deliberate"
+   ],
+   [
+    42.8,
+    "Company Rhythm · Deliberate"
+   ],
+   [
+    44.1,
+    "Curtain Call · Deliberate"
+   ],
+   [
+    45.4,
+    "False Finale · Quick"
+   ],
+   [
+    46.7,
+    "Harlequin Step · Quick"
+   ],
+   [
+    48.0,
+    "Cruel Refrain · Quick"
+   ],
+   [
+    49.3,
+    "Stage Curtain · Quick"
+   ],
+   [
+    50.6,
+    "Rally the Line · Quick"
+   ],
+   [
+    51.9,
+    "Set the Watch · Quick"
+   ],
+   [
+    53.2,
+    "Reserve Company · Quick"
+   ],
+   [
+    54.5,
+    "Field Hospital · Quick"
+   ],
+   [
+    55.8,
+    "False Finale"
+   ],
+   [
+    57.1,
+    "Harlequin Step"
+   ],
+   [
+    58.4,
+    "Cruel Refrain"
+   ],
+   [
+    59.7,
+    "Stage Curtain"
+   ],
+   [
+    61.0,
+    "Set the Stage"
+   ],
+   [
+    62.8,
+    "Bring On the Guest"
+   ],
+   [
+    64.6,
+    "A Change of Lighting"
+   ],
+   [
+    66.4,
+    "Masked Reversal"
+   ]
+  ]
+ },
+ "25": {
+  "name": "Hamsuke",
+  "file": "officer-25.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Tail Scythe"
+   ],
+   [
+    3.6,
+    "Weighted Tail Blow"
+   ],
+   [
+    5.4,
+    "Scent at the Treeline"
+   ],
+   [
+    7.2,
+    "Training Bout"
+   ],
+   [
+    9.0,
+    "Tail Sweep"
+   ],
+   [
+    10.3,
+    "Fang Combination"
+   ],
+   [
+    11.6,
+    "Hunting Lunge"
+   ],
+   [
+    12.9,
+    "Hold Prey"
+   ],
+   [
+    14.2,
+    "Rushing Claws"
+   ],
+   [
+    15.5,
+    "Shoulder Charge"
+   ],
+   [
+    16.8,
+    "Track Quarry"
+   ],
+   [
+    18.1,
+    "Maul"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Tail Sweep · Deliberate"
+   ],
+   [
+    36.3,
+    "Forest King’s Roar · Deliberate"
+   ],
+   [
+    37.6,
+    "Burrow Step · Deliberate"
+   ],
+   [
+    38.9,
+    "Wild Nose · Deliberate"
+   ],
+   [
+    40.2,
+    "Tail Sweep · Deliberate"
+   ],
+   [
+    41.5,
+    "Fang Combination · Deliberate"
+   ],
+   [
+    42.8,
+    "Hunting Lunge · Deliberate"
+   ],
+   [
+    44.1,
+    "Hold Prey · Deliberate"
+   ],
+   [
+    45.4,
+    "Tail Sweep · Quick"
+   ],
+   [
+    46.7,
+    "Forest King’s Roar · Quick"
+   ],
+   [
+    48.0,
+    "Burrow Step · Quick"
+   ],
+   [
+    49.3,
+    "Wild Nose · Quick"
+   ],
+   [
+    50.6,
+    "Rushing Claws · Quick"
+   ],
+   [
+    51.9,
+    "Shoulder Charge · Quick"
+   ],
+   [
+    53.2,
+    "Track Quarry · Quick"
+   ],
+   [
+    54.5,
+    "Maul · Quick"
+   ],
+   [
+    55.8,
+    "Tail Sweep"
+   ],
+   [
+    57.1,
+    "Forest King’s Roar"
+   ],
+   [
+    58.4,
+    "Burrow Step"
+   ],
+   [
+    59.7,
+    "Wild Nose"
+   ],
+   [
+    61.0,
+    "Measure the Opponent"
+   ],
+   [
+    62.8,
+    "Tail Catch"
+   ],
+   [
+    64.6,
+    "Braced Haunches"
+   ],
+   [
+    66.4,
+    "Return Stroke"
+   ]
+  ]
+ },
+ "26": {
+  "name": "Fenn",
+  "file": "officer-26.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Scent the Prey"
+   ],
+   [
+    3.6,
+    "Bound Across Ground"
+   ],
+   [
+    5.4,
+    "Run the Quarry Down"
+   ],
+   [
+    7.2,
+    "Pack Signal"
+   ],
+   [
+    9.0,
+    "Tail Sweep"
+   ],
+   [
+    10.3,
+    "Fang Combination"
+   ],
+   [
+    11.6,
+    "Hunting Lunge"
+   ],
+   [
+    12.9,
+    "Hold Prey"
+   ],
+   [
+    14.2,
+    "Rushing Claws"
+   ],
+   [
+    15.5,
+    "Shoulder Charge"
+   ],
+   [
+    16.8,
+    "Track Quarry"
+   ],
+   [
+    18.1,
+    "Maul"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Pack Howl · Deliberate"
+   ],
+   [
+    36.3,
+    "Silver Fang · Deliberate"
+   ],
+   [
+    37.6,
+    "Moonlit Trail · Deliberate"
+   ],
+   [
+    38.9,
+    "Alpha Rush · Deliberate"
+   ],
+   [
+    40.2,
+    "Tail Sweep · Deliberate"
+   ],
+   [
+    41.5,
+    "Fang Combination · Deliberate"
+   ],
+   [
+    42.8,
+    "Hunting Lunge · Deliberate"
+   ],
+   [
+    44.1,
+    "Hold Prey · Deliberate"
+   ],
+   [
+    45.4,
+    "Pack Howl · Quick"
+   ],
+   [
+    46.7,
+    "Silver Fang · Quick"
+   ],
+   [
+    48.0,
+    "Moonlit Trail · Quick"
+   ],
+   [
+    49.3,
+    "Alpha Rush · Quick"
+   ],
+   [
+    50.6,
+    "Rushing Claws · Quick"
+   ],
+   [
+    51.9,
+    "Shoulder Charge · Quick"
+   ],
+   [
+    53.2,
+    "Track Quarry · Quick"
+   ],
+   [
+    54.5,
+    "Maul · Quick"
+   ],
+   [
+    55.8,
+    "Pack Howl"
+   ],
+   [
+    57.1,
+    "Silver Fang"
+   ],
+   [
+    58.4,
+    "Moonlit Trail"
+   ],
+   [
+    59.7,
+    "Alpha Rush"
+   ],
+   [
+    61.0,
+    "Circle Downwind"
+   ],
+   [
+    62.8,
+    "Hold the Trail"
+   ],
+   [
+    64.6,
+    "Savage Bite"
+   ],
+   [
+    66.4,
+    "Snare the Straggler"
+   ]
+  ]
+ },
+ "27": {
+  "name": "Quadracile",
+  "file": "officer-27.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Match the Foliage"
+   ],
+   [
+    3.6,
+    "Six-Footed Scramble"
+   ],
+   [
+    5.4,
+    "Branch Perch"
+   ],
+   [
+    7.2,
+    "Itzamna Discharge"
+   ],
+   [
+    9.0,
+    "Storm Fork"
+   ],
+   [
+    10.3,
+    "Wind Step"
+   ],
+   [
+    11.6,
+    "Thunderhead"
+   ],
+   [
+    12.9,
+    "Gale Funnel"
+   ],
+   [
+    14.2,
+    "Arcane Missile"
+   ],
+   [
+    15.5,
+    "Twin Echo"
+   ],
+   [
+    16.8,
+    "Mana Spring"
+   ],
+   [
+    18.1,
+    "Sever the Weave"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Tail Feint · Deliberate"
+   ],
+   [
+    36.3,
+    "Static Discharge · Deliberate"
+   ],
+   [
+    37.6,
+    "Canopy Sweep · Deliberate"
+   ],
+   [
+    38.9,
+    "Camouflage Guard · Deliberate"
+   ],
+   [
+    40.2,
+    "Storm Fork · Deliberate"
+   ],
+   [
+    41.5,
+    "Wind Step · Deliberate"
+   ],
+   [
+    42.8,
+    "Thunderhead · Deliberate"
+   ],
+   [
+    44.1,
+    "Gale Funnel · Deliberate"
+   ],
+   [
+    45.4,
+    "Tail Feint · Quick"
+   ],
+   [
+    46.7,
+    "Static Discharge · Quick"
+   ],
+   [
+    48.0,
+    "Canopy Sweep · Quick"
+   ],
+   [
+    49.3,
+    "Camouflage Guard · Quick"
+   ],
+   [
+    50.6,
+    "Arcane Missile · Quick"
+   ],
+   [
+    51.9,
+    "Twin Echo · Quick"
+   ],
+   [
+    53.2,
+    "Mana Spring · Quick"
+   ],
+   [
+    54.5,
+    "Sever the Weave · Quick"
+   ],
+   [
+    55.8,
+    "Tail Feint"
+   ],
+   [
+    57.1,
+    "Static Discharge"
+   ],
+   [
+    58.4,
+    "Canopy Sweep"
+   ],
+   [
+    59.7,
+    "Camouflage Guard"
+   ],
+   [
+    61.0,
+    "Set an Ambush"
+   ],
+   [
+    62.8,
+    "Break Camouflage"
+   ],
+   [
+    64.6,
+    "Tongue Snare"
+   ],
+   [
+    66.4,
+    "Marked Discharge"
+   ]
+  ]
+ },
+ "28": {
+  "name": "Zenberu Gugu",
+  "file": "officer-28.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Challenge at the Ford"
+   ],
+   [
+    3.6,
+    "Oversized Fist"
+   ],
+   [
+    5.4,
+    "Riverbank Throw"
+   ],
+   [
+    7.2,
+    "Warrior's Follow-Through"
+   ],
+   [
+    9.0,
+    "Palm Strike"
+   ],
+   [
+    10.3,
+    "Bone Breaker"
+   ],
+   [
+    11.6,
+    "Sweeping Kick"
+   ],
+   [
+    12.9,
+    "Finishing Blow"
+   ],
+   [
+    14.2,
+    "Shield Bash"
+   ],
+   [
+    15.5,
+    "Call Sentries"
+   ],
+   [
+    16.8,
+    "Shield Line"
+   ],
+   [
+    18.1,
+    "Hold Ground"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Heavy Fist · Deliberate"
+   ],
+   [
+    36.3,
+    "River Challenge · Deliberate"
+   ],
+   [
+    37.6,
+    "Marsh Charge · Deliberate"
+   ],
+   [
+    38.9,
+    "Hide Shield · Deliberate"
+   ],
+   [
+    40.2,
+    "Palm Strike · Deliberate"
+   ],
+   [
+    41.5,
+    "Bone Breaker · Deliberate"
+   ],
+   [
+    42.8,
+    "Sweeping Kick · Deliberate"
+   ],
+   [
+    44.1,
+    "Finishing Blow · Deliberate"
+   ],
+   [
+    45.4,
+    "Heavy Fist · Quick"
+   ],
+   [
+    46.7,
+    "River Challenge · Quick"
+   ],
+   [
+    48.0,
+    "Marsh Charge · Quick"
+   ],
+   [
+    49.3,
+    "Hide Shield · Quick"
+   ],
+   [
+    50.6,
+    "Shield Bash · Quick"
+   ],
+   [
+    51.9,
+    "Call Sentries · Quick"
+   ],
+   [
+    53.2,
+    "Shield Line · Quick"
+   ],
+   [
+    54.5,
+    "Hold Ground · Quick"
+   ],
+   [
+    55.8,
+    "Heavy Fist"
+   ],
+   [
+    57.1,
+    "River Challenge"
+   ],
+   [
+    58.4,
+    "Marsh Charge"
+   ],
+   [
+    59.7,
+    "Hide Shield"
+   ],
+   [
+    61.0,
+    "Face the Challenger"
+   ],
+   [
+    62.8,
+    "Lunge from the Reeds"
+   ],
+   [
+    64.6,
+    "Hook and Sweep"
+   ],
+   [
+    66.4,
+    "Dragon Tusk Combination"
+   ]
+  ]
+ },
+ "29": {
+  "name": "Zaryusu Shasha",
+  "file": "officer-29.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Icy Burst"
+   ],
+   [
+    3.6,
+    "Watch the Opening"
+   ],
+   [
+    5.4,
+    "Frost Pain Lunge"
+   ],
+   [
+    7.2,
+    "Lake Duel Stance"
+   ],
+   [
+    9.0,
+    "Frost Pain Thrust"
+   ],
+   [
+    10.3,
+    "Icy Burst"
+   ],
+   [
+    11.6,
+    "Cold Blade"
+   ],
+   [
+    12.9,
+    "Sword Guard"
+   ],
+   [
+    14.2,
+    "Opening Cut"
+   ],
+   [
+    15.5,
+    "Riposte Ward"
+   ],
+   [
+    16.8,
+    "Crosscut"
+   ],
+   [
+    18.1,
+    "Finishing Thrust"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Frost Pain Arc · Deliberate"
+   ],
+   [
+    36.3,
+    "Iceburst · Deliberate"
+   ],
+   [
+    37.6,
+    "Stillwater Stance · Deliberate"
+   ],
+   [
+    38.9,
+    "Hunter’s Finish · Deliberate"
+   ],
+   [
+    40.2,
+    "Frost Pain Thrust · Deliberate"
+   ],
+   [
+    41.5,
+    "Icy Burst · Deliberate"
+   ],
+   [
+    42.8,
+    "Cold Blade · Deliberate"
+   ],
+   [
+    44.1,
+    "Sword Guard · Deliberate"
+   ],
+   [
+    45.4,
+    "Frost Pain Arc · Quick"
+   ],
+   [
+    46.7,
+    "Iceburst · Quick"
+   ],
+   [
+    48.0,
+    "Stillwater Stance · Quick"
+   ],
+   [
+    49.3,
+    "Hunter’s Finish · Quick"
+   ],
+   [
+    50.6,
+    "Opening Cut · Quick"
+   ],
+   [
+    51.9,
+    "Riposte Ward · Quick"
+   ],
+   [
+    53.2,
+    "Crosscut · Quick"
+   ],
+   [
+    54.5,
+    "Finishing Thrust · Quick"
+   ],
+   [
+    55.8,
+    "Frost Pain Arc"
+   ],
+   [
+    57.1,
+    "Iceburst"
+   ],
+   [
+    58.4,
+    "Stillwater Stance"
+   ],
+   [
+    59.7,
+    "Hunter’s Finish"
+   ],
+   [
+    61.0,
+    "Survey the Ford"
+   ],
+   [
+    62.8,
+    "Hold Frost Pain Ready"
+   ],
+   [
+    64.6,
+    "Frozen Opening"
+   ],
+   [
+    66.4,
+    "Cut Through the Mist"
+   ]
+  ]
+ },
+ "30": {
+  "name": "Crusch Lulu",
+  "file": "officer-30.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Reedbed Shelter"
+   ],
+   [
+    3.6,
+    "Druid's Cure"
+   ],
+   [
+    5.4,
+    "Tend the Fallen Line"
+   ],
+   [
+    7.2,
+    "Read the Marsh"
+   ],
+   [
+    9.0,
+    "Triage Circle"
+   ],
+   [
+    10.3,
+    "Restore Reserves"
+   ],
+   [
+    11.6,
+    "Cleansing Touch"
+   ],
+   [
+    12.9,
+    "Second Wind"
+   ],
+   [
+    14.2,
+    "Take Cover"
+   ],
+   [
+    15.5,
+    "Guard Stance"
+   ],
+   [
+    16.8,
+    "Rush to Aid"
+   ],
+   [
+    18.1,
+    "Read Injuries"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Marsh Blessing · Deliberate"
+   ],
+   [
+    36.3,
+    "White Scale Cure · Deliberate"
+   ],
+   [
+    37.6,
+    "Healing Reeds · Deliberate"
+   ],
+   [
+    38.9,
+    "Water Scrying · Deliberate"
+   ],
+   [
+    40.2,
+    "Triage Circle · Deliberate"
+   ],
+   [
+    41.5,
+    "Restore Reserves · Deliberate"
+   ],
+   [
+    42.8,
+    "Cleansing Touch · Deliberate"
+   ],
+   [
+    44.1,
+    "Second Wind · Deliberate"
+   ],
+   [
+    45.4,
+    "Marsh Blessing · Quick"
+   ],
+   [
+    46.7,
+    "White Scale Cure · Quick"
+   ],
+   [
+    48.0,
+    "Healing Reeds · Quick"
+   ],
+   [
+    49.3,
+    "Water Scrying · Quick"
+   ],
+   [
+    50.6,
+    "Take Cover · Quick"
+   ],
+   [
+    51.9,
+    "Guard Stance · Quick"
+   ],
+   [
+    53.2,
+    "Rush to Aid · Quick"
+   ],
+   [
+    54.5,
+    "Read Injuries · Quick"
+   ],
+   [
+    55.8,
+    "Marsh Blessing"
+   ],
+   [
+    57.1,
+    "White Scale Cure"
+   ],
+   [
+    58.4,
+    "Healing Reeds"
+   ],
+   [
+    59.7,
+    "Water Scrying"
+   ],
+   [
+    61.0,
+    "Shelter at the Waterline"
+   ],
+   [
+    62.8,
+    "Gather the Injured"
+   ],
+   [
+    64.6,
+    "Deep Marsh Remedies"
+   ],
+   [
+    66.4,
+    "Bless the War Party"
+   ]
+  ]
+ },
+ "31": {
+  "name": "Shasuryu Shasha",
+  "file": "officer-31.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Set the Rally Point"
+   ],
+   [
+    3.6,
+    "Call a Straggler"
+   ],
+   [
+    5.4,
+    "Chieftain's Guard"
+   ],
+   [
+    7.2,
+    "Break Their Formation"
+   ],
+   [
+    9.0,
+    "Rally the Line"
+   ],
+   [
+    10.3,
+    "Set the Watch"
+   ],
+   [
+    11.6,
+    "Reserve Company"
+   ],
+   [
+    12.9,
+    "Field Hospital"
+   ],
+   [
+    14.2,
+    "Shield Bash"
+   ],
+   [
+    15.5,
+    "Call Sentries"
+   ],
+   [
+    16.8,
+    "Shield Line"
+   ],
+   [
+    18.1,
+    "Hold Ground"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Chief’s Roar · Deliberate"
+   ],
+   [
+    36.3,
+    "Tribal Muster · Deliberate"
+   ],
+   [
+    37.6,
+    "Jawbreaker · Deliberate"
+   ],
+   [
+    38.9,
+    "Council Fires · Deliberate"
+   ],
+   [
+    40.2,
+    "Rally the Line · Deliberate"
+   ],
+   [
+    41.5,
+    "Set the Watch · Deliberate"
+   ],
+   [
+    42.8,
+    "Reserve Company · Deliberate"
+   ],
+   [
+    44.1,
+    "Field Hospital · Deliberate"
+   ],
+   [
+    45.4,
+    "Chief’s Roar · Quick"
+   ],
+   [
+    46.7,
+    "Tribal Muster · Quick"
+   ],
+   [
+    48.0,
+    "Jawbreaker · Quick"
+   ],
+   [
+    49.3,
+    "Council Fires · Quick"
+   ],
+   [
+    50.6,
+    "Shield Bash · Quick"
+   ],
+   [
+    51.9,
+    "Call Sentries · Quick"
+   ],
+   [
+    53.2,
+    "Shield Line · Quick"
+   ],
+   [
+    54.5,
+    "Hold Ground · Quick"
+   ],
+   [
+    55.8,
+    "Chief’s Roar"
+   ],
+   [
+    57.1,
+    "Tribal Muster"
+   ],
+   [
+    58.4,
+    "Jawbreaker"
+   ],
+   [
+    59.7,
+    "Council Fires"
+   ],
+   [
+    61.0,
+    "Summon the Council"
+   ],
+   [
+    62.8,
+    "Bring Up the Rear"
+   ],
+   [
+    64.6,
+    "Chief's Opening"
+   ],
+   [
+    66.4,
+    "Strike for the Tribe"
+   ]
+  ]
+ },
+ "32": {
+  "name": "Enri Emmot",
+  "file": "officer-32.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Sound the Small Horn"
+   ],
+   [
+    3.6,
+    "Establish a Rally"
+   ],
+   [
+    5.4,
+    "Bring a Defender Home"
+   ],
+   [
+    7.2,
+    "Carne's Muster"
+   ],
+   [
+    9.0,
+    "Blunt Arrow"
+   ],
+   [
+    10.3,
+    "Goblin Reinforcements"
+   ],
+   [
+    11.6,
+    "Goblin Lookout"
+   ],
+   [
+    12.9,
+    "Shield Bearers"
+   ],
+   [
+    14.2,
+    "Muster Patrol"
+   ],
+   [
+    15.5,
+    "Camp Defense"
+   ],
+   [
+    16.8,
+    "Reconnaissance"
+   ],
+   [
+    18.1,
+    "Field Dressings"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Goblin General’s Horn · Deliberate"
+   ],
+   [
+    36.3,
+    "Village Defense · Deliberate"
+   ],
+   [
+    37.6,
+    "Field Kitchen · Deliberate"
+   ],
+   [
+    38.9,
+    "Village Council · Deliberate"
+   ],
+   [
+    40.2,
+    "Blunt Arrow · Deliberate"
+   ],
+   [
+    41.5,
+    "Goblin Reinforcements · Deliberate"
+   ],
+   [
+    42.8,
+    "Goblin Lookout · Deliberate"
+   ],
+   [
+    44.1,
+    "Shield Bearers · Deliberate"
+   ],
+   [
+    45.4,
+    "Goblin General’s Horn · Quick"
+   ],
+   [
+    46.7,
+    "Village Defense · Quick"
+   ],
+   [
+    48.0,
+    "Field Kitchen · Quick"
+   ],
+   [
+    49.3,
+    "Village Council · Quick"
+   ],
+   [
+    50.6,
+    "Muster Patrol · Quick"
+   ],
+   [
+    51.9,
+    "Camp Defense · Quick"
+   ],
+   [
+    53.2,
+    "Reconnaissance · Quick"
+   ],
+   [
+    54.5,
+    "Field Dressings · Quick"
+   ],
+   [
+    55.8,
+    "Goblin General’s Horn"
+   ],
+   [
+    57.1,
+    "Village Defense"
+   ],
+   [
+    58.4,
+    "Field Kitchen"
+   ],
+   [
+    59.7,
+    "Village Council"
+   ],
+   [
+    61.0,
+    "Prepare a Shelter"
+   ],
+   [
+    62.8,
+    "Escort the Villagers"
+   ],
+   [
+    64.6,
+    "Organize the Stores"
+   ],
+   [
+    66.4,
+    "Horn Guard"
+   ]
+  ]
+ },
+ "33": {
+  "name": "Nfirea Bareare",
+  "file": "officer-33.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Purple Healing Potion"
+   ],
+   [
+    3.6,
+    "Emergency Dose"
+   ],
+   [
+    5.4,
+    "Antidote Phial"
+   ],
+   [
+    7.2,
+    "Restock a Field Table"
+   ],
+   [
+    9.0,
+    "Healing Tincture"
+   ],
+   [
+    10.3,
+    "Mana Draught"
+   ],
+   [
+    11.6,
+    "Remedy"
+   ],
+   [
+    12.9,
+    "Herbal Cache"
+   ],
+   [
+    14.2,
+    "Prepare Stores"
+   ],
+   [
+    15.5,
+    "Tend Wounds"
+   ],
+   [
+    16.8,
+    "Market Errand"
+   ],
+   [
+    18.1,
+    "Send Provisions"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Purple Potion · Deliberate"
+   ],
+   [
+    36.3,
+    "Distilled Mana · Deliberate"
+   ],
+   [
+    37.6,
+    "Herb Runner · Deliberate"
+   ],
+   [
+    38.9,
+    "Emergency Antidote · Deliberate"
+   ],
+   [
+    40.2,
+    "Healing Tincture · Deliberate"
+   ],
+   [
+    41.5,
+    "Mana Draught · Deliberate"
+   ],
+   [
+    42.8,
+    "Remedy · Deliberate"
+   ],
+   [
+    44.1,
+    "Herbal Cache · Deliberate"
+   ],
+   [
+    45.4,
+    "Purple Potion · Quick"
+   ],
+   [
+    46.7,
+    "Distilled Mana · Quick"
+   ],
+   [
+    48.0,
+    "Herb Runner · Quick"
+   ],
+   [
+    49.3,
+    "Emergency Antidote · Quick"
+   ],
+   [
+    50.6,
+    "Prepare Stores · Quick"
+   ],
+   [
+    51.9,
+    "Tend Wounds · Quick"
+   ],
+   [
+    53.2,
+    "Market Errand · Quick"
+   ],
+   [
+    54.5,
+    "Send Provisions · Quick"
+   ],
+   [
+    55.8,
+    "Purple Potion"
+   ],
+   [
+    57.1,
+    "Distilled Mana"
+   ],
+   [
+    58.4,
+    "Herb Runner"
+   ],
+   [
+    59.7,
+    "Emergency Antidote"
+   ],
+   [
+    61.0,
+    "Set Up the Bench"
+   ],
+   [
+    62.8,
+    "Deliver a Draught"
+   ],
+   [
+    64.6,
+    "Treat Poison"
+   ],
+   [
+    66.4,
+    "Distill a Batch"
+   ]
+  ]
+ },
+ "34": {
+  "name": "Nemu Emmot",
+  "file": "officer-34.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Remember This Door"
+   ],
+   [
+    3.6,
+    "Call Someone Inside"
+   ],
+   [
+    5.4,
+    "Point Out the Road"
+   ],
+   [
+    7.2,
+    "Share a Meal"
+   ],
+   [
+    9.0,
+    "Prepare Stores"
+   ],
+   [
+    10.3,
+    "Tend Wounds"
+   ],
+   [
+    11.6,
+    "Market Errand"
+   ],
+   [
+    12.9,
+    "Send Provisions"
+   ],
+   [
+    14.2,
+    "Find the Wounded"
+   ],
+   [
+    15.5,
+    "Escort Home"
+   ],
+   [
+    16.8,
+    "Distribute Rations"
+   ],
+   [
+    18.1,
+    "Council News"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Village Path · Deliberate"
+   ],
+   [
+    36.3,
+    "Lookout Signal · Deliberate"
+   ],
+   [
+    37.6,
+    "Shared Supper · Deliberate"
+   ],
+   [
+    38.9,
+    "Carne Welcome · Deliberate"
+   ],
+   [
+    40.2,
+    "Prepare Stores · Deliberate"
+   ],
+   [
+    41.5,
+    "Tend Wounds · Deliberate"
+   ],
+   [
+    42.8,
+    "Market Errand · Deliberate"
+   ],
+   [
+    44.1,
+    "Send Provisions · Deliberate"
+   ],
+   [
+    45.4,
+    "Village Path · Quick"
+   ],
+   [
+    46.7,
+    "Lookout Signal · Quick"
+   ],
+   [
+    48.0,
+    "Shared Supper · Quick"
+   ],
+   [
+    49.3,
+    "Carne Welcome · Quick"
+   ],
+   [
+    50.6,
+    "Find the Wounded · Quick"
+   ],
+   [
+    51.9,
+    "Escort Home · Quick"
+   ],
+   [
+    53.2,
+    "Distribute Rations · Quick"
+   ],
+   [
+    54.5,
+    "Council News · Quick"
+   ],
+   [
+    55.8,
+    "Village Path"
+   ],
+   [
+    57.1,
+    "Lookout Signal"
+   ],
+   [
+    58.4,
+    "Shared Supper"
+   ],
+   [
+    59.7,
+    "Carne Welcome"
+   ],
+   [
+    61.0,
+    "Choose a Meeting Place"
+   ],
+   [
+    62.8,
+    "Bring a Friend"
+   ],
+   [
+    64.6,
+    "Tend a Scrape"
+   ],
+   [
+    66.4,
+    "Guide the Visitors"
+   ]
+  ]
+ },
+ "35": {
+  "name": "Tsuare",
+  "file": "officer-35.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Prepare a Room"
+   ],
+   [
+    3.6,
+    "Lead a Guest Inside"
+   ],
+   [
+    5.4,
+    "Wash and Dress Wounds"
+   ],
+   [
+    7.2,
+    "Send Provisions"
+   ],
+   [
+    9.0,
+    "Prepare Stores"
+   ],
+   [
+    10.3,
+    "Tend Wounds"
+   ],
+   [
+    11.6,
+    "Market Errand"
+   ],
+   [
+    12.9,
+    "Send Provisions"
+   ],
+   [
+    14.2,
+    "Find the Wounded"
+   ],
+   [
+    15.5,
+    "Escort Home"
+   ],
+   [
+    16.8,
+    "Distribute Rations"
+   ],
+   [
+    18.1,
+    "Council News"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Household Stores · Deliberate"
+   ],
+   [
+    36.3,
+    "Quiet Errand · Deliberate"
+   ],
+   [
+    37.6,
+    "Clean Bandages · Deliberate"
+   ],
+   [
+    38.9,
+    "Household Appeal · Deliberate"
+   ],
+   [
+    40.2,
+    "Prepare Stores · Deliberate"
+   ],
+   [
+    41.5,
+    "Tend Wounds · Deliberate"
+   ],
+   [
+    42.8,
+    "Market Errand · Deliberate"
+   ],
+   [
+    44.1,
+    "Send Provisions · Deliberate"
+   ],
+   [
+    45.4,
+    "Household Stores · Quick"
+   ],
+   [
+    46.7,
+    "Quiet Errand · Quick"
+   ],
+   [
+    48.0,
+    "Clean Bandages · Quick"
+   ],
+   [
+    49.3,
+    "Household Appeal · Quick"
+   ],
+   [
+    50.6,
+    "Find the Wounded · Quick"
+   ],
+   [
+    51.9,
+    "Escort Home · Quick"
+   ],
+   [
+    53.2,
+    "Distribute Rations · Quick"
+   ],
+   [
+    54.5,
+    "Council News · Quick"
+   ],
+   [
+    55.8,
+    "Household Stores"
+   ],
+   [
+    57.1,
+    "Quiet Errand"
+   ],
+   [
+    58.4,
+    "Clean Bandages"
+   ],
+   [
+    59.7,
+    "Household Appeal"
+   ],
+   [
+    61.0,
+    "Open the Guest Quarters"
+   ],
+   [
+    62.8,
+    "Call a Helper"
+   ],
+   [
+    64.6,
+    "Prepare a Welcome Meal"
+   ],
+   [
+    66.4,
+    "Restock the Guest Room"
+   ]
+  ]
+ },
+ "36": {
+  "name": "Fluder Paradyne",
+  "file": "officer-36.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Sight of Magic"
+   ],
+   [
+    3.6,
+    "Disrupt Summoned Magic"
+   ],
+   [
+    5.4,
+    "Arcane Test Volley"
+   ],
+   [
+    7.2,
+    "Exploit the Reading"
+   ],
+   [
+    9.0,
+    "Storm Fork"
+   ],
+   [
+    10.3,
+    "Wind Step"
+   ],
+   [
+    11.6,
+    "Thunderhead"
+   ],
+   [
+    12.9,
+    "Gale Funnel"
+   ],
+   [
+    14.2,
+    "Arcane Missile"
+   ],
+   [
+    15.5,
+    "Twin Echo"
+   ],
+   [
+    16.8,
+    "Mana Spring"
+   ],
+   [
+    18.1,
+    "Sever the Weave"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Arcane Appraisal · Deliberate"
+   ],
+   [
+    36.3,
+    "Sixfold Salvo · Deliberate"
+   ],
+   [
+    37.6,
+    "Mana Condenser · Deliberate"
+   ],
+   [
+    38.9,
+    "Spell Sever · Deliberate"
+   ],
+   [
+    40.2,
+    "Storm Fork · Deliberate"
+   ],
+   [
+    41.5,
+    "Wind Step · Deliberate"
+   ],
+   [
+    42.8,
+    "Thunderhead · Deliberate"
+   ],
+   [
+    44.1,
+    "Gale Funnel · Deliberate"
+   ],
+   [
+    45.4,
+    "Arcane Appraisal · Quick"
+   ],
+   [
+    46.7,
+    "Sixfold Salvo · Quick"
+   ],
+   [
+    48.0,
+    "Mana Condenser · Quick"
+   ],
+   [
+    49.3,
+    "Spell Sever · Quick"
+   ],
+   [
+    50.6,
+    "Arcane Missile · Quick"
+   ],
+   [
+    51.9,
+    "Twin Echo · Quick"
+   ],
+   [
+    53.2,
+    "Mana Spring · Quick"
+   ],
+   [
+    54.5,
+    "Sever the Weave · Quick"
+   ],
+   [
+    55.8,
+    "Arcane Appraisal"
+   ],
+   [
+    57.1,
+    "Sixfold Salvo"
+   ],
+   [
+    58.4,
+    "Mana Condenser"
+   ],
+   [
+    59.7,
+    "Spell Sever"
+   ],
+   [
+    61.0,
+    "Measure an Aura"
+   ],
+   [
+    62.8,
+    "Strip a Summoning Ward"
+   ],
+   [
+    64.6,
+    "Arcane Reinforcement"
+   ],
+   [
+    66.4,
+    "Magical Bombardment"
+   ]
+  ]
+ },
+ "37": {
+  "name": "Rubedo",
+  "file": "officer-37.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Designate a Threat"
+   ],
+   [
+    3.6,
+    "Release the Restraint"
+   ],
+   [
+    5.4,
+    "Reinforce the Core"
+   ],
+   [
+    7.2,
+    "Crimson Follow-Through"
+   ],
+   [
+    9.0,
+    "Shield Wall"
+   ],
+   [
+    10.3,
+    "Hold the Crossing"
+   ],
+   [
+    11.6,
+    "Shieldbreaker"
+   ],
+   [
+    12.9,
+    "Cover the Wounded"
+   ],
+   [
+    14.2,
+    "Palm Strike"
+   ],
+   [
+    15.5,
+    "Bone Breaker"
+   ],
+   [
+    16.8,
+    "Sweeping Kick"
+   ],
+   [
+    18.1,
+    "Finishing Blow"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Crimson Impact · Deliberate"
+   ],
+   [
+    36.3,
+    "Sealed Core · Deliberate"
+   ],
+   [
+    37.6,
+    "Pursuit Vector · Deliberate"
+   ],
+   [
+    38.9,
+    "Final Command · Deliberate"
+   ],
+   [
+    40.2,
+    "Shield Wall · Deliberate"
+   ],
+   [
+    41.5,
+    "Hold the Crossing · Deliberate"
+   ],
+   [
+    42.8,
+    "Shieldbreaker · Deliberate"
+   ],
+   [
+    44.1,
+    "Cover the Wounded · Deliberate"
+   ],
+   [
+    45.4,
+    "Crimson Impact · Quick"
+   ],
+   [
+    46.7,
+    "Sealed Core · Quick"
+   ],
+   [
+    48.0,
+    "Pursuit Vector · Quick"
+   ],
+   [
+    49.3,
+    "Final Command · Quick"
+   ],
+   [
+    50.6,
+    "Palm Strike · Quick"
+   ],
+   [
+    51.9,
+    "Bone Breaker · Quick"
+   ],
+   [
+    53.2,
+    "Sweeping Kick · Quick"
+   ],
+   [
+    54.5,
+    "Finishing Blow · Quick"
+   ],
+   [
+    55.8,
+    "Crimson Impact"
+   ],
+   [
+    57.1,
+    "Sealed Core"
+   ],
+   [
+    58.4,
+    "Pursuit Vector"
+   ],
+   [
+    59.7,
+    "Final Command"
+   ],
+   [
+    61.0,
+    "Acquire the Target"
+   ],
+   [
+    62.8,
+    "Close the Distance"
+   ],
+   [
+    64.6,
+    "Overload the Frame"
+   ],
+   [
+    66.4,
+    "Sever the Mark"
+   ]
+  ]
+ },
+ "38": {
+  "name": "Titus Annaeus Secundus",
+  "file": "officer-38.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Index the Intruder"
+   ],
+   [
+    3.6,
+    "Prepare a Reading Desk"
+   ],
+   [
+    5.4,
+    "Retrieve a Researcher"
+   ],
+   [
+    7.2,
+    "Citation of Weakness"
+   ],
+   [
+    9.0,
+    "Read Vital Signs"
+   ],
+   [
+    10.3,
+    "Watchtower Beacon"
+   ],
+   [
+    11.6,
+    "Break Enchantment"
+   ],
+   [
+    12.9,
+    "Return Route"
+   ],
+   [
+    14.2,
+    "Arcane Missile"
+   ],
+   [
+    15.5,
+    "Twin Echo"
+   ],
+   [
+    16.8,
+    "Mana Spring"
+   ],
+   [
+    18.1,
+    "Sever the Weave"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Catalogue Weakness · Deliberate"
+   ],
+   [
+    36.3,
+    "Grave Marginalia · Deliberate"
+   ],
+   [
+    37.6,
+    "Forbidden Index · Deliberate"
+   ],
+   [
+    38.9,
+    "Archivist’s Reserve · Deliberate"
+   ],
+   [
+    40.2,
+    "Read Vital Signs · Deliberate"
+   ],
+   [
+    41.5,
+    "Watchtower Beacon · Deliberate"
+   ],
+   [
+    42.8,
+    "Break Enchantment · Deliberate"
+   ],
+   [
+    44.1,
+    "Return Route · Deliberate"
+   ],
+   [
+    45.4,
+    "Catalogue Weakness · Quick"
+   ],
+   [
+    46.7,
+    "Grave Marginalia · Quick"
+   ],
+   [
+    48.0,
+    "Forbidden Index · Quick"
+   ],
+   [
+    49.3,
+    "Archivist’s Reserve · Quick"
+   ],
+   [
+    50.6,
+    "Arcane Missile · Quick"
+   ],
+   [
+    51.9,
+    "Twin Echo · Quick"
+   ],
+   [
+    53.2,
+    "Mana Spring · Quick"
+   ],
+   [
+    54.5,
+    "Sever the Weave · Quick"
+   ],
+   [
+    55.8,
+    "Catalogue Weakness"
+   ],
+   [
+    57.1,
+    "Grave Marginalia"
+   ],
+   [
+    58.4,
+    "Forbidden Index"
+   ],
+   [
+    59.7,
+    "Archivist’s Reserve"
+   ],
+   [
+    61.0,
+    "Locate a Volume"
+   ],
+   [
+    62.8,
+    "Open a Reading Room"
+   ],
+   [
+    64.6,
+    "Replenish a Researcher"
+   ],
+   [
+    66.4,
+    "Redact a Summoning"
+   ]
+  ]
+ },
+ "39": {
+  "name": "Gashokukochuuou",
+  "file": "officer-39.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Send out Larvae"
+   ],
+   [
+    3.6,
+    "Close the Nest"
+   ],
+   [
+    5.4,
+    "Draw into the Burrow"
+   ],
+   [
+    7.2,
+    "Feed the Colony"
+   ],
+   [
+    9.0,
+    "Brood Call"
+   ],
+   [
+    10.3,
+    "Venom Bite"
+   ],
+   [
+    11.6,
+    "Chitin Carapace"
+   ],
+   [
+    12.9,
+    "Swarm Collapse"
+   ],
+   [
+    14.2,
+    "Binding Thread"
+   ],
+   [
+    15.5,
+    "Insect Screen"
+   ],
+   [
+    16.8,
+    "Barbed Filament"
+   ],
+   [
+    18.1,
+    "Web Watch"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Hatchery Wave · Deliberate"
+   ],
+   [
+    36.3,
+    "Larder Spines · Deliberate"
+   ],
+   [
+    37.6,
+    "Nest Trap · Deliberate"
+   ],
+   [
+    38.9,
+    "Brood Harvest · Deliberate"
+   ],
+   [
+    40.2,
+    "Brood Call · Deliberate"
+   ],
+   [
+    41.5,
+    "Venom Bite · Deliberate"
+   ],
+   [
+    42.8,
+    "Chitin Carapace · Deliberate"
+   ],
+   [
+    44.1,
+    "Swarm Collapse · Deliberate"
+   ],
+   [
+    45.4,
+    "Hatchery Wave · Quick"
+   ],
+   [
+    46.7,
+    "Larder Spines · Quick"
+   ],
+   [
+    48.0,
+    "Nest Trap · Quick"
+   ],
+   [
+    49.3,
+    "Brood Harvest · Quick"
+   ],
+   [
+    50.6,
+    "Binding Thread · Quick"
+   ],
+   [
+    51.9,
+    "Insect Screen · Quick"
+   ],
+   [
+    53.2,
+    "Barbed Filament · Quick"
+   ],
+   [
+    54.5,
+    "Web Watch · Quick"
+   ],
+   [
+    55.8,
+    "Hatchery Wave"
+   ],
+   [
+    57.1,
+    "Larder Spines"
+   ],
+   [
+    58.4,
+    "Nest Trap"
+   ],
+   [
+    59.7,
+    "Brood Harvest"
+   ],
+   [
+    61.0,
+    "Scout the Larder"
+   ],
+   [
+    62.8,
+    "Open a Nest"
+   ],
+   [
+    64.6,
+    "Restrain the Quarry"
+   ],
+   [
+    66.4,
+    "Excavate the Passage"
+   ]
+  ]
+ },
+ "40": {
+  "name": "Sous-Chef",
+  "file": "officer-40.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Prepare the Bar"
+   ],
+   [
+    3.6,
+    "Serve a Tonic"
+   ],
+   [
+    5.4,
+    "House Special"
+   ],
+   [
+    7.2,
+    "Reserve a Table"
+   ],
+   [
+    9.0,
+    "Count Stores"
+   ],
+   [
+    10.3,
+    "Set up Stove"
+   ],
+   [
+    11.6,
+    "Bring a Meal"
+   ],
+   [
+    12.9,
+    "Donate Provisions"
+   ],
+   [
+    14.2,
+    "Prepare Stores"
+   ],
+   [
+    15.5,
+    "Tend Wounds"
+   ],
+   [
+    16.8,
+    "Market Errand"
+   ],
+   [
+    18.1,
+    "Send Provisions"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Field Stove · Deliberate"
+   ],
+   [
+    36.3,
+    "Hearty Broth · Deliberate"
+   ],
+   [
+    37.6,
+    "Pepper Cloud · Deliberate"
+   ],
+   [
+    38.9,
+    "Mise en Place · Deliberate"
+   ],
+   [
+    40.2,
+    "Count Stores · Deliberate"
+   ],
+   [
+    41.5,
+    "Set up Stove · Deliberate"
+   ],
+   [
+    42.8,
+    "Bring a Meal · Deliberate"
+   ],
+   [
+    44.1,
+    "Donate Provisions · Deliberate"
+   ],
+   [
+    45.4,
+    "Field Stove · Quick"
+   ],
+   [
+    46.7,
+    "Hearty Broth · Quick"
+   ],
+   [
+    48.0,
+    "Pepper Cloud · Quick"
+   ],
+   [
+    49.3,
+    "Mise en Place · Quick"
+   ],
+   [
+    50.6,
+    "Prepare Stores · Quick"
+   ],
+   [
+    51.9,
+    "Tend Wounds · Quick"
+   ],
+   [
+    53.2,
+    "Market Errand · Quick"
+   ],
+   [
+    54.5,
+    "Send Provisions · Quick"
+   ],
+   [
+    55.8,
+    "Field Stove"
+   ],
+   [
+    57.1,
+    "Hearty Broth"
+   ],
+   [
+    58.4,
+    "Pepper Cloud"
+   ],
+   [
+    59.7,
+    "Mise en Place"
+   ],
+   [
+    61.0,
+    "Open Service"
+   ],
+   [
+    62.8,
+    "Set Aside a Glass"
+   ],
+   [
+    64.6,
+    "Offer a Pick-Me-Up"
+   ],
+   [
+    66.4,
+    "Welcome the Evening Guests"
+   ]
+  ]
+ },
+ "41": {
+  "name": "Head Chef Shihoutu Tokitu",
+  "file": "officer-41.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Light the Stove"
+   ],
+   [
+    3.6,
+    "Serve the Front Line"
+   ],
+   [
+    5.4,
+    "Kitchen Reserves"
+   ],
+   [
+    7.2,
+    "Packed Rations"
+   ],
+   [
+    9.0,
+    "Count Stores"
+   ],
+   [
+    10.3,
+    "Set up Stove"
+   ],
+   [
+    11.6,
+    "Bring a Meal"
+   ],
+   [
+    12.9,
+    "Donate Provisions"
+   ],
+   [
+    14.2,
+    "Find the Wounded"
+   ],
+   [
+    15.5,
+    "Escort Home"
+   ],
+   [
+    16.8,
+    "Distribute Rations"
+   ],
+   [
+    18.1,
+    "Council News"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Banquet Service · Deliberate"
+   ],
+   [
+    36.3,
+    "Kitchen Brigade · Deliberate"
+   ],
+   [
+    37.6,
+    "Restorative Feast · Deliberate"
+   ],
+   [
+    38.9,
+    "Provision the March · Deliberate"
+   ],
+   [
+    40.2,
+    "Count Stores · Deliberate"
+   ],
+   [
+    41.5,
+    "Set up Stove · Deliberate"
+   ],
+   [
+    42.8,
+    "Bring a Meal · Deliberate"
+   ],
+   [
+    44.1,
+    "Donate Provisions · Deliberate"
+   ],
+   [
+    45.4,
+    "Banquet Service · Quick"
+   ],
+   [
+    46.7,
+    "Kitchen Brigade · Quick"
+   ],
+   [
+    48.0,
+    "Restorative Feast · Quick"
+   ],
+   [
+    49.3,
+    "Provision the March · Quick"
+   ],
+   [
+    50.6,
+    "Find the Wounded · Quick"
+   ],
+   [
+    51.9,
+    "Escort Home · Quick"
+   ],
+   [
+    53.2,
+    "Distribute Rations · Quick"
+   ],
+   [
+    54.5,
+    "Council News · Quick"
+   ],
+   [
+    55.8,
+    "Banquet Service"
+   ],
+   [
+    57.1,
+    "Kitchen Brigade"
+   ],
+   [
+    58.4,
+    "Restorative Feast"
+   ],
+   [
+    59.7,
+    "Provision the March"
+   ],
+   [
+    61.0,
+    "Stock the Pantry"
+   ],
+   [
+    62.8,
+    "Open a Field Kitchen"
+   ],
+   [
+    64.6,
+    "Call the Staff"
+   ],
+   [
+    66.4,
+    "Chef's Special"
+   ]
+  ]
+ },
+ "42": {
+  "name": "Jugem",
+  "file": "officer-42.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Set the Picket"
+   ],
+   [
+    3.6,
+    "Shield Drill"
+   ],
+   [
+    5.4,
+    "Drive the Spear"
+   ],
+   [
+    7.2,
+    "Relieve the Watch"
+   ],
+   [
+    9.0,
+    "Shield Bash"
+   ],
+   [
+    10.3,
+    "Call Sentries"
+   ],
+   [
+    11.6,
+    "Shield Line"
+   ],
+   [
+    12.9,
+    "Hold Ground"
+   ],
+   [
+    14.2,
+    "Blunt Arrow"
+   ],
+   [
+    15.5,
+    "Goblin Reinforcements"
+   ],
+   [
+    16.8,
+    "Goblin Lookout"
+   ],
+   [
+    18.1,
+    "Shield Bearers"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Company Horn · Deliberate"
+   ],
+   [
+    36.3,
+    "Shield Line · Deliberate"
+   ],
+   [
+    37.6,
+    "Marching Order · Deliberate"
+   ],
+   [
+    38.9,
+    "Captain’s Jab · Deliberate"
+   ],
+   [
+    40.2,
+    "Shield Bash · Deliberate"
+   ],
+   [
+    41.5,
+    "Call Sentries · Deliberate"
+   ],
+   [
+    42.8,
+    "Shield Line · Deliberate"
+   ],
+   [
+    44.1,
+    "Hold Ground · Deliberate"
+   ],
+   [
+    45.4,
+    "Company Horn · Quick"
+   ],
+   [
+    46.7,
+    "Shield Line · Quick"
+   ],
+   [
+    48.0,
+    "Marching Order · Quick"
+   ],
+   [
+    49.3,
+    "Captain’s Jab · Quick"
+   ],
+   [
+    50.6,
+    "Blunt Arrow · Quick"
+   ],
+   [
+    51.9,
+    "Goblin Reinforcements · Quick"
+   ],
+   [
+    53.2,
+    "Goblin Lookout · Quick"
+   ],
+   [
+    54.5,
+    "Shield Bearers · Quick"
+   ],
+   [
+    55.8,
+    "Company Horn"
+   ],
+   [
+    57.1,
+    "Shield Line"
+   ],
+   [
+    58.4,
+    "Marching Order"
+   ],
+   [
+    59.7,
+    "Captain’s Jab"
+   ],
+   [
+    61.0,
+    "Lay Out the Patrol"
+   ],
+   [
+    62.8,
+    "Pull a Sentry Back"
+   ],
+   [
+    64.6,
+    "Stop the Raider"
+   ],
+   [
+    66.4,
+    "Reinforce the Gate"
+   ]
+  ]
+ },
+ "43": {
+  "name": "Agu",
+  "file": "officer-43.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Read the Trail"
+   ],
+   [
+    3.6,
+    "Mark a Safe Path"
+   ],
+   [
+    5.4,
+    "Guide a Survivor"
+   ],
+   [
+    7.2,
+    "Warn the Settlement"
+   ],
+   [
+    9.0,
+    "Long Shot"
+   ],
+   [
+    10.3,
+    "Ranging Volley"
+   ],
+   [
+    11.6,
+    "Penetrating Shot"
+   ],
+   [
+    12.9,
+    "Anchor Target"
+   ],
+   [
+    14.2,
+    "Blunt Arrow"
+   ],
+   [
+    15.5,
+    "Goblin Reinforcements"
+   ],
+   [
+    16.8,
+    "Goblin Lookout"
+   ],
+   [
+    18.1,
+    "Shield Bearers"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Hidden Trail · Deliberate"
+   ],
+   [
+    36.3,
+    "Scout’s Signal · Deliberate"
+   ],
+   [
+    37.6,
+    "Tripwire · Deliberate"
+   ],
+   [
+    38.9,
+    "Ambush Shot · Deliberate"
+   ],
+   [
+    40.2,
+    "Long Shot · Deliberate"
+   ],
+   [
+    41.5,
+    "Ranging Volley · Deliberate"
+   ],
+   [
+    42.8,
+    "Penetrating Shot · Deliberate"
+   ],
+   [
+    44.1,
+    "Anchor Target · Deliberate"
+   ],
+   [
+    45.4,
+    "Hidden Trail · Quick"
+   ],
+   [
+    46.7,
+    "Scout’s Signal · Quick"
+   ],
+   [
+    48.0,
+    "Tripwire · Quick"
+   ],
+   [
+    49.3,
+    "Ambush Shot · Quick"
+   ],
+   [
+    50.6,
+    "Blunt Arrow · Quick"
+   ],
+   [
+    51.9,
+    "Goblin Reinforcements · Quick"
+   ],
+   [
+    53.2,
+    "Goblin Lookout · Quick"
+   ],
+   [
+    54.5,
+    "Shield Bearers · Quick"
+   ],
+   [
+    55.8,
+    "Hidden Trail"
+   ],
+   [
+    57.1,
+    "Scout’s Signal"
+   ],
+   [
+    58.4,
+    "Tripwire"
+   ],
+   [
+    59.7,
+    "Ambush Shot"
+   ],
+   [
+    61.0,
+    "Find Higher Ground"
+   ],
+   [
+    62.8,
+    "Signal a Clearing"
+   ],
+   [
+    64.6,
+    "Bring the Tribe Through"
+   ],
+   [
+    66.4,
+    "Share the Trail Rations"
+   ]
+  ]
+ },
+ "44": {
+  "name": "Hilma Cygnaeus",
+  "file": "officer-44.mp4",
+  "duration": 68.2,
+  "chapters": [
+   [
+    0.0,
+    "Walking into position"
+   ],
+   [
+    1.8,
+    "Plant an Informant"
+   ],
+   [
+    3.6,
+    "Secure a Safe House"
+   ],
+   [
+    5.4,
+    "Move a Contact"
+   ],
+   [
+    7.2,
+    "Arrange a Shipment"
+   ],
+   [
+    9.0,
+    "Supply Cache"
+   ],
+   [
+    10.3,
+    "Hire Escorts"
+   ],
+   [
+    11.6,
+    "Relief Caravan"
+   ],
+   [
+    12.9,
+    "Read the Market"
+   ],
+   [
+    14.2,
+    "Survey Mark"
+   ],
+   [
+    15.5,
+    "Concealment"
+   ],
+   [
+    16.8,
+    "Intercept"
+   ],
+   [
+    18.1,
+    "Tail Suspect"
+   ],
+   [
+    19.4,
+    "Walk to Landmark"
+   ],
+   [
+    20.7,
+    "Patrol the Road"
+   ],
+   [
+    22.0,
+    "Establish Lookout"
+   ],
+   [
+    23.3,
+    "Return to Ainz"
+   ],
+   [
+    24.6,
+    "Read the Room"
+   ],
+   [
+    25.9,
+    "Treat a Wound"
+   ],
+   [
+    27.2,
+    "Set up Camp"
+   ],
+   [
+    28.5,
+    "Deliver Relief"
+   ],
+   [
+    29.8,
+    "Find the Wounded"
+   ],
+   [
+    31.1,
+    "Escort Home"
+   ],
+   [
+    32.4,
+    "Distribute Rations"
+   ],
+   [
+    33.7,
+    "Council News"
+   ],
+   [
+    35.0,
+    "Underworld Contacts · Deliberate"
+   ],
+   [
+    36.3,
+    "Paid Escort · Deliberate"
+   ],
+   [
+    37.6,
+    "Silent Agreement · Deliberate"
+   ],
+   [
+    38.9,
+    "Vanishing Act · Deliberate"
+   ],
+   [
+    40.2,
+    "Supply Cache · Deliberate"
+   ],
+   [
+    41.5,
+    "Hire Escorts · Deliberate"
+   ],
+   [
+    42.8,
+    "Relief Caravan · Deliberate"
+   ],
+   [
+    44.1,
+    "Read the Market · Deliberate"
+   ],
+   [
+    45.4,
+    "Underworld Contacts · Quick"
+   ],
+   [
+    46.7,
+    "Paid Escort · Quick"
+   ],
+   [
+    48.0,
+    "Silent Agreement · Quick"
+   ],
+   [
+    49.3,
+    "Vanishing Act · Quick"
+   ],
+   [
+    50.6,
+    "Survey Mark · Quick"
+   ],
+   [
+    51.9,
+    "Concealment · Quick"
+   ],
+   [
+    53.2,
+    "Intercept · Quick"
+   ],
+   [
+    54.5,
+    "Tail Suspect · Quick"
+   ],
+   [
+    55.8,
+    "Underworld Contacts"
+   ],
+   [
+    57.1,
+    "Paid Escort"
+   ],
+   [
+    58.4,
+    "Silent Agreement"
+   ],
+   [
+    59.7,
+    "Vanishing Act"
+   ],
+   [
+    61.0,
+    "Find a Contact"
+   ],
+   [
+    62.8,
+    "Mark a Rendezvous"
+   ],
+   [
+    64.6,
+    "Pay for Safe Passage"
+   ],
+   [
+    66.4,
+    "Move the Reserves"
+   ]
+  ]
+ }
+}

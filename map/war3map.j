@@ -9683,11 +9683,60 @@ function NzSentence takes unit c, unit u, boolean absolute returns nothing
     endif
 endfunction
 
+function VaultFloorPoint takes real x, real y returns boolean
+    return RAbsBJ(x+27392.)<1820. and RAbsBJ(y+27392.)<1350.
+endfunction
+function VaultInside takes unit u returns boolean
+    return u!=null and VaultFloorPoint(GetUnitX(u),GetUnitY(u))
+endfunction
+function VaultFindSlot takes nothing returns integer
+    local integer k=1
+    local unit u
+    loop
+        exitwhen k>96
+        set u=LoadUnitHandle(udg_NzLedger,-14502,k)
+        if u==null or GetUnitTypeId(u)==0 or GetWidgetLife(u)<=.405 then
+            if u!=null then
+                call RemoveSavedBoolean(udg_NzLedger,GetHandleId(u),-14500)
+                call RemoveSavedInteger(udg_NzLedger,GetHandleId(u),-12000)
+                call RemoveSavedInteger(udg_NzLedger,GetHandleId(u),-14507)
+            call RemoveUnit(u)
+                call RemoveSavedHandle(udg_NzLedger,-14502,k)
+            endif
+            set u=null
+            return k
+        endif
+        set k=k+1
+    endloop
+    set u=null
+    return 0
+endfunction
 function NzRaise takes player p, integer id, real x, real y, real seconds returns unit
-    local unit u=CreateUnit(p,id,x,y,270)
-    call UnitAddType(u,UNIT_TYPE_SUMMONED)
-    if seconds>0 then
-        call UnitApplyTimedLife(u,'BTLF',seconds)
+    local unit u
+    local integer slot=0
+    local boolean previous=LoadBoolean(udg_NzLedger,-14500,90)
+    if VaultFloorPoint(x,y) and VaultInside(gg_unit_U000_0163) then
+        set slot=VaultFindSlot()
+        if slot==0 then
+            return null
+        endif
+        call SaveBoolean(udg_NzLedger,-14500,90,true)
+    endif
+    set u=CreateUnit(p,id,x,y,270)
+    if slot!=0 then
+        call SaveBoolean(udg_NzLedger,-14500,90,previous)
+        if u!=null then
+            call SaveBoolean(udg_NzLedger,GetHandleId(u),-14500,true)
+            call SaveInteger(udg_NzLedger,GetHandleId(u),-14507,1)
+            call SaveUnitHandle(udg_NzLedger,-14502,slot,u)
+            call SaveInteger(udg_NzLedger,-14503,slot,0)
+        endif
+    endif
+    if u!=null then
+        call UnitAddType(u,UNIT_TYPE_SUMMONED)
+        if seconds>0 then
+            call UnitApplyTimedLife(u,'BTLF',seconds)
+        endif
     endif
     return u
 endfunction
@@ -9740,6 +9789,74 @@ function NzArea takes unit c, real x, real y, real radius, real power, integer m
     return hits
 endfunction
 
+function NzBeamEnd takes nothing returns nothing
+    local timer t=GetExpiredTimer()
+    call DestroyLightning(LoadLightningHandle(udg_NzLedger,GetHandleId(t),0))
+    call FlushChildHashtable(udg_NzLedger,GetHandleId(t))
+    call DestroyTimer(t)
+    set t=null
+endfunction
+
+function OfficerCueAngle takes unit c, real x, real y returns real
+    local real dx=x-GetUnitX(c)
+    local real dy=y-GetUnitY(c)
+    if dx*dx+dy*dy<1. then
+        return GetUnitFacing(c)*bj_DEGTORAD
+    endif
+    return Atan2(dy,dx)
+endfunction
+function OfficerGestureRelease takes nothing returns nothing
+    local timer t=GetExpiredTimer()
+    local integer k=GetHandleId(t)
+    local unit c=LoadUnitHandle(udg_NzLedger,k,1)
+    local integer order=GetUnitCurrentOrder(c)
+    if GetUnitTypeId(c)!=0 and GetWidgetLife(c)>.405 and order!=OrderId("move") and order!=OrderId("patrol") and order!=OrderId("smart") and order!=OrderId("attack") then
+        call SetUnitAnimationByIndex(c,LoadInteger(udg_NzLedger,k,2))
+        call QueueUnitAnimation(c,"stand")
+    endif
+    call FlushChildHashtable(udg_NzLedger,k)
+    call DestroyTimer(t)
+    set c=null
+    set t=null
+endfunction
+function OfficerGesture takes unit c, integer slot returns nothing
+    local timer t=CreateTimer()
+    call SaveUnitHandle(udg_NzLedger,GetHandleId(t),1,c)
+    call SaveInteger(udg_NzLedger,GetHandleId(t),2,slot)
+    call TimerStart(t,.035,false,function OfficerGestureRelease)
+    set t=null
+endfunction
+function OfficerTrajectory takes unit c, real x, real y, boolean rifle returns nothing
+    local real a=OfficerCueAngle(c,x,y)
+    local real sx=GetUnitX(c)+Cos(a)*54.+Sin(a)*9.
+    local real sy=GetUnitY(c)+Sin(a)*54.-Cos(a)*9.
+    local location p=Location(sx,sy)
+    local real z=GetLocationZ(p)+GetUnitFlyHeight(c)+64.
+    local lightning beam
+    local timer t
+    if (sx-x)*(sx-x)+(sy-y)*(sy-y)>1600. then
+        call MoveLocation(p,x,y)
+        if rifle then
+            set beam=AddLightningEx("DRAL",true,sx,sy,z,x,y,GetLocationZ(p)+34.)
+            call SetLightningColor(beam,.93,.75,.40,.50)
+        else
+            set beam=AddLightningEx("CLPB",true,sx,sy,z,x,y,GetLocationZ(p)+38.)
+            call SetLightningColor(beam,.66,.76,1.,.82)
+        endif
+        set t=CreateTimer()
+        call SaveLightningHandle(udg_NzLedger,GetHandleId(t),0,beam)
+        if rifle then
+            call TimerStart(t,.075,false,function NzBeamEnd)
+        else
+            call TimerStart(t,.19,false,function NzBeamEnd)
+        endif
+    endif
+    call RemoveLocation(p)
+    set p=null
+    set t=null
+    set beam=null
+endfunction
+
 function NzImpact takes nothing returns nothing
     local timer t=GetExpiredTimer()
     local integer k=GetHandleId(t)
@@ -9754,7 +9871,16 @@ function NzImpact takes nothing returns nothing
         set y=GetUnitY(target)
     endif
     if target==null or GetWidgetLife(target)>.405 then
-        call NzFx(LoadStr(udg_NzLedger,k,6),x,y,LoadReal(udg_NzLedger,k,10))
+        if SubString(LoadStr(udg_NzLedger,k,6),0,5)=="Cast\\" then
+            call NzCastCue(LoadStr(udg_NzLedger,k,6),x,y,LoadReal(udg_NzLedger,k,10)*.76,LoadReal(udg_NzLedger,k,11))
+        elseif LoadInteger(udg_NzLedger,k,12)!=0 then
+            call NzSchoolCue(LoadStr(udg_NzLedger,k,6),x,y,LoadReal(udg_NzLedger,k,10)*.72,LoadReal(udg_NzLedger,k,11),LoadInteger(udg_NzLedger,k,12))
+        else
+            call NzFx(LoadStr(udg_NzLedger,k,6),x,y,LoadReal(udg_NzLedger,k,10))
+        endif
+        if target!=null and LoadStr(udg_NzLedger,k,6)=="Cast\\EM03V2.mdx" then
+            call OfficerTrajectory(c,x,y,true)
+        endif
         if m==10 then
             call NzSentence(c,target,true)
         elseif target!=null then
@@ -9770,7 +9896,7 @@ function NzImpact takes nothing returns nothing
     set c=null
 endfunction
 
-function NzQueue takes unit c, unit target, real x, real y, real radius, real p, integer m, string fx, real scale, real delay returns nothing
+function NzQueueStyle takes unit c, unit target, real x, real y, real radius, real p, integer m, string fx, real scale, real delay, integer style returns nothing
     local timer t=CreateTimer()
     local integer k=GetHandleId(t)
     call SaveUnitHandle(udg_NzLedger,k,0,c)
@@ -9783,9 +9909,18 @@ function NzQueue takes unit c, unit target, real x, real y, real radius, real p,
     if target!=null then
         call SaveUnitHandle(udg_NzLedger,k,7,target)
     endif
+    call SaveInteger(udg_NzLedger,k,12,style)
     call SaveReal(udg_NzLedger,k,10,scale)
+    if target!=null then
+        call SaveReal(udg_NzLedger,k,11,OfficerCueAngle(c,GetUnitX(target),GetUnitY(target)))
+    else
+        call SaveReal(udg_NzLedger,k,11,OfficerCueAngle(c,x,y))
+    endif
     call TimerStart(t,delay,false,function NzImpact)
     set t=null
+endfunction
+function NzQueue takes unit c, unit target, real x, real y, real radius, real p, integer m, string fx, real scale, real delay returns nothing
+    call NzQueueStyle(c,target,x,y,radius,p,m,fx,scale,delay,0)
 endfunction
 
 function NzSealEnd takes nothing returns nothing
@@ -9808,13 +9943,6 @@ function NzSeal takes real x, real y, real r, real seconds, integer red, integer
     set t=null
 endfunction
 
-function NzBeamEnd takes nothing returns nothing
-    local timer t=GetExpiredTimer()
-    call DestroyLightning(LoadLightningHandle(udg_NzLedger,GetHandleId(t),0))
-    call FlushChildHashtable(udg_NzLedger,GetHandleId(t))
-    call DestroyTimer(t)
-    set t=null
-endfunction
 function NzBeam takes unit a, unit b returns nothing
     local timer t=CreateTimer()
     local lightning l=AddLightning("CLPB",true,GetUnitX(a),GetUnitY(a),GetUnitX(b),GetUnitY(b))
@@ -9824,7 +9952,7 @@ function NzBeam takes unit a, unit b returns nothing
     set l=null
 endfunction
 
-function NzFork takes unit c, unit target, integer limit returns nothing
+function NzForkStyle takes unit c, unit target, integer limit, string path, integer style returns nothing
     local group seen=CreateGroup()
     local group near=CreateGroup()
     local unit u=target
@@ -9837,8 +9965,12 @@ function NzFork takes unit c, unit target, integer limit returns nothing
     loop
         exitwhen u==null or i>=limit
         call GroupAddUnit(seen,u)
+        if style==0 or LoadInteger(udg_NzLedger,-25813,style)==4 then
         call DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\Bolt\\BoltImpact.mdl",u,"origin"))
         call NzBeam(last,u)
+        else
+            call NzSchoolCue(path,GetUnitX(u),GetUnitY(u),.76,OfficerCueAngle(last,GetUnitX(u),GetUnitY(u)),style)
+        endif
         call NzStrike(c,u,4600.-250.*i)
         set last=u
         set best=null
@@ -9866,6 +9998,9 @@ function NzFork takes unit c, unit target, integer limit returns nothing
     set last=null
     set best=null
     set u=null
+endfunction
+function NzFork takes unit c, unit target, integer limit returns nothing
+    call NzForkStyle(c,target,limit,"",0)
 endfunction
 
 function NzFormation takes player p, integer raw, integer count, real x, real y, real radius, real life returns nothing
@@ -9908,14 +10043,17 @@ function NzDeath takes unit c, unit target, boolean single returns nothing
     set g=null
 endfunction
 
-function NzLine takes unit c, real x, real y, real length, real radius, real power, string fx returns nothing
+function NzLineStyle takes unit c, real x, real y, real length, real radius, real power, string fx, integer style returns nothing
     local real a=Atan2(y-GetUnitY(c),x-GetUnitX(c))
     local integer i=1
     loop
         exitwhen i>3
-        call NzQueue(c,null,GetUnitX(c)+Cos(a)*i*length/3,GetUnitY(c)+Sin(a)*i*length/3,radius,power,0,fx,1.65,.12*i)
+        call NzQueueStyle(c,null,GetUnitX(c)+Cos(a)*i*length/3,GetUnitY(c)+Sin(a)*i*length/3,radius,power,0,fx,1.65,.12*i,style)
         set i=i+1
     endloop
+endfunction
+function NzLine takes unit c, real x, real y, real length, real radius, real power, string fx returns nothing
+    call NzLineStyle(c,x,y,length,radius,power,fx,0)
 endfunction
 
 function NzGate takes unit c, real x, real y, boolean allies returns nothing
@@ -17100,6 +17238,18 @@ function CourtLoad1 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'N000',236,20282)
     call SaveInteger(udg_NzLedger,'N000',237,675)
     call SaveInteger(udg_NzLedger,'N000',238,20282)
+    call SaveStr(udg_NzLedger,'N000','C00O',"Cast\\N000V0.mdx")
+    call SaveStr(udg_NzLedger,'N000','C00P',"Cast\\N000V1.mdx")
+    call SaveStr(udg_NzLedger,'N000','C00Q',"Cast\\N000V2.mdx")
+    call SaveStr(udg_NzLedger,'N000','C00R',"Cast\\N000V7.mdx")
+    call SaveStr(udg_NzLedger,'N000','C00W',"Cast\\N000V0.mdx")
+    call SaveStr(udg_NzLedger,'N000','C00X',"Cast\\N000V1.mdx")
+    call SaveStr(udg_NzLedger,'N000','C00Y',"Cast\\N000V2.mdx")
+    call SaveStr(udg_NzLedger,'N000','C00Z',"Cast\\N000V7.mdx")
+    call SaveStr(udg_NzLedger,'N000','C000',"Cast\\N000V0.mdx")
+    call SaveStr(udg_NzLedger,'N000','C001',"Cast\\N000V1.mdx")
+    call SaveStr(udg_NzLedger,'N000','C002',"Cast\\N000V2.mdx")
+    call SaveStr(udg_NzLedger,'N000','C003',"Cast\\N000V7.mdx")
 endfunction
 
 function CourtLoad2 takes nothing returns nothing
@@ -17197,6 +17347,18 @@ function CourtLoad2 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'E000',237,10554)
     call SaveInteger(udg_NzLedger,'E000',238,10554)
     call SaveInteger(udg_NzLedger,'E000',239,10965)
+    call SaveStr(udg_NzLedger,'E000','C01G',"Cast\\E000V0.mdx")
+    call SaveStr(udg_NzLedger,'E000','C01H',"Cast\\E000V2.mdx")
+    call SaveStr(udg_NzLedger,'E000','C01I',"Cast\\E000V0.mdx")
+    call SaveStr(udg_NzLedger,'E000','C01J',"Cast\\E000V4.mdx")
+    call SaveStr(udg_NzLedger,'E000','C01O',"Cast\\E000V0.mdx")
+    call SaveStr(udg_NzLedger,'E000','C01P',"Cast\\E000V2.mdx")
+    call SaveStr(udg_NzLedger,'E000','C01Q',"Cast\\E000V0.mdx")
+    call SaveStr(udg_NzLedger,'E000','C01R',"Cast\\E000V4.mdx")
+    call SaveStr(udg_NzLedger,'E000','C014',"Cast\\E000V0.mdx")
+    call SaveStr(udg_NzLedger,'E000','C015',"Cast\\E000V2.mdx")
+    call SaveStr(udg_NzLedger,'E000','C016',"Cast\\E000V0.mdx")
+    call SaveStr(udg_NzLedger,'E000','C017',"Cast\\E000V4.mdx")
 endfunction
 
 function CourtLoad3 takes nothing returns nothing
@@ -17297,6 +17459,18 @@ function CourtLoad3 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'E001',236,10188)
     call SaveInteger(udg_NzLedger,'E001',238,20188)
     call SaveInteger(udg_NzLedger,'E001',239,188)
+    call SaveStr(udg_NzLedger,'E001','C028',"Cast\\E001V0.mdx")
+    call SaveStr(udg_NzLedger,'E001','C029',"Cast\\E001V1.mdx")
+    call SaveStr(udg_NzLedger,'E001','C02A',"Cast\\E001V7.mdx")
+    call SaveStr(udg_NzLedger,'E001','C02B',"Cast\\E001V5.mdx")
+    call SaveStr(udg_NzLedger,'E001','C02G',"Cast\\E001V0.mdx")
+    call SaveStr(udg_NzLedger,'E001','C02H',"Cast\\E001V1.mdx")
+    call SaveStr(udg_NzLedger,'E001','C02I',"Cast\\E001V7.mdx")
+    call SaveStr(udg_NzLedger,'E001','C02J',"Cast\\E001V5.mdx")
+    call SaveStr(udg_NzLedger,'E001','C01W',"Cast\\E001V0.mdx")
+    call SaveStr(udg_NzLedger,'E001','C01X',"Cast\\E001V1.mdx")
+    call SaveStr(udg_NzLedger,'E001','C01Y',"Cast\\E001V7.mdx")
+    call SaveStr(udg_NzLedger,'E001','C01Z',"Cast\\E001V5.mdx")
 endfunction
 
 function CourtLoad4 takes nothing returns nothing
@@ -17399,6 +17573,18 @@ function CourtLoad4 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'N001',237,282)
     call SaveInteger(udg_NzLedger,'N001',238,10554)
     call SaveInteger(udg_NzLedger,'N001',239,20045)
+    call SaveStr(udg_NzLedger,'N001','C030',"Cast\\N001V6.mdx")
+    call SaveStr(udg_NzLedger,'N001','C031',"Cast\\N001V2.mdx")
+    call SaveStr(udg_NzLedger,'N001','C032',"Cast\\N001V7.mdx")
+    call SaveStr(udg_NzLedger,'N001','C033',"Cast\\N001V0.mdx")
+    call SaveStr(udg_NzLedger,'N001','C038',"Cast\\N001V6.mdx")
+    call SaveStr(udg_NzLedger,'N001','C039',"Cast\\N001V2.mdx")
+    call SaveStr(udg_NzLedger,'N001','C03A',"Cast\\N001V7.mdx")
+    call SaveStr(udg_NzLedger,'N001','C03B',"Cast\\N001V0.mdx")
+    call SaveStr(udg_NzLedger,'N001','C02O',"Cast\\N001V6.mdx")
+    call SaveStr(udg_NzLedger,'N001','C02P',"Cast\\N001V2.mdx")
+    call SaveStr(udg_NzLedger,'N001','C02Q',"Cast\\N001V7.mdx")
+    call SaveStr(udg_NzLedger,'N001','C02R',"Cast\\N001V0.mdx")
 endfunction
 
 function CourtLoad5 takes nothing returns nothing
@@ -17499,6 +17685,18 @@ function CourtLoad5 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'E002',236,10048)
     call SaveInteger(udg_NzLedger,'E002',237,20282)
     call SaveInteger(udg_NzLedger,'E002',239,20188)
+    call SaveStr(udg_NzLedger,'E002','C03S',"Cast\\E002V0.mdx")
+    call SaveStr(udg_NzLedger,'E002','C03T',"Cast\\E002V5.mdx")
+    call SaveStr(udg_NzLedger,'E002','C03U',"Cast\\E002V2.mdx")
+    call SaveStr(udg_NzLedger,'E002','C03V',"Cast\\E002V2.mdx")
+    call SaveStr(udg_NzLedger,'E002','C040',"Cast\\E002V0.mdx")
+    call SaveStr(udg_NzLedger,'E002','C041',"Cast\\E002V5.mdx")
+    call SaveStr(udg_NzLedger,'E002','C042',"Cast\\E002V2.mdx")
+    call SaveStr(udg_NzLedger,'E002','C043',"Cast\\E002V2.mdx")
+    call SaveStr(udg_NzLedger,'E002','C03G',"Cast\\E002V0.mdx")
+    call SaveStr(udg_NzLedger,'E002','C03H',"Cast\\E002V5.mdx")
+    call SaveStr(udg_NzLedger,'E002','C03I',"Cast\\E002V2.mdx")
+    call SaveStr(udg_NzLedger,'E002','C03J',"Cast\\E002V2.mdx")
 endfunction
 
 function CourtLoad6 takes nothing returns nothing
@@ -17601,6 +17799,18 @@ function CourtLoad6 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'E003',237,282)
     call SaveInteger(udg_NzLedger,'E003',238,10554)
     call SaveInteger(udg_NzLedger,'E003',239,20045)
+    call SaveStr(udg_NzLedger,'E003','C04G',"Cast\\E003V0.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04H',"Cast\\E003V3.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04I',"Cast\\E003V6.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04J',"Cast\\E003V0.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04O',"Cast\\E003V0.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04P',"Cast\\E003V3.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04Q',"Cast\\E003V6.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04R',"Cast\\E003V0.mdx")
+    call SaveStr(udg_NzLedger,'E003','C048',"Cast\\E003V0.mdx")
+    call SaveStr(udg_NzLedger,'E003','C049',"Cast\\E003V3.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04A',"Cast\\E003V6.mdx")
+    call SaveStr(udg_NzLedger,'E003','C04B',"Cast\\E003V0.mdx")
 endfunction
 
 function CourtLoad7 takes nothing returns nothing
@@ -17701,6 +17911,18 @@ function CourtLoad7 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'H000',236,20282)
     call SaveInteger(udg_NzLedger,'H000',237,675)
     call SaveInteger(udg_NzLedger,'H000',238,20282)
+    call SaveStr(udg_NzLedger,'H000','C050',"Cast\\H000V1.mdx")
+    call SaveStr(udg_NzLedger,'H000','C051',"Cast\\H000V0.mdx")
+    call SaveStr(udg_NzLedger,'H000','C052',"Cast\\H000V3.mdx")
+    call SaveStr(udg_NzLedger,'H000','C053',"Cast\\H000V2.mdx")
+    call SaveStr(udg_NzLedger,'H000','C058',"Cast\\H000V1.mdx")
+    call SaveStr(udg_NzLedger,'H000','C059',"Cast\\H000V0.mdx")
+    call SaveStr(udg_NzLedger,'H000','C05A',"Cast\\H000V3.mdx")
+    call SaveStr(udg_NzLedger,'H000','C05B',"Cast\\H000V2.mdx")
+    call SaveStr(udg_NzLedger,'H000','C04S',"Cast\\H000V1.mdx")
+    call SaveStr(udg_NzLedger,'H000','C04T',"Cast\\H000V0.mdx")
+    call SaveStr(udg_NzLedger,'H000','C04U',"Cast\\H000V3.mdx")
+    call SaveStr(udg_NzLedger,'H000','C04V',"Cast\\H000V2.mdx")
 endfunction
 
 function CourtLoad8 takes nothing returns nothing
@@ -17789,6 +18011,18 @@ function CourtLoad8 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'H001',235,10048)
     call SaveInteger(udg_NzLedger,'H001',236,675)
     call SaveInteger(udg_NzLedger,'H001',237,20048)
+    call SaveStr(udg_NzLedger,'H001','C05O',"Cast\\H001V2.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05P',"Cast\\H001V0.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05Q',"Cast\\H001V0.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05R',"Cast\\H001V3.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05W',"Cast\\H001V2.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05X',"Cast\\H001V0.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05Y',"Cast\\H001V0.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05Z',"Cast\\H001V3.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05C',"Cast\\H001V2.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05D',"Cast\\H001V0.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05E',"Cast\\H001V0.mdx")
+    call SaveStr(udg_NzLedger,'H001','C05F',"Cast\\H001V3.mdx")
 endfunction
 
 function CourtLoad9 takes nothing returns nothing
@@ -17889,6 +18123,18 @@ function CourtLoad9 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'EM00',236,20282)
     call SaveInteger(udg_NzLedger,'EM00',237,675)
     call SaveInteger(udg_NzLedger,'EM00',238,20282)
+    call SaveStr(udg_NzLedger,'EM00','C050',"Cast\\EM00V0.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C067',"Cast\\EM00V2.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C068',"Cast\\EM00V1.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C069',"Cast\\EM00V3.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C058',"Cast\\EM00V0.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C06A',"Cast\\EM00V2.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C06B',"Cast\\EM00V1.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C06C',"Cast\\EM00V3.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C04S',"Cast\\EM00V0.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C064',"Cast\\EM00V2.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C065',"Cast\\EM00V1.mdx")
+    call SaveStr(udg_NzLedger,'EM00','C066',"Cast\\EM00V3.mdx")
 endfunction
 
 function CourtLoad10 takes nothing returns nothing
@@ -17986,6 +18232,18 @@ function CourtLoad10 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'EM01',237,20048)
     call SaveInteger(udg_NzLedger,'EM01',238,554)
     call SaveInteger(udg_NzLedger,'EM01',239,20045)
+    call SaveStr(udg_NzLedger,'EM01','C06H',"Cast\\EM01V3.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06I',"Cast\\EM01V4.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06J',"Cast\\EM01V0.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06K',"Cast\\EM01V6.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06P',"Cast\\EM01V3.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06Q',"Cast\\EM01V4.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06R',"Cast\\EM01V0.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06S',"Cast\\EM01V6.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06D',"Cast\\EM01V3.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06E',"Cast\\EM01V4.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06F',"Cast\\EM01V0.mdx")
+    call SaveStr(udg_NzLedger,'EM01','C06G',"Cast\\EM01V6.mdx")
 endfunction
 
 function CourtLoad11 takes nothing returns nothing
@@ -18084,6 +18342,18 @@ function CourtLoad11 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'EM02',236,20045)
     call SaveInteger(udg_NzLedger,'EM02',237,20048)
     call SaveInteger(udg_NzLedger,'EM02',239,20045)
+    call SaveStr(udg_NzLedger,'EM02','C079',"Cast\\EM02V1.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C07A',"Cast\\EM02V2.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C07B',"Cast\\EM02V3.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C07C',"Cast\\EM02V4.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C07H',"Cast\\EM02V1.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C07I',"Cast\\EM02V2.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C07J',"Cast\\EM02V3.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C07K',"Cast\\EM02V4.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C06X',"Cast\\EM02V1.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C06Y',"Cast\\EM02V2.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C06Z',"Cast\\EM02V3.mdx")
+    call SaveStr(udg_NzLedger,'EM02','C070',"Cast\\EM02V4.mdx")
 endfunction
 
 function CourtLoad12 takes nothing returns nothing
@@ -18184,6 +18454,18 @@ function CourtLoad12 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'EM03',236,10554)
     call SaveInteger(udg_NzLedger,'EM03',237,10554)
     call SaveInteger(udg_NzLedger,'EM03',239,20045)
+    call SaveStr(udg_NzLedger,'EM03','C07X',"Cast\\EM03V1.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C07Y',"Cast\\EM03V2.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C07Z',"Cast\\EM03V3.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C080',"Cast\\EM03V7.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C085',"Cast\\EM03V1.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C086',"Cast\\EM03V2.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C087',"Cast\\EM03V3.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C088',"Cast\\EM03V7.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C07P',"Cast\\EM03V1.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C07Q',"Cast\\EM03V2.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C07R',"Cast\\EM03V3.mdx")
+    call SaveStr(udg_NzLedger,'EM03','C07S',"Cast\\EM03V7.mdx")
 endfunction
 
 function CourtLoad13 takes nothing returns nothing
@@ -18280,6 +18562,18 @@ function CourtLoad13 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'EM04',234,675)
     call SaveInteger(udg_NzLedger,'EM04',235,10554)
     call SaveInteger(udg_NzLedger,'EM04',237,675)
+    call SaveStr(udg_NzLedger,'EM04','C08P',"Cast\\EM04V1.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08Q',"Cast\\EM04V2.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08R',"Cast\\EM04V0.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08S',"Cast\\EM04V6.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08X',"Cast\\EM04V1.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08Y',"Cast\\EM04V2.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08Z',"Cast\\EM04V0.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C090',"Cast\\EM04V6.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08D',"Cast\\EM04V1.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08E',"Cast\\EM04V2.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08F',"Cast\\EM04V0.mdx")
+    call SaveStr(udg_NzLedger,'EM04','C08G',"Cast\\EM04V6.mdx")
 endfunction
 
 function CourtLoad14 takes nothing returns nothing
@@ -18380,6 +18674,18 @@ function CourtLoad14 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'EM05',236,10965)
     call SaveInteger(udg_NzLedger,'EM05',237,10048)
     call SaveInteger(udg_NzLedger,'EM05',238,10554)
+    call SaveStr(udg_NzLedger,'EM05','C09H',"Cast\\EM05V0.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C09I',"Cast\\EM05V1.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C09J',"Cast\\EM05V2.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C09K',"Cast\\EM05V3.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C09P',"Cast\\EM05V0.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C09Q',"Cast\\EM05V1.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C09R',"Cast\\EM05V2.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C09S',"Cast\\EM05V3.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C095',"Cast\\EM05V0.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C096',"Cast\\EM05V1.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C097',"Cast\\EM05V2.mdx")
+    call SaveStr(udg_NzLedger,'EM05','C098',"Cast\\EM05V3.mdx")
 endfunction
 
 function CourtLoad15 takes nothing returns nothing
@@ -18475,6 +18781,18 @@ function CourtLoad15 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ01',236,20282)
     call SaveInteger(udg_NzLedger,'NZ01',237,675)
     call SaveInteger(udg_NzLedger,'NZ01',238,20282)
+    call SaveStr(udg_NzLedger,'NZ01','C0A1',"Cast\\NZ01V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A2',"Cast\\NZ01V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A3',"Cast\\NZ01V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A4',"Cast\\NZ01V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A5',"Cast\\NZ01V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A6',"Cast\\NZ01V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A7',"Cast\\NZ01V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A8',"Cast\\NZ01V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C09X',"Cast\\NZ01V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C09Y',"Cast\\NZ01V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C09Z',"Cast\\NZ01V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ01','C0A0',"Cast\\NZ01V1.mdx")
 endfunction
 
 function CourtLoad16 takes nothing returns nothing
@@ -18577,6 +18895,18 @@ function CourtLoad16 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ02',237,282)
     call SaveInteger(udg_NzLedger,'NZ02',238,10554)
     call SaveInteger(udg_NzLedger,'NZ02',239,20045)
+    call SaveStr(udg_NzLedger,'NZ02','C0AD',"Cast\\NZ02V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AE',"Cast\\NZ02V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AF',"Cast\\NZ02V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AG',"Cast\\NZ02V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AH',"Cast\\NZ02V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AI',"Cast\\NZ02V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AJ',"Cast\\NZ02V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AK',"Cast\\NZ02V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0A9',"Cast\\NZ02V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AA',"Cast\\NZ02V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AB',"Cast\\NZ02V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ02','C0AC',"Cast\\NZ02V2.mdx")
 endfunction
 
 function CourtLoad17 takes nothing returns nothing
@@ -18672,6 +19002,18 @@ function CourtLoad17 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ03',236,20282)
     call SaveInteger(udg_NzLedger,'NZ03',237,675)
     call SaveInteger(udg_NzLedger,'NZ03',238,20282)
+    call SaveStr(udg_NzLedger,'NZ03','C0AP',"Cast\\NZ03V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AQ',"Cast\\NZ03V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AR',"Cast\\NZ03V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AS',"Cast\\NZ03V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AT',"Cast\\NZ03V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AU',"Cast\\NZ03V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AV',"Cast\\NZ03V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AW',"Cast\\NZ03V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AL',"Cast\\NZ03V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AM',"Cast\\NZ03V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AN',"Cast\\NZ03V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ03','C0AO',"Cast\\NZ03V3.mdx")
 endfunction
 
 function CourtLoad18 takes nothing returns nothing
@@ -18760,6 +19102,18 @@ function CourtLoad18 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ04',236,20045)
     call SaveInteger(udg_NzLedger,'NZ04',237,20048)
     call SaveInteger(udg_NzLedger,'NZ04',239,20045)
+    call SaveStr(udg_NzLedger,'NZ04','C0B5',"Cast\\NZ04V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0B6',"Cast\\NZ04V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0B7',"Cast\\NZ04V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0B8',"Cast\\NZ04V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0BD',"Cast\\NZ04V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0BE',"Cast\\NZ04V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0BF',"Cast\\NZ04V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0BG',"Cast\\NZ04V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0AX',"Cast\\NZ04V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0AY',"Cast\\NZ04V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0AZ',"Cast\\NZ04V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ04','C0B0',"Cast\\NZ04V3.mdx")
 endfunction
 
 function CourtLoad19 takes nothing returns nothing
@@ -18853,6 +19207,18 @@ function CourtLoad19 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ05',234,282)
     call SaveInteger(udg_NzLedger,'NZ05',236,10188)
     call SaveInteger(udg_NzLedger,'NZ05',237,20188)
+    call SaveStr(udg_NzLedger,'NZ05','C0BP',"Cast\\NZ05V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BQ',"Cast\\NZ05V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BR',"Cast\\NZ05V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BS',"Cast\\NZ05V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BT',"Cast\\NZ05V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BU',"Cast\\NZ05V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BV',"Cast\\NZ05V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BW',"Cast\\NZ05V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BH',"Cast\\NZ05V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BI',"Cast\\NZ05V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BJ',"Cast\\NZ05V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ05','C0BK',"Cast\\NZ05V5.mdx")
 endfunction
 
 function CourtLoad20 takes nothing returns nothing
@@ -18939,6 +19305,18 @@ function CourtLoad20 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ06',233,20188)
     call SaveInteger(udg_NzLedger,'NZ06',234,10048)
     call SaveInteger(udg_NzLedger,'NZ06',238,20188)
+    call SaveStr(udg_NzLedger,'NZ06','C0CL',"Cast\\NZ06V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0CM',"Cast\\NZ06V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0CN',"Cast\\NZ06V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0CO',"Cast\\NZ06V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0CT',"Cast\\NZ06V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0CU',"Cast\\NZ06V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0CV',"Cast\\NZ06V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0CW',"Cast\\NZ06V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0C1',"Cast\\NZ06V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0C2',"Cast\\NZ06V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0C3',"Cast\\NZ06V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ06','C0C4',"Cast\\NZ06V6.mdx")
 endfunction
 
 function CourtLoad21 takes nothing returns nothing
@@ -19032,6 +19410,18 @@ function CourtLoad21 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ07',233,10965)
     call SaveInteger(udg_NzLedger,'NZ07',235,20045)
     call SaveInteger(udg_NzLedger,'NZ07',237,675)
+    call SaveStr(udg_NzLedger,'NZ07','C0D5',"Cast\\NZ07V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D6',"Cast\\NZ07V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D7',"Cast\\NZ07V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D8',"Cast\\NZ07V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D9',"Cast\\NZ07V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0DA',"Cast\\NZ07V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0DB',"Cast\\NZ07V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0DC',"Cast\\NZ07V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D1',"Cast\\NZ07V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D2',"Cast\\NZ07V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D3',"Cast\\NZ07V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ07','C0D4',"Cast\\NZ07V3.mdx")
 endfunction
 
 function CourtLoad22 takes nothing returns nothing
@@ -19129,6 +19519,18 @@ function CourtLoad22 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ08',236,10965)
     call SaveInteger(udg_NzLedger,'NZ08',237,10048)
     call SaveInteger(udg_NzLedger,'NZ08',238,10554)
+    call SaveStr(udg_NzLedger,'NZ08','C0DH',"Cast\\NZ08V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DI',"Cast\\NZ08V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DJ',"Cast\\NZ08V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DK',"Cast\\NZ08V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DL',"Cast\\NZ08V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DM',"Cast\\NZ08V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DN',"Cast\\NZ08V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DO',"Cast\\NZ08V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DD',"Cast\\NZ08V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DE',"Cast\\NZ08V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DF',"Cast\\NZ08V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ08','C0DG',"Cast\\NZ08V6.mdx")
 endfunction
 
 function CourtLoad23 takes nothing returns nothing
@@ -19227,6 +19629,18 @@ function CourtLoad23 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ09',235,282)
     call SaveInteger(udg_NzLedger,'NZ09',238,10048)
     call SaveInteger(udg_NzLedger,'NZ09',239,10188)
+    call SaveStr(udg_NzLedger,'NZ09','C0DX',"Cast\\NZ09V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0DY',"Cast\\NZ09V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0DZ',"Cast\\NZ09V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0E0',"Cast\\NZ09V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0E1',"Cast\\NZ09V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0E2',"Cast\\NZ09V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0E3',"Cast\\NZ09V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0E4',"Cast\\NZ09V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0DP',"Cast\\NZ09V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0DQ',"Cast\\NZ09V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0DR',"Cast\\NZ09V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ09','C0DS',"Cast\\NZ09V3.mdx")
 endfunction
 
 function CourtLoad24 takes nothing returns nothing
@@ -19318,6 +19732,18 @@ function CourtLoad24 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ10',235,282)
     call SaveInteger(udg_NzLedger,'NZ10',238,10048)
     call SaveInteger(udg_NzLedger,'NZ10',239,10188)
+    call SaveStr(udg_NzLedger,'NZ10','C0ED',"Cast\\NZ10V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EE',"Cast\\NZ10V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EF',"Cast\\NZ10V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EG',"Cast\\NZ10V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EL',"Cast\\NZ10V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EM',"Cast\\NZ10V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EN',"Cast\\NZ10V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EO',"Cast\\NZ10V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0E9',"Cast\\NZ10V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EA',"Cast\\NZ10V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EB',"Cast\\NZ10V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ10','C0EC',"Cast\\NZ10V2.mdx")
 endfunction
 
 function CourtLoad25 takes nothing returns nothing
@@ -19407,6 +19833,18 @@ function CourtLoad25 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ11',236,20048)
     call SaveInteger(udg_NzLedger,'NZ11',237,20045)
     call SaveInteger(udg_NzLedger,'NZ11',239,20045)
+    call SaveStr(udg_NzLedger,'NZ11','C0F0',"Cast\\NZ11V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0F1',"Cast\\NZ11V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0F2',"Cast\\NZ11V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0F3',"Cast\\NZ11V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0F7',"Cast\\NZ11V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0F8',"Cast\\NZ11V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0F9',"Cast\\NZ11V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0FA',"Cast\\NZ11V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0EP',"Cast\\NZ11V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0EQ',"Cast\\NZ11V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0ER',"Cast\\NZ11V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ11','C0ES',"Cast\\NZ11V2.mdx")
 endfunction
 
 function CourtLoad26 takes nothing returns nothing
@@ -19502,6 +19940,18 @@ function CourtLoad26 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ12',236,20048)
     call SaveInteger(udg_NzLedger,'NZ12',237,20045)
     call SaveInteger(udg_NzLedger,'NZ12',239,20045)
+    call SaveStr(udg_NzLedger,'NZ12','C0FJ',"Cast\\NZ12V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FK',"Cast\\NZ12V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FL',"Cast\\NZ12V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FM',"Cast\\NZ12V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FN',"Cast\\NZ12V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FO',"Cast\\NZ12V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FP',"Cast\\NZ12V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FQ',"Cast\\NZ12V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FF',"Cast\\NZ12V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FG',"Cast\\NZ12V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FH',"Cast\\NZ12V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ12','C0FI',"Cast\\NZ12V1.mdx")
 endfunction
 
 function CourtLoad27 takes nothing returns nothing
@@ -19597,6 +20047,18 @@ function CourtLoad27 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ13',236,20045)
     call SaveInteger(udg_NzLedger,'NZ13',237,20048)
     call SaveInteger(udg_NzLedger,'NZ13',239,20045)
+    call SaveStr(udg_NzLedger,'NZ13','C0FV',"Cast\\NZ13V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FW',"Cast\\NZ13V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FX',"Cast\\NZ13V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FY',"Cast\\NZ13V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FZ',"Cast\\NZ13V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0G0',"Cast\\NZ13V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0G1',"Cast\\NZ13V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0G2',"Cast\\NZ13V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FR',"Cast\\NZ13V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FS',"Cast\\NZ13V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FT',"Cast\\NZ13V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ13','C0FU',"Cast\\NZ13V0.mdx")
 endfunction
 
 function CourtLoad28 takes nothing returns nothing
@@ -19699,6 +20161,18 @@ function CourtLoad28 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ14',237,10048)
     call SaveInteger(udg_NzLedger,'NZ14',238,20282)
     call SaveInteger(udg_NzLedger,'NZ14',239,675)
+    call SaveStr(udg_NzLedger,'NZ14','C0GR',"Cast\\NZ14V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0GS',"Cast\\NZ14V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0GT',"Cast\\NZ14V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0GU',"Cast\\NZ14V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0GZ',"Cast\\NZ14V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0H0',"Cast\\NZ14V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0H1',"Cast\\NZ14V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0H2',"Cast\\NZ14V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0G3',"Cast\\NZ14V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0G4',"Cast\\NZ14V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0G5',"Cast\\NZ14V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ14','C0G6',"Cast\\NZ14V0.mdx")
 endfunction
 
 function CourtLoad29 takes nothing returns nothing
@@ -19801,6 +20275,18 @@ function CourtLoad29 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ15',237,282)
     call SaveInteger(udg_NzLedger,'NZ15',238,10554)
     call SaveInteger(udg_NzLedger,'NZ15',239,20045)
+    call SaveStr(udg_NzLedger,'NZ15','C0HJ',"Cast\\NZ15V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HK',"Cast\\NZ15V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HL',"Cast\\NZ15V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HM',"Cast\\NZ15V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HR',"Cast\\NZ15V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HS',"Cast\\NZ15V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HT',"Cast\\NZ15V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HU',"Cast\\NZ15V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0H7',"Cast\\NZ15V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0H8',"Cast\\NZ15V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0H9',"Cast\\NZ15V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ15','C0HA',"Cast\\NZ15V7.mdx")
 endfunction
 
 function CourtLoad30 takes nothing returns nothing
@@ -19896,6 +20382,18 @@ function CourtLoad30 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ16',236,20282)
     call SaveInteger(udg_NzLedger,'NZ16',237,675)
     call SaveInteger(udg_NzLedger,'NZ16',238,20282)
+    call SaveStr(udg_NzLedger,'NZ16','C0IB',"Cast\\NZ16V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0IC',"Cast\\NZ16V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0ID',"Cast\\NZ16V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0IE',"Cast\\NZ16V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0IJ',"Cast\\NZ16V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0IK',"Cast\\NZ16V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0IL',"Cast\\NZ16V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0IM',"Cast\\NZ16V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0HZ',"Cast\\NZ16V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0I0',"Cast\\NZ16V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0I1',"Cast\\NZ16V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ16','C0I2',"Cast\\NZ16V3.mdx")
 endfunction
 
 function CourtLoad31 takes nothing returns nothing
@@ -19988,6 +20486,18 @@ function CourtLoad31 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ17',237,10048)
     call SaveInteger(udg_NzLedger,'NZ17',238,20282)
     call SaveInteger(udg_NzLedger,'NZ17',239,675)
+    call SaveStr(udg_NzLedger,'NZ17','C0IZ',"Cast\\NZ17V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0J0',"Cast\\NZ17V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0J1',"Cast\\NZ17V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0J2',"Cast\\NZ17V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0J7',"Cast\\NZ17V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0J8',"Cast\\NZ17V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0J9',"Cast\\NZ17V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0JA',"Cast\\NZ17V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0IR',"Cast\\NZ17V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0IS',"Cast\\NZ17V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0IT',"Cast\\NZ17V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ17','C0IU',"Cast\\NZ17V4.mdx")
 endfunction
 
 function CourtLoad32 takes nothing returns nothing
@@ -20083,6 +20593,18 @@ function CourtLoad32 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ18',236,10048)
     call SaveInteger(udg_NzLedger,'NZ18',237,20282)
     call SaveInteger(udg_NzLedger,'NZ18',239,20188)
+    call SaveStr(udg_NzLedger,'NZ18','C0JN',"Cast\\NZ18V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JO',"Cast\\NZ18V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JP',"Cast\\NZ18V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JQ',"Cast\\NZ18V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JV',"Cast\\NZ18V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JW',"Cast\\NZ18V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JX',"Cast\\NZ18V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JY',"Cast\\NZ18V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JB',"Cast\\NZ18V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JC',"Cast\\NZ18V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JD',"Cast\\NZ18V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ18','C0JE',"Cast\\NZ18V1.mdx")
 endfunction
 
 function CourtLoad33 takes nothing returns nothing
@@ -20173,6 +20695,18 @@ function CourtLoad33 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ19',235,20188)
     call SaveInteger(udg_NzLedger,'NZ19',236,10188)
     call SaveInteger(udg_NzLedger,'NZ19',237,20188)
+    call SaveStr(udg_NzLedger,'NZ19','C0KB',"Cast\\NZ19V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0KC',"Cast\\NZ19V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0KD',"Cast\\NZ19V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0KE',"Cast\\NZ19V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0KJ',"Cast\\NZ19V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0KK',"Cast\\NZ19V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0KL',"Cast\\NZ19V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0KM',"Cast\\NZ19V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0K3',"Cast\\NZ19V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0K4',"Cast\\NZ19V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0K5',"Cast\\NZ19V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ19','C0K6',"Cast\\NZ19V2.mdx")
 endfunction
 
 function CourtLoad34 takes nothing returns nothing
@@ -20256,6 +20790,18 @@ function CourtLoad34 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ20',229,20188)
     call SaveInteger(udg_NzLedger,'NZ20',234,20188)
     call SaveInteger(udg_NzLedger,'NZ20',238,20188)
+    call SaveStr(udg_NzLedger,'NZ20','C0KV',"Cast\\NZ20V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KW',"Cast\\NZ20V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KX',"Cast\\NZ20V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KY',"Cast\\NZ20V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KZ',"Cast\\NZ20V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0L0',"Cast\\NZ20V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0L1',"Cast\\NZ20V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0L2',"Cast\\NZ20V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KR',"Cast\\NZ20V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KS',"Cast\\NZ20V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KT',"Cast\\NZ20V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ20','C0KU',"Cast\\NZ20V0.mdx")
 endfunction
 
 function CourtLoad35 takes nothing returns nothing
@@ -20342,6 +20888,18 @@ function CourtLoad35 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ22',232,10188)
     call SaveInteger(udg_NzLedger,'NZ22',234,20188)
     call SaveInteger(udg_NzLedger,'NZ22',238,20188)
+    call SaveStr(udg_NzLedger,'NZ22','C0L7',"Cast\\NZ22V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0L8',"Cast\\NZ22V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0L9',"Cast\\NZ22V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0LA',"Cast\\NZ22V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0LB',"Cast\\NZ22V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0LC',"Cast\\NZ22V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0LD',"Cast\\NZ22V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0LE',"Cast\\NZ22V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0L3',"Cast\\NZ22V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0L4',"Cast\\NZ22V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0L5',"Cast\\NZ22V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ22','C0L6',"Cast\\NZ22V2.mdx")
 endfunction
 
 function CourtLoad36 takes nothing returns nothing
@@ -20434,6 +20992,18 @@ function CourtLoad36 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ24',236,20045)
     call SaveInteger(udg_NzLedger,'NZ24',237,20048)
     call SaveInteger(udg_NzLedger,'NZ24',239,20045)
+    call SaveStr(udg_NzLedger,'NZ24','C0LJ',"Cast\\NZ24V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LK',"Cast\\NZ24V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LL',"Cast\\NZ24V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LM',"Cast\\NZ24V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LN',"Cast\\NZ24V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LO',"Cast\\NZ24V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LP',"Cast\\NZ24V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LQ',"Cast\\NZ24V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LF',"Cast\\NZ24V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LG',"Cast\\NZ24V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LH',"Cast\\NZ24V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ24','C0LI',"Cast\\NZ24V7.mdx")
 endfunction
 
 function CourtLoad37 takes nothing returns nothing
@@ -20533,6 +21103,18 @@ function CourtLoad37 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ25',237,20048)
     call SaveInteger(udg_NzLedger,'NZ25',238,554)
     call SaveInteger(udg_NzLedger,'NZ25',239,20045)
+    call SaveStr(udg_NzLedger,'NZ25','C0LV',"Cast\\NZ25V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LW',"Cast\\NZ25V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LX',"Cast\\NZ25V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LY',"Cast\\NZ25V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LZ',"Cast\\NZ25V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0M0',"Cast\\NZ25V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0M1',"Cast\\NZ25V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0M2',"Cast\\NZ25V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LR',"Cast\\NZ25V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LS',"Cast\\NZ25V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LT',"Cast\\NZ25V7.mdx")
+    call SaveStr(udg_NzLedger,'NZ25','C0LU',"Cast\\NZ25V3.mdx")
 endfunction
 
 function CourtLoad38 takes nothing returns nothing
@@ -20621,6 +21203,18 @@ function CourtLoad38 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ26',236,20045)
     call SaveInteger(udg_NzLedger,'NZ26',237,20048)
     call SaveInteger(udg_NzLedger,'NZ26',239,20045)
+    call SaveStr(udg_NzLedger,'NZ26','C0M7',"Cast\\NZ26V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0M8',"Cast\\NZ26V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0M9',"Cast\\NZ26V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0MA',"Cast\\NZ26V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0MB',"Cast\\NZ26V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0MC',"Cast\\NZ26V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0MD',"Cast\\NZ26V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0ME',"Cast\\NZ26V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0M3',"Cast\\NZ26V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0M4',"Cast\\NZ26V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0M5',"Cast\\NZ26V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ26','C0M6',"Cast\\NZ26V6.mdx")
 endfunction
 
 function CourtLoad39 takes nothing returns nothing
@@ -20721,6 +21315,18 @@ function CourtLoad39 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ27',236,10965)
     call SaveInteger(udg_NzLedger,'NZ27',237,10048)
     call SaveInteger(udg_NzLedger,'NZ27',238,10554)
+    call SaveStr(udg_NzLedger,'NZ27','C0MJ',"Cast\\NZ27V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MK',"Cast\\NZ27V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0ML',"Cast\\NZ27V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MM',"Cast\\NZ27V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MN',"Cast\\NZ27V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MO',"Cast\\NZ27V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MP',"Cast\\NZ27V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MQ',"Cast\\NZ27V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MF',"Cast\\NZ27V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MG',"Cast\\NZ27V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MH',"Cast\\NZ27V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ27','C0MI',"Cast\\NZ27V3.mdx")
 endfunction
 
 function CourtLoad40 takes nothing returns nothing
@@ -20812,6 +21418,18 @@ function CourtLoad40 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ28',234,675)
     call SaveInteger(udg_NzLedger,'NZ28',236,10188)
     call SaveInteger(udg_NzLedger,'NZ28',237,20188)
+    call SaveStr(udg_NzLedger,'NZ28','C0MZ',"Cast\\NZ28V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0N0',"Cast\\NZ28V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0N1',"Cast\\NZ28V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0N2',"Cast\\NZ28V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0N7',"Cast\\NZ28V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0N8',"Cast\\NZ28V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0N9',"Cast\\NZ28V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0NA',"Cast\\NZ28V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0MR',"Cast\\NZ28V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0MS',"Cast\\NZ28V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0MT',"Cast\\NZ28V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ28','C0MU',"Cast\\NZ28V4.mdx")
 endfunction
 
 function CourtLoad41 takes nothing returns nothing
@@ -20901,6 +21519,18 @@ function CourtLoad41 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ29',233,10048)
     call SaveInteger(udg_NzLedger,'NZ29',234,10188)
     call SaveInteger(udg_NzLedger,'NZ29',238,20188)
+    call SaveStr(udg_NzLedger,'NZ29','C0NF',"Cast\\NZ29V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NG',"Cast\\NZ29V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NH',"Cast\\NZ29V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NI',"Cast\\NZ29V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NJ',"Cast\\NZ29V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NK',"Cast\\NZ29V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NL',"Cast\\NZ29V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NM',"Cast\\NZ29V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NB',"Cast\\NZ29V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NC',"Cast\\NZ29V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0ND',"Cast\\NZ29V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ29','C0NE',"Cast\\NZ29V3.mdx")
 endfunction
 
 function CourtLoad42 takes nothing returns nothing
@@ -20998,6 +21628,18 @@ function CourtLoad42 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ31',236,20045)
     call SaveInteger(udg_NzLedger,'NZ31',237,10048)
     call SaveInteger(udg_NzLedger,'NZ31',239,20282)
+    call SaveStr(udg_NzLedger,'NZ31','C0NV',"Cast\\NZ31V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0NW',"Cast\\NZ31V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0NX',"Cast\\NZ31V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0NY',"Cast\\NZ31V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0O3',"Cast\\NZ31V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0O4',"Cast\\NZ31V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0O5',"Cast\\NZ31V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0O6',"Cast\\NZ31V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0NN',"Cast\\NZ31V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0NO',"Cast\\NZ31V1.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0NP',"Cast\\NZ31V6.mdx")
+    call SaveStr(udg_NzLedger,'NZ31','C0NQ',"Cast\\NZ31V2.mdx")
 endfunction
 
 function CourtLoad43 takes nothing returns nothing
@@ -21092,6 +21734,18 @@ function CourtLoad43 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ32',236,20045)
     call SaveInteger(udg_NzLedger,'NZ32',237,10048)
     call SaveInteger(udg_NzLedger,'NZ32',239,20282)
+    call SaveStr(udg_NzLedger,'NZ32','C0OJ',"Cast\\NZ32V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OK',"Cast\\NZ32V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OL',"Cast\\NZ32V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OM',"Cast\\NZ32V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OR',"Cast\\NZ32V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OS',"Cast\\NZ32V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OT',"Cast\\NZ32V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OU',"Cast\\NZ32V3.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OB',"Cast\\NZ32V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OC',"Cast\\NZ32V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OD',"Cast\\NZ32V2.mdx")
+    call SaveStr(udg_NzLedger,'NZ32','C0OE',"Cast\\NZ32V3.mdx")
 endfunction
 
 function CourtLoad44 takes nothing returns nothing
@@ -21178,6 +21832,18 @@ function CourtLoad44 takes nothing returns nothing
     call SaveInteger(udg_NzLedger,'NZ33',233,10048)
     call SaveInteger(udg_NzLedger,'NZ33',235,675)
     call SaveInteger(udg_NzLedger,'NZ33',237,675)
+    call SaveStr(udg_NzLedger,'NZ33','C0P7',"Cast\\NZ33V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0P8',"Cast\\NZ33V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0P9',"Cast\\NZ33V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0PA',"Cast\\NZ33V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0PF',"Cast\\NZ33V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0PG',"Cast\\NZ33V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0PH',"Cast\\NZ33V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0PI',"Cast\\NZ33V4.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0OV',"Cast\\NZ33V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0OW',"Cast\\NZ33V0.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0OX',"Cast\\NZ33V5.mdx")
+    call SaveStr(udg_NzLedger,'NZ33','C0OY',"Cast\\NZ33V4.mdx")
 endfunction
 
 function CourtEquip takes unit c, integer page returns nothing
@@ -21393,8 +22059,9 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
     local integer summon
     local unit v
     local group g
-    local string fx="Abilities\\Spells\\Human\\ThunderClap\\ThunderClapCaster.mdl"
+    local string fx
     local integer family=CourtFamily(id)
+    local real arrivalAngle
     if u!=null then
         set x=GetUnitX(u)
         set y=GetUnitY(u)
@@ -21409,43 +22076,26 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
         return
     endif
     call SaveReal(udg_NzLedger,k,family,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
-    if mech==4 then
-        set fx="Abilities\\Spells\\Items\\AIhe\\AIheTarget.mdl"
-    elseif mech==8 then
-        set fx="Abilities\\Spells\\Orc\\LightningBolt\\LightningBoltMissile.mdl"
-    elseif mech==25 then
-        set fx="Objects\\Spawnmodels\\Human\\HumanBlood\\HumanBloodSmall0.mdl"
-    elseif mech==19 then
-        set fx="Abilities\\Spells\\Human\\FlameStrike\\FlameStrike1.mdl"
-    elseif mech==29 then
-        set fx="Abilities\\Spells\\Undead\\CarrionSwarm\\CarrionSwarmDamage.mdl"
-    elseif mech==18 then
-        set fx="Abilities\\Spells\\NightElf\\Blink\\BlinkTarget.mdl"
-    elseif mech==1 then
-        set fx="Abilities\\Spells\\Human\\DivineShield\\DivineShieldTarget.mdl"
-    elseif mech==6 then
-        set fx="Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl"
-    elseif mech==5 then
-        set fx="Abilities\\Weapons\\Rifle\\RifleImpact.mdl"
-    elseif mech==2 then
-        set fx="Abilities\\Spells\\NightElf\\EntanglingRoots\\EntanglingRootsTarget.mdl"
+    if HaveSavedString(udg_NzLedger,GetUnitTypeId(c),id) then
+        set fx=LoadStr(udg_NzLedger,GetUnitTypeId(c),id)
+    else
+        set fx=CourtVfx(mech)
     endif
-    if GetUnitTypeId(c)=='E003' then
-        set fx="Abilities\\Spells\\Undead\\VampiricAura\\VampiricAuraTarget.mdl"
-    elseif GetUnitTypeId(c)=='E001' then
-        set fx="Abilities\\Spells\\NightElf\\Tranquility\\TranquilityTarget.mdl"
-    elseif GetUnitTypeId(c)=='N001' then
-        set fx="Abilities\\Spells\\Undead\\FrostNova\\FrostNovaTarget.mdl"
-    elseif GetUnitTypeId(c)=='EM02' then
-        set fx="Abilities\\Spells\\Other\\Monsoon\\MonsoonBoltTarget.mdl"
-    elseif GetUnitTypeId(c)=='EM03' then
-        set fx="Abilities\\Weapons\\Rifle\\RifleImpact.mdl"
-    elseif GetUnitTypeId(c)=='EM04' then
-        set fx="Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl"
-    elseif GetUnitTypeId(c)=='EM05' then
-        set fx="Abilities\\Spells\\Undead\\CarrionSwarm\\CarrionSwarmDamage.mdl"
+    set arrivalAngle=OfficerCueAngle(c,x,y)
+    if mech==1 or mech==21 or mech==22 or mech==23 or mech==26 or mech==31 or mech==32 or mech==34 or mech==36 or mech==37 or mech==39 or mech==41 or mech==43 then
+        call OfficerGesture(c,11)
+    elseif mech==2 or mech==4 or mech==11 or mech==12 or mech==14 or mech==15 or mech==16 or mech==20 or mech==27 or mech==28 or mech==29 or mech==33 or mech==35 or mech==45 then
+        call OfficerGesture(c,10)
+    elseif mech==3 or mech==19 or mech==46 then
+        call OfficerGesture(c,9)
+    elseif mech==5 or mech==8 or mech==10 or mech==17 or mech==25 then
+        call OfficerGesture(c,8)
+    elseif mech==6 or mech==7 or mech==30 then
+        call OfficerGesture(c,2)
     endif
-    call NzSchoolCue(CourtVfx(mech),x,y,1.05,Atan2(y-GetUnitY(c),x-GetUnitX(c)),id)
+    if mech!=9 and mech!=24 and mech!=42 then
+        call NzSchoolCue(fx,x,y,1.05,OfficerCueAngle(c,x,y),id)
+    endif
     if mech==1 then
         call NzArea(c,x,y,480,p,7)
     elseif mech==2 then
@@ -21457,7 +22107,7 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
     elseif mech==5 then
         call NzStrike(c,u,p)
     elseif mech==6 then
-        call NzLine(c,x,y,900.,240.,p,fx)
+        call NzLineStyle(c,x,y,900.,240.,p,fx,id)
     elseif mech==7 then
         if GetWidgetLife(u)<BlzGetUnitMaxHP(u)*.25 then
             call NzSentence(c,u,false)
@@ -21465,15 +22115,16 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
             call NzStrike(c,u,p)
         endif
     elseif mech==8 then
-        call NzFork(c,u,p)
+        call NzForkStyle(c,u,p,fx,id)
     elseif mech==9 then
         if not IsTerrainPathable(x,y,PATHING_TYPE_WALKABILITY) then
             call SetUnitPosition(c,x,y)
+            call NzSchoolCue(fx,GetUnitX(c),GetUnitY(c),1.05,arrivalAngle,id)
         endif
     elseif mech==10 then
         loop
             exitwhen i>=3
-            call NzQueue(c,null,x,y,420,p,0,fx,1.2,.01+i*.7)
+            call NzQueueStyle(c,null,x,y,420,p,0,fx,1.2,.01+i*.7,id)
             set i=i+1
         endloop
     elseif mech==11 then
@@ -21515,7 +22166,7 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
     elseif mech==16 then
         loop
             exitwhen i>=2
-            call NzQueue(c,null,x,y,400,p,1,fx,1.2,.01+i*2.)
+            call NzQueueStyle(c,null,x,y,400,p,1,fx,1.2,.01+i*2.,id)
             set i=i+1
         endloop
     elseif mech==17 then
@@ -21528,7 +22179,7 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
     elseif mech==19 then
         loop
             exitwhen i>=3
-            call NzQueue(c,null,x,y,380+110.*i,p,0,fx,1.2,.01+i*.8)
+            call NzQueueStyle(c,null,x,y,380+110.*i,p,0,fx,1.2,.01+i*.8,id)
             set i=i+1
         endloop
     elseif mech==20 then
@@ -21558,22 +22209,23 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
         endif
     elseif mech==24 then
         call SetUnitPosition(c,GetUnitX(gg_unit_U000_0163)+160.,GetUnitY(gg_unit_U000_0163))
+            call NzSchoolCue(fx,GetUnitX(c),GetUnitY(c),1.05,arrivalAngle,id)
     elseif mech==25 then
         loop
             exitwhen i>=3
-            call NzQueue(c,u,x,y,0,p,0,fx,1.,.01+i*.7)
+            call NzQueueStyle(c,u,x,y,0,p,0,fx,1.,.01+i*.7,id)
             set i=i+1
         endloop
     elseif mech==26 then
         loop
             exitwhen i>=p
-            call NzQueue(c,null,x,y,390,600,1,fx,1.2,.01+i*2.)
+            call NzQueueStyle(c,null,x,y,390,600,1,fx,1.2,.01+i*2.,id)
             set i=i+1
         endloop
     elseif mech==27 then
         loop
             exitwhen i>=3
-            call NzQueue(c,null,x,y,420,p,1,fx,1.2,.01+i*.9)
+            call NzQueueStyle(c,null,x,y,420,p,1,fx,1.2,.01+i*.9,id)
             set i=i+1
         endloop
     elseif mech==28 then
@@ -21585,7 +22237,7 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
     elseif mech==30 then
         loop
             exitwhen i>=2
-            call NzQueue(c,u,x,y,0,p,0,fx,1.,.01+i*.22)
+            call NzQueueStyle(c,u,x,y,0,p,0,fx,1.,.01+i*.22,id)
             set i=i+1
         endloop
     elseif mech==31 then
@@ -21644,6 +22296,7 @@ function CourtAct takes unit c, unit u, integer id, real x, real y returns nothi
         call SaveReal(udg_NzLedger,GetHandleId(u),9,p)
     elseif mech==42 then
         call SetUnitPosition(c,x+85,y)
+            call NzSchoolCue(fx,GetUnitX(c),GetUnitY(c),1.05,arrivalAngle,id)
         call SetWidgetLife(u,GetWidgetLife(u)+p)
     elseif mech==43 then
         call SaveReal(udg_NzLedger,GetHandleId(c),8,NzClock()+8.)
@@ -22066,15 +22719,14 @@ function CompanyArt0 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv00' then
     set fx="Cast\\N000V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call CompanyWard(u,6200)
@@ -22084,41 +22736,35 @@ function CompanyArt0 takes unit c, unit u, integer id, real x, real y returns no
     endif
     elseif id=='Rv01' then
     set fx="Cast\\N000V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     call NzArea(c,x,y,260,3400,0)
     elseif id=='Rv02' then
     set fx="Cast\\N000V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzLine(c,x,y,800,210.,4100,fx)
     elseif id=='Rv03' then
     set fx="Cast\\N000V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,500,7200,7)
     call CompanyField(c,x,y,480,480,1)
     elseif id=='Rw00' then
     set fx="Cast\\N000V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call UnitRemoveBuffs(u,false,true)
     elseif id=='Rw01' then
     set fx="Cast\\N000V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,380,2100,3)
     elseif id=='Rw02' then
     set fx="Cast\\N000V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x+190*Cos(angle),y+190*Sin(angle))
@@ -22126,8 +22772,7 @@ function CompanyArt0 takes unit c, unit u, integer id, real x, real y returns no
     call NzFreeze(u,2)
     elseif id=='Rw03' then
     set fx="Cast\\N000V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,360,8400,7)
     call CompanyField(c,x,y,580,580,1)
@@ -22152,15 +22797,14 @@ function CompanyArt1 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv04' then
     set fx="Cast\\E000V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     set v=NzRaise(GetOwningPlayer(c),'nzDF',x,y,28.)
     call BlzSetUnitSkin(v,'NZ12')
@@ -22168,8 +22812,7 @@ function CompanyArt1 takes unit c, unit u, integer id, real x, real y returns no
     call CourtTemp(c,0,14,x,y)
     elseif id=='Rv05' then
     set fx="Cast\\E000V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-300*Cos(angle),y-300*Sin(angle))
@@ -22181,8 +22824,7 @@ function CompanyArt1 takes unit c, unit u, integer id, real x, real y returns no
     endif
     elseif id=='Rv06' then
     set fx="Cast\\E000V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,8300)
@@ -22192,23 +22834,20 @@ function CompanyArt1 takes unit c, unit u, integer id, real x, real y returns no
     endif
     elseif id=='Rv07' then
     set fx="Cast\\E000V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,18,x,y)
     call NzArea(c,x,y,420,2,2)
     elseif id=='Rw04' then
     set fx="Cast\\E000V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,22,x,y)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw05' then
     set fx="Cast\\E000V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -22218,15 +22857,13 @@ function CompanyArt1 takes unit c, unit u, integer id, real x, real y returns no
     call SetWidgetLife(u,GetWidgetLife(u)+1350)
     elseif id=='Rw06' then
     set fx="Cast\\E000V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyField(c,x,y,390,3,2)
     call CompanyField(c,x,y,390,8,0)
     elseif id=='Rw07' then
     set fx="Cast\\E000V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     set v=LoadUnitHandle(udg_NzLedger,ck,-8124)
     if GetWidgetLife(v)>.405 then
@@ -22259,61 +22896,53 @@ function CompanyArt2 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv08' then
     set fx="Cast\\E001V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,420,1900,3)
     elseif id=='Rv09' then
     set fx="Cast\\E001V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,460,6800,0,fx,1.,1.3)
     elseif id=='Rv0A' then
     set fx="Cast\\E001V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,410,5200,7)
     elseif id=='Rv0B' then
     set fx="Cast\\E001V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzLine(c,x,y,1100,210.,3900,fx)
     call NzArea(c,x,y,260,2,2)
     elseif id=='Rw08' then
     set fx="Cast\\E001V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,470,3900,7)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw09' then
     set fx="Cast\\E001V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,340,3,2)
     elseif id=='Rw0A' then
     set fx="Cast\\E001V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,370,2400,3)
     call NzQueue(c,null,x,y,330,3800,0,fx,1.,1)
     elseif id=='Rw0B' then
     set fx="Cast\\E001V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,510,1400,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,510,1400,1,fx,1.,0.05+1*1.0)
@@ -22340,22 +22969,20 @@ function CompanyArt3 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv0C' then
     set fx="Cast\\N001V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,15)
     call IssueTargetOrder(u,"attack",c)
     elseif id=='Rv0D' then
     set fx="Cast\\N001V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     set dist=RMinBJ(410,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -22364,8 +22991,7 @@ function CompanyArt3 takes unit c, unit u, integer id, real x, real y returns no
     call NzArea(c,x,y,300,2,2)
     elseif id=='Rv0E' then
     set fx="Cast\\N001V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1950,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1950,0,fx,1.,0.02+1*.23)
@@ -22373,8 +22999,7 @@ function CompanyArt3 takes unit c, unit u, integer id, real x, real y returns no
     call NzQueue(c,u,x,y,0,1950,0,fx,1.,0.02+3*.23)
     elseif id=='Rv0F' then
     set fx="Cast\\N001V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,11200)
@@ -22384,15 +23009,13 @@ function CompanyArt3 takes unit c, unit u, integer id, real x, real y returns no
     endif
     elseif id=='Rw0C' then
     set fx="Cast\\N001V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call MarchTag(c,u,8)
     elseif id=='Rw0D' then
     set fx="Cast\\N001V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-220*Cos(angle),y-220*Sin(angle))
@@ -22400,15 +23023,13 @@ function CompanyArt3 takes unit c, unit u, integer id, real x, real y returns no
     call NzStrike(c,u,3100)
     elseif id=='Rw0E' then
     set fx="Cast\\N001V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,4800)
     call NzArea(c,x,y,250,2,2)
     elseif id=='Rw0F' then
     set fx="Cast\\N001V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,12500)
@@ -22437,21 +23058,19 @@ function CompanyArt4 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv0G' then
     set fx="Cast\\E002V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyField(c,x,y,520,5,2)
     elseif id=='Rv0H' then
     set fx="Cast\\E002V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x+300*Cos(0*bj_PI/4.),y+300*Sin(0*bj_PI/4.),180.,3200,0,fx,1.,.2+.11*0)
     call NzQueue(c,null,x+300*Cos(1*bj_PI/4.),y+300*Sin(1*bj_PI/4.),180.,3200,0,fx,1.,.2+.11*1)
@@ -22463,27 +23082,23 @@ function CompanyArt4 takes unit c, unit u, integer id, real x, real y returns no
     call NzQueue(c,null,x+300*Cos(7*bj_PI/4.),y+300*Sin(7*bj_PI/4.),180.,3200,0,fx,1.,.2+.11*7)
     elseif id=='Rv0I' then
     set fx="Cast\\E002V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'nzDC',3,x,y,135.,28.)
     elseif id=='Rv0J' then
     set fx="Cast\\E002V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFreeze(u,2)
     call NzStrike(c,u,4900)
     elseif id=='Rw0G' then
     set fx="Cast\\E002V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     elseif id=='Rw0H' then
     set fx="Cast\\E002V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1550,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1550,0,fx,1.,0.02+1*.23)
@@ -22491,15 +23106,13 @@ function CompanyArt4 takes unit c, unit u, integer id, real x, real y returns no
     call NzQueue(c,u,x,y,0,1550,0,fx,1.,0.02+3*.23)
     elseif id=='Rw0I' then
     set fx="Cast\\E002V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyField(c,x,y,380,3,2)
     call CourtTemp(c,0,10,x,y)
     elseif id=='Rw0J' then
     set fx="Cast\\E002V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,410,2600,0,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,410,2600,0,fx,1.,0.05+1*1.0)
@@ -22526,15 +23139,14 @@ function CompanyArt5 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv0K' then
     set fx="Cast\\E003V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     set val=GetWidgetLife(u)
@@ -22542,14 +23154,12 @@ function CompanyArt5 takes unit c, unit u, integer id, real x, real y returns no
     call SetWidgetLife(c,GetWidgetLife(c)+RMaxBJ(0.,val-GetWidgetLife(u)))
     elseif id=='Rv0L' then
     set fx="Cast\\E003V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'rvOF',4,x,y,135.,28.)
     elseif id=='Rv0M' then
     set fx="Cast\\E003V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if CompanyOffer(c) then
     call NzStrike(c,u,9300)
@@ -22559,8 +23169,7 @@ function CompanyArt5 takes unit c, unit u, integer id, real x, real y returns no
     endif
     elseif id=='Rv0N' then
     set fx="Cast\\E003V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     set v=NzRaise(GetOwningPlayer(c),'rvEC',x+100,y,20)
     call BlzSetUnitSkin(v,'E003')
@@ -22570,29 +23179,25 @@ function CompanyArt5 takes unit c, unit u, integer id, real x, real y returns no
     call SetUnitVertexColor(v,202,221,255,205)
     elseif id=='Rw0K' then
     set fx="Cast\\E003V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call MarchTag(c,u,10)
     elseif id=='Rw0L' then
     set fx="Cast\\E003V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,380,2300,4)
     elseif id=='Rw0M' then
     set fx="Cast\\E003V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,5,ox,oy)
     elseif id=='Rw0N' then
     set fx="Cast\\E003V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,8200)
@@ -22624,22 +23229,20 @@ function CompanyArt6 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv0O' then
     set fx="Cast\\H000V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call CompanyWard(u,4000)
     elseif id=='Rv0P' then
     set fx="Cast\\H000V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
@@ -22648,15 +23251,13 @@ function CompanyArt6 takes unit c, unit u, integer id, real x, real y returns no
     call NzStrike(c,u,6200)
     elseif id=='Rv0Q' then
     set fx="Cast\\H000V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call SetWidgetLife(u,GetWidgetLife(u)+5200)
     elseif id=='Rv0R' then
     set fx="Cast\\H000V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     set dist=RMinBJ(480,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -22665,28 +23266,24 @@ function CompanyArt6 takes unit c, unit u, integer id, real x, real y returns no
     call NzArea(c,x,y,300,4400,0)
     elseif id=='Rw0O' then
     set fx="Cast\\H000V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call SetWidgetLife(u,GetWidgetLife(u)+1300)
     elseif id=='Rw0P' then
     set fx="Cast\\H000V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call CompanyWard(u,3200)
     elseif id=='Rw0Q' then
     set fx="Cast\\H000V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,270,3300,3)
     elseif id=='Rw0R' then
     set fx="Cast\\H000V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzQueue(c,u,x,y,0,2100,0,fx,1.,0.02+0*.23)
@@ -22713,15 +23310,14 @@ function CompanyArt7 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv0S' then
     set fx="Cast\\H001V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     if CourtMember(GetUnitTypeId(u))>0 or u==gg_unit_U000_0163 then
     if LoadReal(udg_NzLedger,ck,633)<=NzClock() then
@@ -22733,30 +23329,26 @@ function CompanyArt7 takes unit c, unit u, integer id, real x, real y returns no
     endif
     elseif id=='Rv0T' then
     set fx="Cast\\H001V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,18)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     elseif id=='Rv0U' then
     set fx="Cast\\H001V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,8,ox,oy)
     call NzArea(c,x,y,300,2400,7)
     elseif id=='Rv0V' then
     set fx="Cast\\H001V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'hfoo',3,x,y,135.,28.)
     call CourtTemp(c,0,12,x,y)
     elseif id=='Rw0S' then
     set fx="Cast\\H001V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     if CourtMember(GetUnitTypeId(u))>0 or u==gg_unit_U000_0163 then
     if LoadReal(udg_NzLedger,ck,633)<=NzClock() then
@@ -22768,15 +23360,13 @@ function CompanyArt7 takes unit c, unit u, integer id, real x, real y returns no
     endif
     elseif id=='Rw0T' then
     set fx="Cast\\H001V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw0U' then
     set fx="Cast\\H001V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -22786,8 +23376,7 @@ function CompanyArt7 takes unit c, unit u, integer id, real x, real y returns no
     call CompanyWard(u,3200)
     elseif id=='Rw0V' then
     set fx="Cast\\H001V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     call UnitAddAbility(c,'Agho')
@@ -22813,22 +23402,20 @@ function CompanyArt8 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv0W' then
     set fx="Cast\\EM00V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzStrike(c,u,3200)
     elseif id=='Rv0X' then
     set fx="Cast\\EM00V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x+240*Cos(angle),y+240*Sin(angle))
@@ -22836,41 +23423,35 @@ function CompanyArt8 takes unit c, unit u, integer id, real x, real y returns no
     call NzFreeze(u,2)
     elseif id=='Rv0Y' then
     set fx="Cast\\EM00V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,320,3900,7)
     elseif id=='Rv0Z' then
     set fx="Cast\\EM00V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call UnitRemoveBuffs(u,false,true)
     elseif id=='Rw0W' then
     set fx="Cast\\EM00V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,4200)
     call CompanyField(c,x,y,300,300,1)
     elseif id=='Rw0X' then
     set fx="Cast\\EM00V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFreeze(u,2)
     call NzStrike(c,u,2100)
     elseif id=='Rw0Y' then
     set fx="Cast\\EM00V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(u,4300)
     elseif id=='Rw0Z' then
     set fx="Cast\\EM00V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     set dist=RMinBJ(390,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -22898,35 +23479,31 @@ function CompanyArt9 takes unit c, unit u, integer id, real x, real y returns no
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv10' then
     set fx="Cast\\EM01V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,22,x,y)
     elseif id=='Rv11' then
     set fx="Cast\\EM01V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,10,ox,oy)
     elseif id=='Rv12' then
     set fx="Cast\\EM01V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call SetWidgetLife(u,GetWidgetLife(u)+5200)
     elseif id=='Rv13' then
     set fx="Cast\\EM01V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if GetWidgetLife(u)<BlzGetUnitMaxHP(u)*.4 then
     call SetWidgetLife(u,GetWidgetLife(u)+7800)
@@ -22936,31 +23513,27 @@ function CompanyArt9 takes unit c, unit u, integer id, real x, real y returns no
     call UnitRemoveBuffs(u,false,true)
     elseif id=='Rw10' then
     set fx="Cast\\EM01V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,6,ox,oy)
     elseif id=='Rw11' then
     set fx="Cast\\EM01V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzOpinion(NzRegion(x,y),-5)
     call NzQueue(c,null,x,y,350,620,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,350,620,1,fx,1.,0.05+1*1.0)
     elseif id=='Rw12' then
     set fx="Cast\\EM01V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call SetWidgetLife(u,GetWidgetLife(u)+3400)
     elseif id=='Rw13' then
     set fx="Cast\\EM01V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
@@ -22988,28 +23561,25 @@ function CompanyArt10 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv14' then
     set fx="Cast\\EM02V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,9)
     call NzStrike(c,u,1800)
     elseif id=='Rv15' then
     set fx="Cast\\EM02V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFork(c,u,4)
     elseif id=='Rv16' then
     set fx="Cast\\EM02V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFork(c,u,3)
     if GetWidgetLife(u)>.405 then
@@ -23017,9 +23587,9 @@ function CompanyArt10 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv17' then
     set fx="Cast\\EM02V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
+    call OfficerTrajectory(c,x,y,false)
     if MarchMarked(c,u) then
     call NzStrike(c,u,9400)
     call MarchSpend(c,u)
@@ -23028,23 +23598,21 @@ function CompanyArt10 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw14' then
     set fx="Cast\\EM02V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,7,ox,oy)
     elseif id=='Rw15' then
     set fx="Cast\\EM02V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,13)
     elseif id=='Rw16' then
     set fx="Cast\\EM02V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
+    call OfficerTrajectory(c,x,y,false)
     if MarchMarked(c,u) then
     call NzStrike(c,u,6700)
     call MarchSpend(c,u)
@@ -23054,9 +23622,9 @@ function CompanyArt10 takes unit c, unit u, integer id, real x, real y returns n
     call NzFork(c,u,2)
     elseif id=='Rw17' then
     set fx="Cast\\EM02V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
+    call OfficerTrajectory(c,x,y,false)
     call NzQueue(c,null,x,y,380,5000,0,fx,1.,.7)
     endif
     set v=null
@@ -23079,23 +23647,22 @@ function CompanyArt11 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv18' then
     set fx="Cast\\EM03V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,14)
     call CourtTemp(c,0,8,x,y)
     elseif id=='Rv19' then
     set fx="Cast\\EM03V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
+    call OfficerTrajectory(c,x,y,true)
     if MarchMarked(c,u) then
     call NzStrike(c,u,9800)
     call MarchSpend(c,u)
@@ -23104,32 +23671,28 @@ function CompanyArt11 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv1A' then
     set fx="Cast\\EM03V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1800,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1800,0,fx,1.,0.02+1*.23)
     call NzQueue(c,u,x,y,0,1800,0,fx,1.,0.02+2*.23)
     elseif id=='Rv1B' then
     set fx="Cast\\EM03V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,8,ox,oy)
     call NzArea(c,x,y,160,2000,7)
     elseif id=='Rw18' then
     set fx="Cast\\EM03V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,21,x,y)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw19' then
     set fx="Cast\\EM03V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     set dist=RMinBJ(510,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -23139,15 +23702,14 @@ function CompanyArt11 takes unit c, unit u, integer id, real x, real y returns n
     call CourtTemp(c,2,4,ox,oy)
     elseif id=='Rw1A' then
     set fx="Cast\\EM03V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
+    call OfficerTrajectory(c,x,y,true)
     call NzFreeze(u,2)
     call NzStrike(c,u,2800)
     elseif id=='Rw1B' then
     set fx="Cast\\EM03V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzLine(c,x,y,1250,210.,2800,fx)
     endif
@@ -23171,23 +23733,21 @@ function CompanyArt12 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv1C' then
     set fx="Cast\\EM04V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-390*Cos(angle),y-390*Sin(angle))
     endif
     elseif id=='Rv1D' then
     set fx="Cast\\EM04V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFreeze(u,3)
     set val=GetWidgetLife(u)
@@ -23195,8 +23755,7 @@ function CompanyArt12 takes unit c, unit u, integer id, real x, real y returns n
     call SetWidgetLife(c,GetWidgetLife(c)+RMaxBJ(0.,val-GetWidgetLife(u)))
     elseif id=='Rv1E' then
     set fx="Cast\\EM04V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1100,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1100,0,fx,1.,0.02+1*.23)
@@ -23207,23 +23766,20 @@ function CompanyArt12 takes unit c, unit u, integer id, real x, real y returns n
     call SetWidgetLife(c,GetWidgetLife(c)+RMaxBJ(0.,val-GetWidgetLife(u)))
     elseif id=='Rv1F' then
     set fx="Cast\\EM04V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,5,ox,oy)
     elseif id=='Rw1C' then
     set fx="Cast\\EM04V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,14)
     elseif id=='Rw1D' then
     set fx="Cast\\EM04V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,6300)
@@ -23233,8 +23789,7 @@ function CompanyArt12 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw1E' then
     set fx="Cast\\EM04V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,300,1250,0,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,300,1250,0,fx,1.,0.05+1*1.0)
@@ -23242,8 +23797,7 @@ function CompanyArt12 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,null,x,y,300,1250,0,fx,1.,0.05+3*1.0)
     elseif id=='Rw1F' then
     set fx="Cast\\EM04V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     set dist=RMinBJ(520,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -23272,50 +23826,44 @@ function CompanyArt13 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv1G' then
     set fx="Cast\\EM05V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1450,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1450,0,fx,1.,0.02+1*.23)
     call NzQueue(c,u,x,y,0,1450,0,fx,1.,0.02+2*.23)
     elseif id=='Rv1H' then
     set fx="Cast\\EM05V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzStrike(c,u,3800)
     call CompanyWard(c,2100)
     elseif id=='Rv1I' then
     set fx="Cast\\EM05V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,5900)
     elseif id=='Rv1J' then
     set fx="Cast\\EM05V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,420,3,2)
     call NzFormation(GetOwningPlayer(c),'ucs1',3,x,y,135.,28.)
     elseif id=='Rw1G' then
     set fx="Cast\\EM05V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,18,x,y)
     elseif id=='Rw1H' then
     set fx="Cast\\EM05V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-260*Cos(angle),y-260*Sin(angle))
@@ -23323,14 +23871,12 @@ function CompanyArt13 takes unit c, unit u, integer id, real x, real y returns n
     call NzFreeze(u,2)
     elseif id=='Rw1I' then
     set fx="Cast\\EM05V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'ucs1',4,x,y,135.,28.)
     elseif id=='Rw1J' then
     set fx="Cast\\EM05V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1250,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1250,0,fx,1.,0.02+1*.23)
@@ -23359,49 +23905,43 @@ function CompanyArt14 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv1K' then
     set fx="Cast\\NZ01V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     call CourtTemp(c,0,7,x,y)
     elseif id=='Rv1L' then
     set fx="Cast\\NZ01V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8103,NzClock()+12)
     elseif id=='Rv1M' then
     set fx="Cast\\NZ01V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,380,2,2)
     elseif id=='Rv1N' then
     set fx="Cast\\NZ01V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8103,NzClock()+1.)
     call KillUnit(c)
     elseif id=='Rw1K' then
     set fx="Cast\\NZ01V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,18,x,y)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw1L' then
     set fx="Cast\\NZ01V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -23410,8 +23950,7 @@ function CompanyArt14 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw1M' then
     set fx="Cast\\NZ01V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     set dist=RMinBJ(420,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -23420,8 +23959,7 @@ function CompanyArt14 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyWard(c,800)
     elseif id=='Rw1N' then
     set fx="Cast\\NZ01V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8103,NzClock()+20)
     endif
@@ -23445,21 +23983,19 @@ function CompanyArt15 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv1O' then
     set fx="Cast\\NZ02V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,360,8800,0,fx,1.,1.4)
     elseif id=='Rv1P' then
     set fx="Cast\\NZ02V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     set dist=RMinBJ(350,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -23468,39 +24004,33 @@ function CompanyArt15 takes unit c, unit u, integer id, real x, real y returns n
     call NzArea(c,x,y,390,4400,0)
     elseif id=='Rv1Q' then
     set fx="Cast\\NZ02V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,9800)
     elseif id=='Rv1R' then
     set fx="Cast\\NZ02V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,470,1700,3)
     call NzQueue(c,null,x,y,350,6000,0,fx,1.,1)
     elseif id=='Rw1O' then
     set fx="Cast\\NZ02V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,9,x,y)
     elseif id=='Rw1P' then
     set fx="Cast\\NZ02V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,12500)
     elseif id=='Rw1Q' then
     set fx="Cast\\NZ02V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzLine(c,x,y,820,210.,4100,fx)
     elseif id=='Rw1R' then
     set fx="Cast\\NZ02V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,310,10500,0,fx,1.,1.8)
     endif
@@ -23524,23 +24054,21 @@ function CompanyArt16 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv1S' then
     set fx="Cast\\NZ03V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call NzArea(c,x,y,330,2500,7)
     elseif id=='Rv1T' then
     set fx="Cast\\NZ03V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -23550,44 +24078,38 @@ function CompanyArt16 takes unit c, unit u, integer id, real x, real y returns n
     call SetWidgetLife(u,GetWidgetLife(u)+1000)
     elseif id=='Rv1U' then
     set fx="Cast\\NZ03V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,500,4400,7)
     elseif id=='Rv1V' then
     set fx="Cast\\NZ03V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,470,1850,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,470,1850,1,fx,1.,0.05+1*1.0)
     call NzQueue(c,null,x,y,470,1850,1,fx,1.,0.05+2*1.0)
     elseif id=='Rw1S' then
     set fx="Cast\\NZ03V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,390,1200,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,390,1200,1,fx,1.,0.05+1*1.0)
     call NzQueue(c,null,x,y,390,1200,1,fx,1.,0.05+2*1.0)
     elseif id=='Rw1T' then
     set fx="Cast\\NZ03V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(u,4800)
     elseif id=='Rw1U' then
     set fx="Cast\\NZ03V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,16,x,y)
     elseif id=='Rw1V' then
     set fx="Cast\\NZ03V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -23616,57 +24138,50 @@ function CompanyArt17 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv1W' then
     set fx="Cast\\NZ04V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,24,x,y)
     elseif id=='Rv1X' then
     set fx="Cast\\NZ04V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,20)
     elseif id=='Rv1Y' then
     set fx="Cast\\NZ04V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(u,5700)
     elseif id=='Rv1Z' then
     set fx="Cast\\NZ04V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,12,x,y)
     elseif id=='Rw1W' then
     set fx="Cast\\NZ04V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,16,x,y)
     elseif id=='Rw1X' then
     set fx="Cast\\NZ04V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,24)
     elseif id=='Rw1Y' then
     set fx="Cast\\NZ04V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -23676,8 +24191,7 @@ function CompanyArt17 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyWard(u,2700)
     elseif id=='Rw1Z' then
     set fx="Cast\\NZ04V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,340,3700,7)
     endif
@@ -23701,22 +24215,20 @@ function CompanyArt18 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv20' then
     set fx="Cast\\NZ05V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call SetWidgetLife(u,GetWidgetLife(u)+2800)
     elseif id=='Rv21' then
     set fx="Cast\\NZ05V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if GetWidgetLife(u)<BlzGetUnitMaxHP(u)*.4 then
     call SetWidgetLife(u,GetWidgetLife(u)+6400)
@@ -23725,30 +24237,26 @@ function CompanyArt18 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv22' then
     set fx="Cast\\NZ05V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call CompanyWard(u,1800)
     elseif id=='Rv23' then
     set fx="Cast\\NZ05V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,470,1550,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,470,1550,1,fx,1.,0.05+1*1.0)
     call NzQueue(c,null,x,y,470,1550,1,fx,1.,0.05+2*1.0)
     elseif id=='Rw20' then
     set fx="Cast\\NZ05V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw21' then
     set fx="Cast\\NZ05V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -23762,15 +24270,13 @@ function CompanyArt18 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw22' then
     set fx="Cast\\NZ05V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call SetWidgetLife(u,GetWidgetLife(u)+2000)
     elseif id=='Rw23' then
     set fx="Cast\\NZ05V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,400,1250,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,400,1250,1,fx,1.,0.05+1*1.0)
@@ -23797,28 +24303,25 @@ function CompanyArt19 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv24' then
     set fx="Cast\\NZ06V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,10,x,y)
     elseif id=='Rv25' then
     set fx="Cast\\NZ06V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rv26' then
     set fx="Cast\\NZ06V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -23827,8 +24330,7 @@ function CompanyArt19 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv27' then
     set fx="Cast\\NZ06V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,360,240,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,360,240,1,fx,1.,0.05+1*1.0)
@@ -23836,16 +24338,14 @@ function CompanyArt19 takes unit c, unit u, integer id, real x, real y returns n
     call NzOpinion(NzRegion(x,y),-2)
     elseif id=='Rw24' then
     set fx="Cast\\NZ06V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,16,x,y)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw25' then
     set fx="Cast\\NZ06V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -23855,15 +24355,13 @@ function CompanyArt19 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyWard(u,400)
     elseif id=='Rw26' then
     set fx="Cast\\NZ06V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call SetWidgetLife(u,GetWidgetLife(u)+240)
     elseif id=='Rw27' then
     set fx="Cast\\NZ06V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -23891,28 +24389,25 @@ function CompanyArt20 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv28' then
     set fx="Cast\\NZ07V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,10)
     elseif id=='Rv29' then
     set fx="Cast\\NZ07V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFreeze(u,3)
     elseif id=='Rv2A' then
     set fx="Cast\\NZ07V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,5300)
@@ -23922,8 +24417,7 @@ function CompanyArt20 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv2B' then
     set fx="Cast\\NZ07V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,950,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,950,0,fx,1.,0.02+1*.23)
@@ -23931,22 +24425,19 @@ function CompanyArt20 takes unit c, unit u, integer id, real x, real y returns n
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     elseif id=='Rw28' then
     set fx="Cast\\NZ07V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,8,x,y)
     elseif id=='Rw29' then
     set fx="Cast\\NZ07V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     elseif id=='Rw2A' then
     set fx="Cast\\NZ07V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-210*Cos(angle),y-210*Sin(angle))
@@ -23954,8 +24445,7 @@ function CompanyArt20 takes unit c, unit u, integer id, real x, real y returns n
     call NzFreeze(u,2)
     elseif id=='Rw2B' then
     set fx="Cast\\NZ07V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1250,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1250,0,fx,1.,0.02+1*.23)
@@ -23982,53 +24472,46 @@ function CompanyArt21 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv2C' then
     set fx="Cast\\NZ08V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'ucs1',5,x,y,135.,28.)
     elseif id=='Rv2D' then
     set fx="Cast\\NZ08V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,410,1100,3)
     elseif id=='Rv2E' then
     set fx="Cast\\NZ08V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,420,3,2)
     elseif id=='Rv2F' then
     set fx="Cast\\NZ08V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'ucs1',3,x,y,135.,28.)
     call NzQueue(c,null,x,y,400,1900,0,fx,1.,1.4)
     elseif id=='Rw2C' then
     set fx="Cast\\NZ08V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'ucs1',2,x,y,135.,28.)
     call CourtTemp(c,0,12,x,y)
     elseif id=='Rw2D' then
     set fx="Cast\\NZ08V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,4700)
     elseif id=='Rw2E' then
     set fx="Cast\\NZ08V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,340,1250,0,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,340,1250,0,fx,1.,0.05+1*1.0)
@@ -24036,8 +24519,7 @@ function CompanyArt21 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,null,x,y,340,1250,0,fx,1.,0.05+3*1.0)
     elseif id=='Rw2F' then
     set fx="Cast\\NZ08V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,410,2700,4)
     endif
@@ -24061,15 +24543,14 @@ function CompanyArt22 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv2G' then
     set fx="Cast\\NZ09V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,355,2250,0,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,355,2250,0,fx,1.,0.05+1*1.0)
@@ -24077,45 +24558,38 @@ function CompanyArt22 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,null,x,y,355,2250,0,fx,1.,0.05+3*1.0)
     elseif id=='Rv2H' then
     set fx="Cast\\NZ09V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,400,2600,3)
     elseif id=='Rv2I' then
     set fx="Cast\\NZ09V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,335,5900,0,fx,1.,1.1)
     elseif id=='Rv2J' then
     set fx="Cast\\NZ09V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,6800)
     elseif id=='Rw2G' then
     set fx="Cast\\NZ09V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzLine(c,x,y,810,210.,2400,fx)
     elseif id=='Rw2H' then
     set fx="Cast\\NZ09V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,310,2,2)
     call NzQueue(c,null,x,y,330,3900,0,fx,1.,.8)
     elseif id=='Rw2I' then
     set fx="Cast\\NZ09V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,3600)
     elseif id=='Rw2J' then
     set fx="Cast\\NZ09V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x+260*Cos(0*bj_PI/4.),y+260*Sin(0*bj_PI/4.),180.,3100,0,fx,1.,.2+.11*0)
     call NzQueue(c,null,x+260*Cos(1*bj_PI/4.),y+260*Sin(1*bj_PI/4.),180.,3100,0,fx,1.,.2+.11*1)
@@ -24146,34 +24620,30 @@ function CompanyArt23 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv2K' then
     set fx="Cast\\NZ10V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,14,x,y)
     call CompanyField(c,x,y,330,11,0)
     elseif id=='Rv2L' then
     set fx="Cast\\NZ10V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     elseif id=='Rv2M' then
     set fx="Cast\\NZ10V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,390,2,2)
     elseif id=='Rv2N' then
     set fx="Cast\\NZ10V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,5700)
@@ -24183,16 +24653,14 @@ function CompanyArt23 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw2K' then
     set fx="Cast\\NZ10V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,13,x,y)
     elseif id=='Rw2L' then
     set fx="Cast\\NZ10V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -24201,15 +24669,13 @@ function CompanyArt23 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw2M' then
     set fx="Cast\\NZ10V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,6,ox,oy)
     elseif id=='Rw2N' then
     set fx="Cast\\NZ10V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,300,2100,3)
     call NzQueue(c,null,x,y,290,2400,0,fx,1.,1)
@@ -24234,21 +24700,19 @@ function CompanyArt24 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv2O' then
     set fx="Cast\\NZ11V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzLine(c,x,y,690,210.,3400,fx)
     elseif id=='Rv2P' then
     set fx="Cast\\NZ11V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x+270*Cos(angle),y+270*Sin(angle))
@@ -24256,14 +24720,12 @@ function CompanyArt24 takes unit c, unit u, integer id, real x, real y returns n
     call NzStrike(c,u,3000)
     elseif id=='Rv2Q' then
     set fx="Cast\\NZ11V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,19,x,y)
     elseif id=='Rv2R' then
     set fx="Cast\\NZ11V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzQueue(c,u,x,y,0,900,0,fx,1.,0.02+0*.23)
@@ -24271,15 +24733,13 @@ function CompanyArt24 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,u,x,y,0,900,0,fx,1.,0.02+2*.23)
     elseif id=='Rw2O' then
     set fx="Cast\\NZ11V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,12)
     elseif id=='Rw2P' then
     set fx="Cast\\NZ11V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-180*Cos(angle),y-180*Sin(angle))
@@ -24287,14 +24747,12 @@ function CompanyArt24 takes unit c, unit u, integer id, real x, real y returns n
     call NzStrike(c,u,1700)
     elseif id=='Rw2Q' then
     set fx="Cast\\NZ11V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,3100)
     elseif id=='Rw2R' then
     set fx="Cast\\NZ11V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,4900)
@@ -24323,28 +24781,25 @@ function CompanyArt25 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv2S' then
     set fx="Cast\\NZ12V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,16)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     elseif id=='Rv2T' then
     set fx="Cast\\NZ12V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x,y)
     elseif id=='Rv2U' then
     set fx="Cast\\NZ12V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     if MarchMarked(c,u) then
@@ -24355,15 +24810,13 @@ function CompanyArt25 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv2V' then
     set fx="Cast\\NZ12V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,14,x,y)
     call NzArea(c,x,y,260,1,2)
     elseif id=='Rw2S' then
     set fx="Cast\\NZ12V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     set dist=RMinBJ(560,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -24372,15 +24825,13 @@ function CompanyArt25 takes unit c, unit u, integer id, real x, real y returns n
     call CourtTemp(c,0,8,x,y)
     elseif id=='Rw2T' then
     set fx="Cast\\NZ12V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw2U' then
     set fx="Cast\\NZ12V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzQueue(c,u,x,y,0,1050,0,fx,1.,0.02+0*.23)
@@ -24388,8 +24839,7 @@ function CompanyArt25 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,u,x,y,0,1050,0,fx,1.,0.02+2*.23)
     elseif id=='Rw2V' then
     set fx="Cast\\NZ12V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFreeze(u,2)
     call NzStrike(c,u,1800)
@@ -24414,22 +24864,20 @@ function CompanyArt26 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv2W' then
     set fx="Cast\\NZ13V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitAddAbility(c,'Agho')
     call CourtTemp(c,2,11,ox,oy)
     elseif id=='Rv2X' then
     set fx="Cast\\NZ13V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     set dist=RMinBJ(680,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -24437,22 +24885,19 @@ function CompanyArt26 takes unit c, unit u, integer id, real x, real y returns n
     call NzCastCue(fx,x,y,.72,angle)
     elseif id=='Rv2Y' then
     set fx="Cast\\NZ13V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,16,x,y)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rv2Z' then
     set fx="Cast\\NZ13V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFork(c,u,3)
     elseif id=='Rw2W' then
     set fx="Cast\\NZ13V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
@@ -24460,15 +24905,13 @@ function CompanyArt26 takes unit c, unit u, integer id, real x, real y returns n
     call CourtTemp(c,2,5,ox,oy)
     elseif id=='Rw2X' then
     set fx="Cast\\NZ13V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,10)
     call NzStrike(c,u,1600)
     elseif id=='Rw2Y' then
     set fx="Cast\\NZ13V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-320*Cos(angle),y-320*Sin(angle))
@@ -24476,8 +24919,7 @@ function CompanyArt26 takes unit c, unit u, integer id, real x, real y returns n
     call NzFreeze(u,1.5)
     elseif id=='Rw2Z' then
     set fx="Cast\\NZ13V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,4900)
@@ -24506,29 +24948,26 @@ function CompanyArt27 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv30' then
     set fx="Cast\\NZ14V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,11)
     call IssueTargetOrder(u,"attack",c)
     elseif id=='Rv31' then
     set fx="Cast\\NZ14V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzStrike(c,u,2000)
     elseif id=='Rv32' then
     set fx="Cast\\NZ14V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x+330*Cos(angle),y+330*Sin(angle))
@@ -24536,8 +24975,7 @@ function CompanyArt27 takes unit c, unit u, integer id, real x, real y returns n
     call NzFreeze(u,1.5)
     elseif id=='Rv33' then
     set fx="Cast\\NZ14V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,3950)
@@ -24547,15 +24985,13 @@ function CompanyArt27 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw30' then
     set fx="Cast\\NZ14V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,10)
     elseif id=='Rw31' then
     set fx="Cast\\NZ14V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     set dist=RMinBJ(370,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -24563,8 +24999,7 @@ function CompanyArt27 takes unit c, unit u, integer id, real x, real y returns n
     call NzCastCue(fx,x,y,.72,angle)
     elseif id=='Rw32' then
     set fx="Cast\\NZ14V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
     call CompanyMove(u,x-190*Cos(angle),y-190*Sin(angle))
@@ -24572,8 +25007,7 @@ function CompanyArt27 takes unit c, unit u, integer id, real x, real y returns n
     call NzStrike(c,u,1750)
     elseif id=='Rw33' then
     set fx="Cast\\NZ14V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,950,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,950,0,fx,1.,0.02+1*.23)
@@ -24600,28 +25034,25 @@ function CompanyArt28 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv34' then
     set fx="Cast\\NZ15V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,360,2,2)
     call NzArea(c,x,y,340,2200,0)
     elseif id=='Rv35' then
     set fx="Cast\\NZ15V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,12)
     elseif id=='Rv36' then
     set fx="Cast\\NZ15V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     if MarchMarked(c,u) then
@@ -24632,33 +25063,28 @@ function CompanyArt28 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv37' then
     set fx="Cast\\NZ15V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,3200)
     elseif id=='Rw34' then
     set fx="Cast\\NZ15V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,16,x,y)
     elseif id=='Rw35' then
     set fx="Cast\\NZ15V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,2600)
     elseif id=='Rw36' then
     set fx="Cast\\NZ15V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFreeze(u,2)
     call MarchTag(c,u,8)
     elseif id=='Rw37' then
     set fx="Cast\\NZ15V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,5100)
@@ -24687,28 +25113,25 @@ function CompanyArt29 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv38' then
     set fx="Cast\\NZ16V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,360,2200,7)
     elseif id=='Rv39' then
     set fx="Cast\\NZ16V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call SetWidgetLife(u,GetWidgetLife(u)+2700)
     elseif id=='Rv3A' then
     set fx="Cast\\NZ16V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,380,900,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,380,900,1,fx,1.,0.05+1*1.0)
@@ -24716,22 +25139,19 @@ function CompanyArt29 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,null,x,y,380,900,1,fx,1.,0.05+3*1.0)
     elseif id=='Rv3B' then
     set fx="Cast\\NZ16V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,16,x,y)
     elseif id=='Rw38' then
     set fx="Cast\\NZ16V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call NzArea(c,x,y,330,1700,7)
     elseif id=='Rw39' then
     set fx="Cast\\NZ16V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -24740,8 +25160,7 @@ function CompanyArt29 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw3A' then
     set fx="Cast\\NZ16V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if GetWidgetLife(u)<BlzGetUnitMaxHP(u)*.4 then
     call SetWidgetLife(u,GetWidgetLife(u)+3300)
@@ -24750,8 +25169,7 @@ function CompanyArt29 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw3B' then
     set fx="Cast\\NZ16V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,450,730,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,450,730,1,fx,1.,0.05+1*1.0)
@@ -24778,23 +25196,21 @@ function CompanyArt30 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv3C' then
     set fx="Cast\\NZ17V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,9,x,y)
     elseif id=='Rv3D' then
     set fx="Cast\\NZ17V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -24804,14 +25220,12 @@ function CompanyArt30 takes unit c, unit u, integer id, real x, real y returns n
     call SetWidgetLife(u,GetWidgetLife(u)+900)
     elseif id=='Rv3E' then
     set fx="Cast\\NZ17V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,420,2200,7)
     elseif id=='Rv3F' then
     set fx="Cast\\NZ17V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
@@ -24820,16 +25234,14 @@ function CompanyArt30 takes unit c, unit u, integer id, real x, real y returns n
     call NzStrike(c,u,2300)
     elseif id=='Rw3C' then
     set fx="Cast\\NZ17V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,12,x,y)
     elseif id=='Rw3D' then
     set fx="Cast\\NZ17V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -24839,15 +25251,13 @@ function CompanyArt30 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyWard(u,1300)
     elseif id=='Rw3E' then
     set fx="Cast\\NZ17V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,9)
     call NzStrike(c,u,1350)
     elseif id=='Rw3F' then
     set fx="Cast\\NZ17V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,3700)
@@ -24876,29 +25286,26 @@ function CompanyArt31 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv3G' then
     set fx="Cast\\NZ18V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'nzDD',4,x,y,135.,28.)
     elseif id=='Rv3H' then
     set fx="Cast\\NZ18V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call NzArea(c,x,y,440,800,7)
     elseif id=='Rv3I' then
     set fx="Cast\\NZ18V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -24908,16 +25315,14 @@ function CompanyArt31 takes unit c, unit u, integer id, real x, real y returns n
     call SetWidgetLife(u,GetWidgetLife(u)+550)
     elseif id=='Rv3J' then
     set fx="Cast\\NZ18V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'nzDD',6,x,y,135.,28.)
     call NzFormation(GetOwningPlayer(c),'nzDE',1,x,y,135.,28.)
     call NzOpinion(NzRegion(x,y),-4)
     elseif id=='Rw3G' then
     set fx="Cast\\NZ18V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
@@ -24927,8 +25332,7 @@ function CompanyArt31 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw3H' then
     set fx="Cast\\NZ18V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -24938,8 +25342,7 @@ function CompanyArt31 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyWard(u,550)
     elseif id=='Rw3I' then
     set fx="Cast\\NZ18V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -24948,8 +25351,7 @@ function CompanyArt31 takes unit c, unit u, integer id, real x, real y returns n
     call NzOpinion(NzRegion(x,y),-2)
     elseif id=='Rw3J' then
     set fx="Cast\\NZ18V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'nzDD',3,x,y,135.,28.)
     call NzArea(c,x,y,300,900,7)
@@ -24974,21 +25376,19 @@ function CompanyArt32 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv3K' then
     set fx="Cast\\NZ19V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call SetWidgetLife(u,GetWidgetLife(u)+1650)
     elseif id=='Rv3L' then
     set fx="Cast\\NZ19V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if GetWidgetLife(u)<BlzGetUnitMaxHP(u)*.4 then
     call SetWidgetLife(u,GetWidgetLife(u)+2300)
@@ -24997,15 +25397,13 @@ function CompanyArt32 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv3M' then
     set fx="Cast\\NZ19V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call SetWidgetLife(u,GetWidgetLife(u)+500)
     elseif id=='Rv3N' then
     set fx="Cast\\NZ19V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,310,480,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,310,480,1,fx,1.,0.05+1*1.0)
@@ -25013,29 +25411,25 @@ function CompanyArt32 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyField(c,x,y,310,260,3)
     elseif id=='Rw3K' then
     set fx="Cast\\NZ19V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CompanyField(c,x,y,300,300,3)
     elseif id=='Rw3L' then
     set fx="Cast\\NZ19V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SetUnitState(u,UNIT_STATE_MANA,GetUnitState(u,UNIT_STATE_MANA)+1000)
     elseif id=='Rw3M' then
     set fx="Cast\\NZ19V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call CompanyWard(u,400)
     elseif id=='Rw3N' then
     set fx="Cast\\NZ19V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,350,540,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,350,540,1,fx,1.,0.05+1*1.0)
@@ -25065,22 +25459,20 @@ function CompanyArt33 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv3O' then
     set fx="Cast\\NZ20V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rv3P' then
     set fx="Cast\\NZ20V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25089,28 +25481,24 @@ function CompanyArt33 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv3Q' then
     set fx="Cast\\NZ20V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,12,x,y)
     elseif id=='Rv3R' then
     set fx="Cast\\NZ20V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call SetWidgetLife(u,GetWidgetLife(u)+420)
     elseif id=='Rw3O' then
     set fx="Cast\\NZ20V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,8,x,y)
     elseif id=='Rw3P' then
     set fx="Cast\\NZ20V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25119,14 +25507,12 @@ function CompanyArt33 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw3Q' then
     set fx="Cast\\NZ20V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call SetWidgetLife(u,GetWidgetLife(u)+300)
     elseif id=='Rw3R' then
     set fx="Cast\\NZ20V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,16,x,y)
     call NzOpinion(NzRegion(x,y),-2)
@@ -25151,15 +25537,14 @@ function CompanyArt34 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv3S' then
     set fx="Cast\\NZ22V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
@@ -25167,8 +25552,7 @@ function CompanyArt34 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,null,x,y,300,240,1,fx,1.,0.05+1*1.0)
     elseif id=='Rv3T' then
     set fx="Cast\\NZ22V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25177,15 +25561,13 @@ function CompanyArt34 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv3U' then
     set fx="Cast\\NZ22V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,false,true)
     call SetWidgetLife(u,GetWidgetLife(u)+620)
     elseif id=='Rv3V' then
     set fx="Cast\\NZ22V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -25194,15 +25576,13 @@ function CompanyArt34 takes unit c, unit u, integer id, real x, real y returns n
     call NzOpinion(NzRegion(x,y),-2)
     elseif id=='Rw3S' then
     set fx="Cast\\NZ22V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw3T' then
     set fx="Cast\\NZ22V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25211,15 +25591,13 @@ function CompanyArt34 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw3U' then
     set fx="Cast\\NZ22V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call SetWidgetLife(u,GetWidgetLife(u)+600)
     call SetUnitState(u,UNIT_STATE_MANA,GetUnitState(u,UNIT_STATE_MANA)+220)
     elseif id=='Rw3V' then
     set fx="Cast\\NZ22V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -25249,22 +25627,20 @@ function CompanyArt35 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv3W' then
     set fx="Cast\\NZ24V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,15)
     elseif id=='Rv3X' then
     set fx="Cast\\NZ24V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,true,false)
     if IsUnitType(u,UNIT_TYPE_SUMMONED) then
@@ -25272,16 +25648,14 @@ function CompanyArt35 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv3Y' then
     set fx="Cast\\NZ24V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,u,x,y,0,1500,0,fx,1.,0.02+0*.23)
     call NzQueue(c,u,x,y,0,1500,0,fx,1.,0.02+1*.23)
     call NzQueue(c,u,x,y,0,1500,0,fx,1.,0.02+2*.23)
     elseif id=='Rv3Z' then
     set fx="Cast\\NZ24V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,6100)
@@ -25291,15 +25665,13 @@ function CompanyArt35 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw3W' then
     set fx="Cast\\NZ24V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,18)
     elseif id=='Rw3X' then
     set fx="Cast\\NZ24V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,true,false)
     if IsUnitType(u,UNIT_TYPE_SUMMONED) then
@@ -25307,14 +25679,12 @@ function CompanyArt35 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw3Y' then
     set fx="Cast\\NZ24V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(u,3400)
     elseif id=='Rw3Z' then
     set fx="Cast\\NZ24V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,410,1800,0,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,410,1800,0,fx,1.,0.05+1*1.0)
@@ -25340,21 +25710,19 @@ function CompanyArt36 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv40' then
     set fx="Cast\\NZ25V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,11)
     elseif id=='Rv41' then
     set fx="Cast\\NZ25V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     set dist=RMinBJ(580,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -25363,14 +25731,12 @@ function CompanyArt36 takes unit c, unit u, integer id, real x, real y returns n
     call NzArea(c,x,y,300,3400,0)
     elseif id=='Rv42' then
     set fx="Cast\\NZ25V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,8000)
     elseif id=='Rv43' then
     set fx="Cast\\NZ25V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,10500)
@@ -25380,28 +25746,24 @@ function CompanyArt36 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw40' then
     set fx="Cast\\NZ25V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call MarchTag(c,u,12)
     elseif id=='Rw41' then
     set fx="Cast\\NZ25V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzStrike(c,u,3400)
     elseif id=='Rw42' then
     set fx="Cast\\NZ25V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyWard(c,7200)
     call NzArea(c,x,y,300,2600,0)
     elseif id=='Rw43' then
     set fx="Cast\\NZ25V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,11900)
@@ -25430,30 +25792,27 @@ function CompanyArt37 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv44' then
     set fx="Cast\\NZ26V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzSay(GetUnitName(u)+" | Life "+I2S(R2I(GetWidgetLife(u)))+" | Mana "+I2S(R2I(GetUnitState(u,UNIT_STATE_MANA))))
     call MarchTag(c,u,18)
     elseif id=='Rv45' then
     set fx="Cast\\NZ26V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CompanyField(c,x,y,350,800,3)
     elseif id=='Rv46' then
     set fx="Cast\\NZ26V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25462,8 +25821,7 @@ function CompanyArt37 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv47' then
     set fx="Cast\\NZ26V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if MarchMarked(c,u) then
     call NzStrike(c,u,4700)
@@ -25473,22 +25831,19 @@ function CompanyArt37 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw44' then
     set fx="Cast\\NZ26V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,20,x,y)
     elseif id=='Rw45' then
     set fx="Cast\\NZ26V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call NzArea(c,x,y,300,1300,7)
     elseif id=='Rw46' then
     set fx="Cast\\NZ26V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25498,8 +25853,7 @@ function CompanyArt37 takes unit c, unit u, integer id, real x, real y returns n
     call SetUnitState(u,UNIT_STATE_MANA,GetUnitState(u,UNIT_STATE_MANA)+1100)
     elseif id=='Rw47' then
     set fx="Cast\\NZ26V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call UnitRemoveBuffs(u,true,false)
     if IsUnitType(u,UNIT_TYPE_SUMMONED) then
@@ -25526,53 +25880,46 @@ function CompanyArt38 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv48' then
     set fx="Cast\\NZ27V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'ucs1',4,x,y,135.,28.)
     elseif id=='Rv49' then
     set fx="Cast\\NZ27V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,320,3,2)
     elseif id=='Rv4A' then
     set fx="Cast\\NZ27V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,410,2000,3)
     elseif id=='Rv4B' then
     set fx="Cast\\NZ27V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,330,2400,4)
     elseif id=='Rw48' then
     set fx="Cast\\NZ27V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,14,x,y)
     elseif id=='Rw49' then
     set fx="Cast\\NZ27V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call NzFormation(GetOwningPlayer(c),'ucs1',2,x,y,135.,28.)
     elseif id=='Rw4A' then
     set fx="Cast\\NZ27V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFreeze(u,2)
     set val=GetWidgetLife(u)
@@ -25580,8 +25927,7 @@ function CompanyArt38 takes unit c, unit u, integer id, real x, real y returns n
     call SetWidgetLife(c,GetWidgetLife(c)+RMaxBJ(0.,val-GetWidgetLife(u)))
     elseif id=='Rw4B' then
     set fx="Cast\\NZ27V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,390,1750,3)
     call NzFormation(GetOwningPlayer(c),'ucs1',3,x,y,135.,28.)
@@ -25606,37 +25952,33 @@ function CompanyArt39 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv4C' then
     set fx="Cast\\NZ28V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rv4D' then
     set fx="Cast\\NZ28V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call SetUnitState(u,UNIT_STATE_MANA,GetUnitState(u,UNIT_STATE_MANA)+460)
     call SetWidgetLife(u,GetWidgetLife(u)+300)
     elseif id=='Rv4E' then
     set fx="Cast\\NZ28V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,330,390,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,330,390,1,fx,1.,0.05+1*1.0)
     call NzQueue(c,null,x,y,330,390,1,fx,1.,0.05+2*1.0)
     elseif id=='Rv4F' then
     set fx="Cast\\NZ28V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25645,8 +25987,7 @@ function CompanyArt39 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw4C' then
     set fx="Cast\\NZ28V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
@@ -25656,14 +25997,12 @@ function CompanyArt39 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw4D' then
     set fx="Cast\\NZ28V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SetUnitState(u,UNIT_STATE_MANA,GetUnitState(u,UNIT_STATE_MANA)+550)
     elseif id=='Rw4E' then
     set fx="Cast\\NZ28V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if GetWidgetLife(u)<BlzGetUnitMaxHP(u)*.4 then
     call SetWidgetLife(u,GetWidgetLife(u)+800)
@@ -25672,8 +26011,7 @@ function CompanyArt39 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw4F' then
     set fx="Cast\\NZ28V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,360,350,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,360,350,1,fx,1.,0.05+1*1.0)
@@ -25700,15 +26038,14 @@ function CompanyArt40 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv4G' then
     set fx="Cast\\NZ29V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
@@ -25717,16 +26054,14 @@ function CompanyArt40 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,null,x,y,370,400,1,fx,1.,0.05+2*1.0)
     elseif id=='Rv4H' then
     set fx="Cast\\NZ29V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,430,700,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,430,700,1,fx,1.,0.05+1*1.0)
     call NzQueue(c,null,x,y,430,700,1,fx,1.,0.05+2*1.0)
     elseif id=='Rv4I' then
     set fx="Cast\\NZ29V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -25734,15 +26069,13 @@ function CompanyArt40 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv4J' then
     set fx="Cast\\NZ29V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call SetWidgetLife(u,GetWidgetLife(u)+980)
     call SetUnitState(u,UNIT_STATE_MANA,GetUnitState(u,UNIT_STATE_MANA)+280)
     elseif id=='Rw4G' then
     set fx="Cast\\NZ29V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -25750,8 +26083,7 @@ function CompanyArt40 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw4H' then
     set fx="Cast\\NZ29V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
@@ -25760,8 +26092,7 @@ function CompanyArt40 takes unit c, unit u, integer id, real x, real y returns n
     call NzQueue(c,null,x,y,370,550,1,fx,1.,0.05+2*1.0)
     elseif id=='Rw4I' then
     set fx="Cast\\NZ29V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25770,8 +26101,7 @@ function CompanyArt40 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw4J' then
     set fx="Cast\\NZ29V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     if GetWidgetLife(u)<BlzGetUnitMaxHP(u)*.4 then
     call SetWidgetLife(u,GetWidgetLife(u)+1700)
@@ -25800,28 +26130,25 @@ function CompanyArt41 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv4K' then
     set fx="Cast\\NZ31V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'nzDD',2,x,y,135.,28.)
     call CourtTemp(c,0,12,x,y)
     elseif id=='Rv4L' then
     set fx="Cast\\NZ31V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call NzArea(c,x,y,370,1950,7)
     elseif id=='Rv4M' then
     set fx="Cast\\NZ31V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzStrike(c,u,1400)
@@ -25830,24 +26157,21 @@ function CompanyArt41 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv4N' then
     set fx="Cast\\NZ31V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'nzDD',2,x,y,135.,28.)
     call NzQueue(c,null,x,y,340,360,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,340,360,1,fx,1.,0.05+1*1.0)
     elseif id=='Rw4K' then
     set fx="Cast\\NZ31V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,14,x,y)
     elseif id=='Rw4L' then
     set fx="Cast\\NZ31V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25857,15 +26181,13 @@ function CompanyArt41 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyWard(u,850)
     elseif id=='Rw4M' then
     set fx="Cast\\NZ31V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     call CompanyMove(c,x-72.*Cos(angle),y-72.*Sin(angle))
     call NzFreeze(u,1.5)
     elseif id=='Rw4N' then
     set fx="Cast\\NZ31V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzFormation(GetOwningPlayer(c),'nzDD',3,x,y,135.,28.)
     call CompanyWard(c,950)
@@ -25890,28 +26212,25 @@ function CompanyArt42 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv4O' then
     set fx="Cast\\NZ32V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,18,x,y)
     elseif id=='Rv4P' then
     set fx="Cast\\NZ32V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rv4Q' then
     set fx="Cast\\NZ32V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25921,15 +26240,13 @@ function CompanyArt42 takes unit c, unit u, integer id, real x, real y returns n
     call SetWidgetLife(u,GetWidgetLife(u)+290)
     elseif id=='Rv4R' then
     set fx="Cast\\NZ32V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     call NzOpinion(NzRegion(x,y),-4)
     call CourtTemp(c,0,7,x,y)
     elseif id=='Rw4O' then
     set fx="Cast\\NZ32V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     set dist=RMinBJ(400,SquareRoot((x-ox)*(x-ox)+(y-oy)*(y-oy)))
     call CompanyMove(c,ox+dist*Cos(angle),oy+dist*Sin(angle))
     set x=GetUnitX(c)
@@ -25938,16 +26255,14 @@ function CompanyArt42 takes unit c, unit u, integer id, real x, real y returns n
     call CourtTemp(c,0,9,x,y)
     elseif id=='Rw4P' then
     set fx="Cast\\NZ32V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     call CourtTemp(c,0,14,x,y)
     elseif id=='Rw4Q' then
     set fx="Cast\\NZ32V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -25956,8 +26271,7 @@ function CompanyArt42 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rw4R' then
     set fx="Cast\\NZ32V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     call NzQueue(c,null,x,y,300,230,1,fx,1.,0.05+0*1.0)
     call NzQueue(c,null,x,y,300,230,1,fx,1.,0.05+1*1.0)
@@ -25983,28 +26297,25 @@ function CompanyArt43 takes unit c, unit u, integer id, real x, real y returns n
     set x=ox
     set y=oy
     endif
-    set angle=Atan2(y-oy,x-ox)
+    set angle=OfficerCueAngle(c,x,y)
     if LoadReal(udg_NzLedger,ck,id)>NzClock()+.04 then
     return
     endif
     call SaveReal(udg_NzLedger,ck,id,NzClock()+BlzGetUnitAbilityCooldown(c,id,0))
     if id=='Rv4S' then
     set fx="Cast\\NZ33V0.mdx"
-    call SetUnitAnimationByIndex(c,17)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,17)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,23,x,y)
     elseif id=='Rv4T' then
     set fx="Cast\\NZ33V1.mdx"
-    call SetUnitAnimationByIndex(c,18)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,18)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rv4U' then
     set fx="Cast\\NZ33V2.mdx"
-    call SetUnitAnimationByIndex(c,10)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,10)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -26013,8 +26324,7 @@ function CompanyArt43 takes unit c, unit u, integer id, real x, real y returns n
     endif
     elseif id=='Rv4V' then
     set fx="Cast\\NZ33V3.mdx"
-    call SetUnitAnimationByIndex(c,11)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,11)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -26023,21 +26333,18 @@ function CompanyArt43 takes unit c, unit u, integer id, real x, real y returns n
     call NzOpinion(NzRegion(x,y),-3)
     elseif id=='Rw4S' then
     set fx="Cast\\NZ33V4.mdx"
-    call SetUnitAnimationByIndex(c,12)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,12)
     call NzCastCue(fx,x,y,.72,angle)
     call CourtTemp(c,0,19,x,y)
     elseif id=='Rw4T' then
     set fx="Cast\\NZ33V5.mdx"
-    call SetUnitAnimationByIndex(c,13)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,13)
     call NzCastCue(fx,x,y,.72,angle)
     call SaveReal(udg_NzLedger,ck,-8101,x)
     call SaveReal(udg_NzLedger,ck,-8102,y)
     elseif id=='Rw4U' then
     set fx="Cast\\NZ33V6.mdx"
-    call SetUnitAnimationByIndex(c,14)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,14)
     call NzCastCue(fx,x,y,.72,angle)
     if HaveSavedReal(udg_NzLedger,ck,-8101) then
     call CompanyMove(u,LoadReal(udg_NzLedger,ck,-8101),LoadReal(udg_NzLedger,ck,-8102))
@@ -26047,8 +26354,7 @@ function CompanyArt43 takes unit c, unit u, integer id, real x, real y returns n
     call CompanyWard(u,600)
     elseif id=='Rw4V' then
     set fx="Cast\\NZ33V7.mdx"
-    call SetUnitAnimationByIndex(c,15)
-    call QueueUnitAnimation(c,"stand")
+    call OfficerGesture(c,15)
     call NzCastCue(fx,x,y,.72,angle)
     set districtId=NzRegion(x,y)
     if districtId>=0 then
@@ -46934,9 +47240,6 @@ function AtlasSeed takes nothing returns nothing
     set t=null
 endfunction
 
-function VaultInside takes unit u returns boolean
-    return u!=null and RAbsBJ(GetUnitX(u)+27392.)<1820. and RAbsBJ(GetUnitY(u)+27392.)<1350.
-endfunction
 function VaultGet takes integer k returns integer
     return LoadInteger(udg_NzLedger,-14500,k)
 endfunction
@@ -46975,28 +47278,6 @@ function VaultGateCheck takes nothing returns nothing
         call IssueImmediateOrder(u,"stop")
     endif
     set u=null
-endfunction
-function VaultFindSlot takes nothing returns integer
-    local integer k=1
-    local unit u
-    loop
-        exitwhen k>96
-        set u=LoadUnitHandle(udg_NzLedger,-14502,k)
-        if u==null or GetUnitTypeId(u)==0 or GetWidgetLife(u)<=.405 then
-            if u!=null then
-                call RemoveSavedBoolean(udg_NzLedger,GetHandleId(u),-14500)
-                call RemoveSavedInteger(udg_NzLedger,GetHandleId(u),-12000)
-                call RemoveSavedInteger(udg_NzLedger,GetHandleId(u),-14507)
-            call RemoveUnit(u)
-                call RemoveSavedHandle(udg_NzLedger,-14502,k)
-            endif
-            set u=null
-            return k
-        endif
-        set k=k+1
-    endloop
-    set u=null
-    return 0
 endfunction
 function VaultSpawn takes integer entry, integer dest, integer side, integer size returns integer
     local integer bank=-14600-entry

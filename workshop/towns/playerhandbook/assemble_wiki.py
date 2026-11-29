@@ -48,6 +48,8 @@ from spell_card_art import attach as attach_spell_art
 attach_spell_art(s)
 from guide_portraits import attach as attach_portraits
 attach_portraits(s)
+from officer_film_guide import attach as attach_officer_films
+attach_officer_films(s)
 for node in s.find_all(string=True):
  if node.parent.name in ('script','style'):continue
  old=str(node)
@@ -68,4 +70,3 @@ old.string=js.replace("route(Boolean(location.hash));",extra+"\nroute(Boolean(lo
 lib=s.new_tag('div',attrs={'hidden':'','aria-hidden':'true'});s.body.insert(0,lib)
 for k,v in bank.items():lib.append(s.new_tag('img',attrs={'id':'art-'+k,'alt':'','src':v,'loading':'lazy'}))
 path=work/'cast-guide.html';path.write_text(str(s),encoding='utf8');print(len(pages),len(bank),path.stat().st_size)
-

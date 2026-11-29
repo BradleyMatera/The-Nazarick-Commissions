@@ -1,0 +1,508 @@
+[
+ {
+  "officer": 1,
+  "name": "Albedo",
+  "model": "Forge/N000.mdx",
+  "fitting": "ginnungagap",
+  "hands": {
+   "R": [
+    0.666,
+    0.654,
+    0.641,
+    0.575
+   ]
+  }
+ },
+ {
+  "officer": 2,
+  "name": "Aura Bella Fiora",
+  "model": "House/E000.mdx",
+  "fitting": "whip",
+  "hands": {
+   "R": [
+    0.667,
+    0.655,
+    0.639,
+    0.574
+   ]
+  }
+ },
+ {
+  "officer": 3,
+  "name": "Mare Bello Fiore",
+  "model": "House/E001.mdx",
+  "fitting": "druidstaff",
+  "hands": {
+   "R": [
+    0.667,
+    0.655,
+    0.639,
+    0.574
+   ]
+  }
+ },
+ {
+  "officer": 4,
+  "name": "Cocytus",
+  "model": "House/N001.mdx",
+  "fitting": "fourblade",
+  "hands": {
+   "R": [
+    1.225,
+    1.203,
+    1.176,
+    1.055
+   ],
+   "L": [
+    1.225,
+    1.209,
+    1.185,
+    1.066
+   ]
+  }
+ },
+ {
+  "officer": 5,
+  "name": "Demiurge",
+  "model": "House/E002.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 6,
+  "name": "Shalltear Bloodfallen",
+  "model": "House/E003.mdx",
+  "fitting": "bloodlance",
+  "hands": {
+   "R": [
+    0.794,
+    0.782,
+    0.772,
+    0.694
+   ]
+  }
+ },
+ {
+  "officer": 7,
+  "name": "Sebas Tian",
+  "model": "House/H000.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 8,
+  "name": "Pandora's Actor",
+  "model": "House/H001.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 9,
+  "name": "Yuri Alpha",
+  "model": "House/EM00.mdx",
+  "fitting": "gauntlet",
+  "hands": {
+   "R": [
+    1.793,
+    1.814,
+    1.84,
+    1.84
+   ],
+   "L": [
+    1.793,
+    1.814,
+    1.84,
+    1.84
+   ]
+  }
+ },
+ {
+  "officer": 10,
+  "name": "Lupusregina Beta",
+  "model": "House/EM01.mdx",
+  "fitting": "clericmace",
+  "hands": {
+   "R": [
+    0.666,
+    0.654,
+    0.641,
+    0.575
+   ]
+  }
+ },
+ {
+  "officer": 11,
+  "name": "Narberal Gamma",
+  "model": "House/EM02.mdx",
+  "fitting": "stormrod",
+  "hands": {
+   "R": [
+    0.725,
+    0.713,
+    0.699,
+    0.626
+   ]
+  }
+ },
+ {
+  "officer": 12,
+  "name": "CZ2128 Delta",
+  "model": "House/EM03.mdx",
+  "fitting": "rifle",
+  "hands": {
+   "R": [
+    0.755,
+    0.744,
+    0.734,
+    0.659
+   ]
+  }
+ },
+ {
+  "officer": 13,
+  "name": "Solution Epsilon",
+  "model": "House/EM04.mdx",
+  "fitting": "vial",
+  "hands": {
+   "R": [
+    0.666,
+    0.654,
+    0.641,
+    0.575
+   ]
+  }
+ },
+ {
+  "officer": 14,
+  "name": "Entoma Vasilissa Zeta",
+  "model": "House/EM05.mdx",
+  "fitting": "insectshield",
+  "hands": {
+   "L": [
+    0.694,
+    0.694,
+    0.694,
+    0.625
+   ]
+  }
+ },
+ {
+  "officer": 15,
+  "name": "Victim",
+  "model": "House/NZ01.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 16,
+  "name": "Gargantua",
+  "model": "House/NZ02.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 17,
+  "name": "Aureole Omega",
+  "model": "House/NZ03.mdx",
+  "fitting": "paperseal",
+  "hands": {
+   "R": [
+    0.231,
+    0.231,
+    0.231,
+    0.231
+   ]
+  }
+ },
+ {
+  "officer": 18,
+  "name": "Nigredo",
+  "model": "House/NZ04.mdx",
+  "fitting": "shears",
+  "hands": {
+   "R": [
+    0.292,
+    0.303,
+    0.365,
+    0.38
+   ]
+  }
+ },
+ {
+  "officer": 19,
+  "name": "Pestonya Shortcake Wanko",
+  "model": "House/NZ05.mdx",
+  "fitting": "staff",
+  "hands": {
+   "R": [
+    0.666,
+    0.654,
+    0.641,
+    0.575
+   ]
+  }
+ },
+ {
+  "officer": 20,
+  "name": "Eclair Ecleir Eicler",
+  "model": "House/NZ06.mdx",
+  "fitting": "baton",
+  "hands": {
+   "R": [
+    0.847,
+    0.833,
+    0.814,
+    0.73
+   ]
+  }
+ },
+ {
+  "officer": 21,
+  "name": "Neuronist Painkill",
+  "model": "House/NZ07.mdx",
+  "fitting": "instrument",
+  "hands": {
+   "R": [
+    0.84,
+    0.826,
+    0.807,
+    0.723
+   ]
+  }
+ },
+ {
+  "officer": 22,
+  "name": "Kyouhukou",
+  "model": "House/NZ08.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 23,
+  "name": "Guren",
+  "model": "House/NZ09.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 24,
+  "name": "Pulcinella",
+  "model": "House/NZ10.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 25,
+  "name": "Hamsuke",
+  "model": "House/NZ11.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 26,
+  "name": "Fenn",
+  "model": "House/NZ12.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 27,
+  "name": "Quadracile",
+  "model": "House/NZ13.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 28,
+  "name": "Zenberu Gugu",
+  "model": "House/NZ14.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 29,
+  "name": "Zaryusu Shasha",
+  "model": "House/NZ15.mdx",
+  "fitting": "frostblade",
+  "hands": {
+   "R": [
+    1.12,
+    1.098,
+    1.071,
+    0.963
+   ]
+  }
+ },
+ {
+  "officer": 30,
+  "name": "Crusch Lulu",
+  "model": "House/NZ16.mdx",
+  "fitting": "reed",
+  "hands": {
+   "R": [
+    0.626,
+    0.615,
+    0.605,
+    0.543
+   ]
+  }
+ },
+ {
+  "officer": 31,
+  "name": "Shasuryu Shasha",
+  "model": "House/NZ17.mdx",
+  "fitting": "greatsword",
+  "hands": {
+   "R": [
+    1.12,
+    1.098,
+    1.071,
+    0.963
+   ]
+  }
+ },
+ {
+  "officer": 32,
+  "name": "Enri Emmot",
+  "model": "House/NZ18.mdx",
+  "fitting": "horn",
+  "hands": {
+   "R": [
+    0.792,
+    0.744,
+    0.759,
+    1.025
+   ]
+  }
+ },
+ {
+  "officer": 33,
+  "name": "Nfirea Bareare",
+  "model": "House/NZ19.mdx",
+  "fitting": "flask",
+  "hands": {
+   "R": [
+    0.972,
+    0.958,
+    0.945,
+    0.847
+   ]
+  }
+ },
+ {
+  "officer": 34,
+  "name": "Nemu Emmot",
+  "model": "House/NZ20.mdx",
+  "fitting": "flowers",
+  "hands": {
+   "L": [
+    0.277,
+    0.031,
+    0.524,
+    0.939
+   ]
+  }
+ },
+ {
+  "officer": 35,
+  "name": "Tsuare",
+  "model": "House/NZ22.mdx",
+  "fitting": "basket",
+  "hands": {
+   "R": [
+    0.278,
+    0.28,
+    0.302,
+    0.254
+   ]
+  }
+ },
+ {
+  "officer": 36,
+  "name": "Fluder Paradyne",
+  "model": "House/NZ24.mdx",
+  "fitting": "orb",
+  "hands": {
+   "R": [
+    0.842,
+    0.831,
+    0.808,
+    0.726
+   ]
+  }
+ },
+ {
+  "officer": 37,
+  "name": "Rubedo",
+  "model": "House/NZ25.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 38,
+  "name": "Titus Annaeus Secundus",
+  "model": "House/NZ26.mdx",
+  "fitting": "book",
+  "hands": {
+   "L": [
+    0.0,
+    0.476,
+    0.757,
+    0.73
+   ]
+  }
+ },
+ {
+  "officer": 39,
+  "name": "Gashokukochuuou",
+  "model": "House/NZ27.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 40,
+  "name": "Sous-Chef",
+  "model": "House/NZ28.mdx",
+  "fitting": "shaker",
+  "hands": {
+   "R": [
+    1.04,
+    1.02,
+    0.995,
+    0.894
+   ]
+  }
+ },
+ {
+  "officer": 41,
+  "name": "Head Chef Shihoutu Tokitu",
+  "model": "House/NZ29.mdx",
+  "fitting": "cleaver",
+  "hands": {
+   "R": [
+    1.669,
+    1.639,
+    1.598,
+    1.435
+   ]
+  }
+ },
+ {
+  "officer": 42,
+  "name": "Jugem",
+  "model": "House/NZ31.mdx",
+  "fitting": "buckler",
+  "hands": {
+   "R": [
+    1.089,
+    1.073,
+    1.056,
+    0.948
+   ],
+   "L": [
+    1.089,
+    1.069,
+    1.043,
+    0.937
+   ]
+  }
+ },
+ {
+  "officer": 43,
+  "name": "Agu",
+  "model": "House/NZ32.mdx",
+  "fitting": "No separate palm-fitted prop"
+ },
+ {
+  "officer": 44,
+  "name": "Hilma Cygnaeus",
+  "model": "House/NZ33.mdx",
+  "fitting": "No separate palm-fitted prop"
+ }
+]
