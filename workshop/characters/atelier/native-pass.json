@@ -1,0 +1,53 @@
+{
+  "Albedo": {
+    "source": "sorceress",
+    "nativeDetailTriangles": 15829,
+    "addedDetailTriangles": 31000,
+    "total": 46829,
+    "bones": 153,
+    "sequences": 11,
+    "editedVerticesAllLODs": 2469,
+    "lods": 4,
+    "preservedChunks": [
+      "VERS",
+      "MODL",
+      "SEQS",
+      "GEOA",
+      "BONE",
+      "ATCH",
+      "PIVT",
+      "CAMS",
+      "EVTS",
+      "CLID",
+      "FAFX",
+      "BPOS"
+    ]
+  },
+  "Cocytus": {
+    "source": "cryptlord",
+    "nativeDetailTriangles": 21059,
+    "addedDetailTriangles": 9072,
+    "total": 30131,
+    "bones": 106,
+    "sequences": 17,
+    "editedVerticesAllLODs": 12473,
+    "lods": 4,
+    "preservedChunks": [
+      "VERS",
+      "MODL",
+      "SEQS",
+      "GEOA",
+      "BONE",
+      "ATCH",
+      "PIVT",
+      "PRE2",
+      "CORN",
+      "RIBB",
+      "CAMS",
+      "EVTS",
+      "CLID",
+      "FAFX",
+      "BPOS"
+    ]
+  }
+}

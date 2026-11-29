@@ -1,0 +1,6 @@
+* text=auto
+*.html text eol=lf
+*.j text eol=lf
+*.mdl text eol=lf
+*.webp binary
+

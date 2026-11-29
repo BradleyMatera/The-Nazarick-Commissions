@@ -1,0 +1,385 @@
+﻿STRING 4
+// Units: hfoo (Footmann), Name (Name)
+{
+Royal Footman
+}
+
+STRING 12
+{
+Re-Estize
+}
+
+STRING 13
+{
+The forest of Trolls and Ogres
+}
+
+STRING 14
+{
+The dragon kingdom
+}
+
+STRING 15
+{
+Carne Village
+}
+
+STRING 16
+{
+The Great Tomb of Nazarick
+}
+
+STRING 17
+{
+Overlord - The Nazarick Commissions
+}
+
+STRING 18
+{
+Any
+}
+
+STRING 19
+{
+Command the court. Each companion begins with a personal four-action kit and an advanced discipline. Enter the Great Tomb with -tomb. Eight interiors, household commissions and optional arena trials await. Explore a pre-conquest New World as Ainz. Explore fifteen settlements, prepare your court, shape trade, and influence independent powers. Choose orange.
+}
+
+STRING 20
+{
+king Fitjo
+}
+
+STRING 21
+{
+Kingdom of Re-Estize
+}
+
+STRING 22
+{
+Forest
+}
+
+STRING 23
+{
+Dragon Kingdom
+}
+
+STRING 24
+{
+Nazarick
+}
+
+STRING 25
+// Units: uktn (Ainz Ooal Gown), Name (Name)
+{
+Ainz Ooal Gown
+}
+
+STRING 26
+// Units: uktn (Ainz Ooal Gown), EditorSuffix (Name - Editor Suffix)
+{
+Sorcerer King
+}
+
+STRING 27
+// Units: U000 (Sorcerer King (OverLord)), Propernames (Proper Names)
+{
+Ainz Ooal Gown
+}
+
+STRING 28
+// Units: U000 (Sorcerer King (OverLord)), EditorSuffix (Name - Editor Suffix)
+{
+ (Sorcerer King)
+}
+
+STRING 30
+// Units: U000 (Sorcerer King (OverLord)), Ubertip (Tooltip - Extended)
+{
+Sorcerer King of Nazarick. Open the grimoire with B and the court with V.
+}
+
+STRING 32
+// Units: U000 (Sorcerer King (OverLord)), Name (Name)
+{
+Sorcerer King
+}
+
+STRING 33
+{
+Commands
+}
+
+STRING 34
+{
+Welcome Lord Ainz, The great sorcerer king of the great tomp of Nazarick. bellow are the lists of your commands. To perfom each command press enter and type any of the bellow commands, e.g type "-come"
+
+-respawn : this magic spell will resurrect all the enemy heroes who died, but they'll still be your enemies. 
+-come : call all the floor guardians and the pleiades in to the throne room.
+-duty : send back all the guardians and the pleiades in to their floor.
+-join us : make selected player to join the powerful nazarick. (if you recruit a unit from the dragon kingdom their unit will betray you.)
+-go kill : send the selected guardian to go kill random enemies.
+-all go kill : send all your Nazarick subodinates to go and kill every enemy they see, this command will leave the tomp with less guards.
+-rise : raise a mixed Death Legion around Ainz.
+-ally color : e.g -ally yellow (ally player)
+-unally color : e.g -unally yellow (unally player)
+
+if you find a bug or have suggestion contact me :
+fitjomobi@gmail.com
+
+By King Fitjo
+whatsapp: +2781 307 4196
+}
+
+STRING 35
+// Units: N000 (Devil of pure white), Propernames (Proper Names)
+{
+Albedo
+}
+
+STRING 36
+// Units: N000 (Devil of pure white), Name (Name)
+{
+Guardian Overseer
+}
+
+STRING 37
+// Units: E000 (An indominable will), Name (Name)
+{
+Beast Tamer
+}
+
+STRING 38
+// Units: E000 (An indominable will), Propernames (Proper Names)
+{
+Aura Bella Fiora
+}
+
+STRING 39
+// Units: E001 (Envoy of nature), Name (Name)
+{
+Keeper of the Sixth Floor
+}
+
+STRING 40
+// Units: E001 (Envoy of nature), Propernames (Proper Names)
+{
+Mare Bello Fiore
+}
+
+STRING 41
+// Units: N001 (Ruler of Glaciers), Name (Name)
+{
+Guardian of the Fifth Floor
+}
+
+STRING 42
+// Units: N001 (Ruler of Glaciers), Propernames (Proper Names)
+{
+Cocytus
+}
+
+STRING 43
+// Units: E002 (Creator of blazing inferno), Name (Name)
+{
+Guardian of the Seventh Floor
+}
+
+STRING 44
+// Units: E002 (Creator of blazing inferno), Propernames (Proper Names)
+{
+Demiurge
+}
+
+STRING 45
+// Units: E003 (The bloody Valkyrie), Name (Name)
+{
+Bloody Valkyrie
+}
+
+STRING 46
+// Units: E003 (The bloody Valkyrie), Propernames (Proper Names)
+{
+Shalltear Bloodfallen
+}
+
+STRING 47
+// Units: H001 (Ever changing man without a face), Name (Name)
+{
+Treasury Guardian
+}
+
+STRING 48
+// Units: H001 (Ever changing man without a face), Propernames (Proper Names)
+{
+Pandora's Actor
+}
+
+STRING 49
+// Units: H000 (Buttler of steel), Name (Name)
+{
+Butler of Nazarick
+}
+
+STRING 50
+// Units: H000 (Buttler of steel), Propernames (Proper Names)
+{
+Sebas Tian
+}
+
+STRING 51
+// Units: E004 (Bad News), Name (Name)
+{
+Dragon Kingdom Champion
+}
+
+STRING 52
+// Units: E004 (Bad News), Propernames (Proper Names)
+{
+Border Champion
+}
+
+STRING 53
+// Units: E005 (Nazarick Maid), Name (Name)
+{
+Nazarick Maid
+}
+
+STRING 54
+// Units: E005 (Nazarick Maid), Propernames (Proper Names)
+{
+Battle Maid
+}
+
+STRING 55
+// Units: U001 (Anub'arak), Name (Name)
+{
+Anub'arak
+}
+
+STRING 56
+{
+The Great Tomb of Nazarick
+}
+
+STRING 57
+{
+Before the Conquest
+}
+
+STRING 58
+{
+The kingdom still holds E-Rantel. Imperial merchants cross the Katze Plains and the Great Lake tribes guard their shores. Play orange for Nazarick. F9 lists commands. Original map by King Fitjo.
+}
+
+STRING 59
+// Units: E006 (Ghost), Name (Name)
+{
+Ghost
+}
+
+STRING 61
+{
+The kingdom still stands. Type -ainz to select the Sorcerer King. B opens his grimoire, V opens Nazarick, and -atlas opens a gate to the frontier. Press F9 for commands.
+}
+
+STRING 63
+{
+The guild of E-Rantel is calling all it's adventurers back to the guild.
+}
+
+STRING 64
+{
+Unit joined the great tomb of Nazarick.
+}
+
+STRING 66
+{
+Lord Ainz Ooal Gown All have answered your call. They are coming to the throne room.
+}
+
+STRING 67
+{
+Now my guardians go attend your duties and guard the floors of the great tomp of Nazarick.
+}
+
+STRING 68
+{
+Now my guardian, Go and kill every enemy that comes your way. Show them the power of Nazarick.
+}
+
+STRING 69
+{
+Rise my zombies and do the biddings of your Lord.
+}
+
+STRING 70
+{
+The only reason I allied you is for my benefit only.
+}
+
+STRING 71
+{
+The only reason I allied you is for my benefit only.
+}
+
+STRING 72
+{
+The only reason I allied you is for my benefit only.
+}
+
+STRING 73
+{
+The only reason I allied you is for my benefit only.
+}
+
+STRING 74
+{
+Our Friendship is over, now it's your time to die.
+}
+
+STRING 75
+{
+Our Friendship is over, now it's your time to die.
+}
+
+STRING 76
+{
+Our Friendship is over, now it's your time to die.
+}
+
+STRING 77
+{
+Our Friendship is over, now it's your time to die.
+}
+
+STRING 78
+{
+Listen to me Nazarick, Go and kill every enemy that comes your way,  Make me proud.
+}
+
+STRING 79
+{
+Baharuth Empire
+}
+
+STRING 80
+{
+8 fingers
+}
+
+STRING 82
+{
+Adventurers of E-Rantel
+}
+
+STRING 84
+{
+All the enemy heroes are ressurected.
+}
+
+STRING 85
+{
+Unit from dragon kingdom betrayed us.
+}
+

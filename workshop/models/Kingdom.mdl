@@ -1,0 +1,16 @@
+Version { FormatVersion 800, }
+Model "Before the Conquest" { BlendTime 0, MinimumExtent { -5,-400,-230 }, MaximumExtent { 5,400,230 }, BoundsRadius 500, }
+Sequences 1 { Anim "Stand" { Interval { 0,2000 }, MinimumExtent { -5,-400,-230 }, MaximumExtent { 5,400,230 }, BoundsRadius 500, } }
+Textures 1 { Bitmap { Image "Nazarick\Kingdom.tga", } }
+Materials 1 { Material { Layer { FilterMode None, Unshaded, Unfogged, TwoSided, static TextureID 0, } } }
+Geoset {
+Vertices 4 { { 0,-285,-160 }, { 0,285,-160 }, { 0,285,160 }, { 0,-285,160 }, }
+Normals 4 { { 1,0,0 }, { 1,0,0 }, { 1,0,0 }, { 1,0,0 }, }
+TVertices 4 { { 0,1 }, { 1,1 }, { 1,0 }, { 0,0 }, }
+VertexGroup { 0,0,0,0, }
+Faces 1 6 { Triangles { { 0,1,2,0,2,3 }, } }
+Groups 1 1 { Matrices { 0 }, }
+MinimumExtent { -5,-400,-230 }, MaximumExtent { 5,400,230 }, BoundsRadius 500, MaterialID 0, SelectionGroup 0, }
+Bone "Canvas" { ObjectId 0, GeosetId 0, GeosetAnimId None, }
+PivotPoints 1 { { 0,0,0 }, }
+Camera "Camera01" { Position { 480,0,0 }, FieldOfView 0.9, FarClip 2000, NearClip 5, Target { Position { 0,0,0 }, } }

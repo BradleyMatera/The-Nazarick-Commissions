@@ -1,0 +1,1282 @@
+[
+ {
+  "raw": "N000",
+  "name": "Albedo",
+  "group": "court",
+  "index": 0,
+  "face": 12,
+  "gear": "halberd",
+  "accent": "c6a650"
+ },
+ {
+  "raw": "E000",
+  "name": "Aura Bella Fiora",
+  "group": "court",
+  "index": 1,
+  "face": null,
+  "gear": "whip",
+  "accent": "bda86b"
+ },
+ {
+  "raw": "E001",
+  "name": "Mare Bello Fiore",
+  "group": "court",
+  "index": 2,
+  "face": null,
+  "gear": "staff",
+  "accent": "c4ae70"
+ },
+ {
+  "raw": "N001",
+  "name": "Cocytus",
+  "group": "court",
+  "index": 3,
+  "face": null,
+  "gear": "fourblades",
+  "accent": "f7d576"
+ },
+ {
+  "raw": "E002",
+  "name": "Demiurge",
+  "group": "court",
+  "index": 4,
+  "face": null,
+  "gear": "talons",
+  "accent": "bc8165"
+ },
+ {
+  "raw": "E003",
+  "name": "Shalltear Bloodfallen",
+  "group": "court",
+  "index": 5,
+  "face": 13,
+  "gear": "lance",
+  "accent": "d8a59d"
+ },
+ {
+  "raw": "H000",
+  "name": "Sebas Tian",
+  "group": "court",
+  "index": 6,
+  "face": null,
+  "gear": "fists",
+  "accent": "a08d71"
+ },
+ {
+  "raw": "H001",
+  "name": "Pandora's Actor",
+  "group": "court",
+  "index": 7,
+  "face": null,
+  "gear": "mask",
+  "accent": "ddc075"
+ },
+ {
+  "raw": "EM00",
+  "name": "Yuri Alpha",
+  "group": "court",
+  "index": 8,
+  "face": null,
+  "gear": "gauntlets",
+  "accent": "bcc4bb"
+ },
+ {
+  "raw": "EM01",
+  "name": "Lupusregina Beta",
+  "group": "court",
+  "index": 9,
+  "face": null,
+  "gear": "mace",
+  "accent": "bd915d"
+ },
+ {
+  "raw": "EM02",
+  "name": "Narberal Gamma",
+  "group": "court",
+  "index": 10,
+  "face": 14,
+  "gear": "rod",
+  "accent": "b69960"
+ },
+ {
+  "raw": "EM03",
+  "name": "CZ2128 Delta",
+  "group": "court",
+  "index": 11,
+  "face": null,
+  "gear": "rifle",
+  "accent": "a4ac93"
+ },
+ {
+  "raw": "EM04",
+  "name": "Solution Epsilon",
+  "group": "court",
+  "index": 12,
+  "face": null,
+  "gear": "vial",
+  "accent": "ce9b59"
+ },
+ {
+  "raw": "EM05",
+  "name": "Entoma Vasilissa Zeta",
+  "group": "court",
+  "index": 13,
+  "face": 15,
+  "gear": "beetle",
+  "accent": "c59aac"
+ },
+ {
+  "raw": "NZ01",
+  "name": "Victim",
+  "group": "court",
+  "index": 14,
+  "face": null,
+  "gear": "halo",
+  "accent": "f1c074"
+ },
+ {
+  "raw": "NZ02",
+  "name": "Gargantua",
+  "group": "court",
+  "index": 15,
+  "face": null,
+  "gear": "boulder",
+  "accent": "ccb592"
+ },
+ {
+  "raw": "NZ03",
+  "name": "Aureole Omega",
+  "group": "court",
+  "index": 16,
+  "face": null,
+  "gear": "ofuda",
+  "accent": "c8a465"
+ },
+ {
+  "raw": "NZ04",
+  "name": "Nigredo",
+  "group": "court",
+  "index": 17,
+  "face": null,
+  "gear": "shears",
+  "accent": "a77979"
+ },
+ {
+  "raw": "NZ05",
+  "name": "Pestonya Shortcake Wanko",
+  "group": "court",
+  "index": 18,
+  "face": null,
+  "gear": "crook",
+  "accent": "aa8e76"
+ },
+ {
+  "raw": "NZ06",
+  "name": "Eclair Ecleir Eicler",
+  "group": "court",
+  "index": 19,
+  "face": null,
+  "gear": "broom",
+  "accent": "edc35f"
+ },
+ {
+  "raw": "NZ07",
+  "name": "Neuronist Painkill",
+  "group": "court",
+  "index": 20,
+  "face": null,
+  "gear": "needle",
+  "accent": "b38d79"
+ },
+ {
+  "raw": "NZ08",
+  "name": "Kyouhukou",
+  "group": "court",
+  "index": 21,
+  "face": null,
+  "gear": "crown",
+  "accent": "d4b35c"
+ },
+ {
+  "raw": "NZ09",
+  "name": "Guren",
+  "group": "court",
+  "index": 22,
+  "face": null,
+  "gear": "lava",
+  "accent": "f3a340"
+ },
+ {
+  "raw": "NZ10",
+  "name": "Pulcinella",
+  "group": "court",
+  "index": 23,
+  "face": null,
+  "gear": "bells",
+  "accent": "d7b266"
+ },
+ {
+  "raw": "NZ11",
+  "name": "Hamsuke",
+  "group": "court",
+  "index": 24,
+  "face": null,
+  "gear": "tail",
+  "accent": "c9a37c"
+ },
+ {
+  "raw": "NZ12",
+  "name": "Fenn",
+  "group": "court",
+  "index": 25,
+  "face": null,
+  "gear": "fang",
+  "accent": "bca58a"
+ },
+ {
+  "raw": "NZ13",
+  "name": "Quadracile",
+  "group": "court",
+  "index": 26,
+  "face": null,
+  "gear": "chameleon",
+  "accent": "d8bb63"
+ },
+ {
+  "raw": "NZ14",
+  "name": "Zenberu Gugu",
+  "group": "court",
+  "index": 27,
+  "face": null,
+  "gear": "heavyarm",
+  "accent": "be9766"
+ },
+ {
+  "raw": "NZ15",
+  "name": "Zaryusu Shasha",
+  "group": "court",
+  "index": 28,
+  "face": null,
+  "gear": "frostblade",
+  "accent": "b99b6a"
+ },
+ {
+  "raw": "NZ16",
+  "name": "Crusch Lulu",
+  "group": "court",
+  "index": 29,
+  "face": null,
+  "gear": "reed",
+  "accent": "d6a979"
+ },
+ {
+  "raw": "NZ17",
+  "name": "Shasuryu Shasha",
+  "group": "court",
+  "index": 30,
+  "face": null,
+  "gear": "crest",
+  "accent": "c1a577"
+ },
+ {
+  "raw": "NZ18",
+  "name": "Enri Emmot",
+  "group": "court",
+  "index": 31,
+  "face": null,
+  "gear": "horn",
+  "accent": "ceaa72"
+ },
+ {
+  "raw": "NZ19",
+  "name": "Nfirea Bareare",
+  "group": "court",
+  "index": 32,
+  "face": null,
+  "gear": "flask",
+  "accent": "b89e62"
+ },
+ {
+  "raw": "NZ20",
+  "name": "Nemu Emmot",
+  "group": "court",
+  "index": 33,
+  "face": null,
+  "gear": "ribbon",
+  "accent": "cb9b76"
+ },
+ {
+  "raw": "NZ22",
+  "name": "Tsuare",
+  "group": "court",
+  "index": 34,
+  "face": null,
+  "gear": "basket",
+  "accent": "b99f79"
+ },
+ {
+  "raw": "NZ24",
+  "name": "Fluder Paradyne",
+  "group": "court",
+  "index": 35,
+  "face": null,
+  "gear": "orb",
+  "accent": "d4b573"
+ },
+ {
+  "raw": "NZ25",
+  "name": "Rubedo",
+  "group": "court",
+  "index": 36,
+  "face": null,
+  "gear": "core",
+  "accent": "d5a088"
+ },
+ {
+  "raw": "NZ26",
+  "name": "Titus Annaeus Secundus",
+  "group": "court",
+  "index": 37,
+  "face": null,
+  "gear": "book",
+  "accent": "c8ad73"
+ },
+ {
+  "raw": "NZ27",
+  "name": "Gashokukochuuou",
+  "group": "court",
+  "index": 38,
+  "face": null,
+  "gear": "spines",
+  "accent": "b79777"
+ },
+ {
+  "raw": "NZ28",
+  "name": "Sous-Chef",
+  "group": "court",
+  "index": 39,
+  "face": null,
+  "gear": "shaker",
+  "accent": "bcb493"
+ },
+ {
+  "raw": "NZ29",
+  "name": "Head Chef Shihoutu Tokitu",
+  "group": "court",
+  "index": 40,
+  "face": null,
+  "gear": "cleaver",
+  "accent": "c9b57f"
+ },
+ {
+  "raw": "NZ31",
+  "name": "Jugem",
+  "group": "court",
+  "index": 41,
+  "face": null,
+  "gear": "buckler",
+  "accent": "b39565"
+ },
+ {
+  "raw": "NZ32",
+  "name": "Agu",
+  "group": "court",
+  "index": 42,
+  "face": null,
+  "gear": "trail",
+  "accent": "b19c6f"
+ },
+ {
+  "raw": "NZ33",
+  "name": "Hilma Cygnaeus",
+  "group": "court",
+  "index": 43,
+  "face": null,
+  "gear": "jewel",
+  "accent": "d9bc84"
+ },
+ {
+  "raw": "tU01",
+  "name": "Brita",
+  "index": 1,
+  "group": "city",
+  "gear": "sword",
+  "cut": "braid",
+  "face": 8,
+  "accent": "b3864e",
+  "arts": [
+   "shot",
+   "heal"
+  ]
+ },
+ {
+  "raw": "tU02",
+  "name": "Goblin watch sergeant",
+  "index": 2,
+  "group": "city",
+  "gear": "spear",
+  "cut": "goblin",
+  "face": null,
+  "accent": "737d85",
+  "arts": [
+   "fan",
+   "guard"
+  ]
+ },
+ {
+  "raw": "tU03",
+  "name": "Lizie Bareare",
+  "index": 3,
+  "group": "city",
+  "gear": "vial",
+  "cut": "bun",
+  "face": 9,
+  "accent": "d6c49f",
+  "arts": [
+   "heal",
+   "mana"
+  ]
+ },
+ {
+  "raw": "tU04",
+  "name": "Peter Mauk",
+  "index": 4,
+  "group": "city",
+  "gear": "sword",
+  "cut": "crop",
+  "face": 16,
+  "accent": "cca857",
+  "arts": [
+   "ward",
+   "strike"
+  ]
+ },
+ {
+  "raw": "tU05",
+  "name": "Ninya",
+  "index": 5,
+  "group": "city",
+  "gear": "staff",
+  "cut": "bob",
+  "face": 17,
+  "accent": "584034",
+  "arts": [
+   "volley",
+   "reveal"
+  ]
+ },
+ {
+  "raw": "tU06",
+  "name": "Dyne Woodwonder",
+  "index": 6,
+  "group": "city",
+  "gear": "staff",
+  "cut": "beard",
+  "face": 18,
+  "accent": "b3864e",
+  "arts": [
+   "heal",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU07",
+  "name": "Lukrut Volve",
+  "index": 7,
+  "group": "city",
+  "gear": "bow",
+  "cut": "loose",
+  "face": 19,
+  "accent": "584034",
+  "arts": [
+   "shot",
+   "reveal"
+  ]
+ },
+ {
+  "raw": "tU08",
+  "name": "Forest trail keeper",
+  "index": 8,
+  "group": "city",
+  "gear": "herbs",
+  "cut": "hood",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "reveal",
+   "heal"
+  ]
+ },
+ {
+  "raw": "tU09",
+  "name": "Gazef Stronoff",
+  "index": 9,
+  "group": "city",
+  "gear": "sword",
+  "cut": "crop",
+  "face": 0,
+  "accent": "eac063",
+  "arts": [
+   "six",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU10",
+  "name": "Brain Unglaus",
+  "index": 10,
+  "group": "city",
+  "gear": "katana",
+  "cut": "loose",
+  "face": 1,
+  "accent": "a5b2c1",
+  "arts": [
+   "field",
+   "strike"
+  ]
+ },
+ {
+  "raw": "tU11",
+  "name": "Green Claw reed speaker",
+  "index": 11,
+  "group": "city",
+  "gear": "spear",
+  "cut": "lizard",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "heal",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU12",
+  "name": "Jircniv Rune Farlord El Nix",
+  "index": 12,
+  "group": "city",
+  "gear": "scepter",
+  "cut": "mane",
+  "face": 7,
+  "accent": "eac063",
+  "arts": [
+   "guard",
+   "supply"
+  ]
+ },
+ {
+  "raw": "tU13",
+  "name": "Baziwood Peshmel",
+  "index": 13,
+  "group": "city",
+  "gear": "sword",
+  "cut": "beard",
+  "face": 20,
+  "accent": "cca857",
+  "arts": [
+   "ward",
+   "strike"
+  ]
+ },
+ {
+  "raw": "tU14",
+  "name": "Arche Eeb Rile Furt",
+  "index": 14,
+  "group": "city",
+  "gear": "staff",
+  "cut": "bob",
+  "face": 10,
+  "accent": "eac063",
+  "arts": [
+   "reveal",
+   "volley"
+  ]
+ },
+ {
+  "raw": "tU15",
+  "name": "Hekkeran Termite",
+  "index": 15,
+  "group": "city",
+  "gear": "twin",
+  "cut": "crop",
+  "face": 21,
+  "accent": "b3864e",
+  "arts": [
+   "six",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU16",
+  "name": "Climb",
+  "index": 16,
+  "group": "city",
+  "gear": "sword",
+  "cut": "crop",
+  "face": 2,
+  "accent": "eac063",
+  "arts": [
+   "field",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU17",
+  "name": "Lakyus Alvein Dale Aindra",
+  "index": 17,
+  "group": "city",
+  "gear": "greatsword",
+  "cut": "mane",
+  "face": 4,
+  "accent": "211e30",
+  "arts": [
+   "strike",
+   "heal"
+  ]
+ },
+ {
+  "raw": "tU18",
+  "name": "Evileye",
+  "index": 18,
+  "group": "city",
+  "gear": "crystal",
+  "cut": "hood",
+  "face": 5,
+  "accent": "f0e4d3",
+  "arts": [
+   "volley",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU19",
+  "name": "Gagaran",
+  "index": 19,
+  "group": "city",
+  "gear": "hammer",
+  "cut": "crop",
+  "face": 6,
+  "accent": "a5b2c1",
+  "arts": [
+   "fan",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU20",
+  "name": "Renner Theiere Chardelon",
+  "index": 20,
+  "group": "city",
+  "gear": "crown",
+  "cut": "mane",
+  "face": 3,
+  "accent": "eac063",
+  "arts": [
+   "heal",
+   "supply"
+  ]
+ },
+ {
+  "raw": "tU21",
+  "name": "Surface gate attendant",
+  "index": 21,
+  "group": "city",
+  "gear": "lantern",
+  "cut": "crop",
+  "face": null,
+  "accent": "cca857",
+  "arts": [
+   "ward",
+   "reveal"
+  ]
+ },
+ {
+  "raw": "tU22",
+  "name": "Scripture field chaplain",
+  "index": 22,
+  "group": "city",
+  "gear": "book",
+  "cut": "hood",
+  "face": null,
+  "accent": "eac063",
+  "arts": [
+   "volley",
+   "heal"
+  ]
+ },
+ {
+  "raw": "tU23",
+  "name": "Western wall prior",
+  "index": 23,
+  "group": "city",
+  "gear": "staff",
+  "cut": "hood",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "heal",
+   "guard"
+  ]
+ },
+ {
+  "raw": "tU24",
+  "name": "Pass surveyor",
+  "index": 24,
+  "group": "city",
+  "gear": "pick",
+  "cut": "braid",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "reveal",
+   "fan"
+  ]
+ },
+ {
+  "raw": "tU25",
+  "name": "Council arbiter",
+  "index": 25,
+  "group": "city",
+  "gear": "scepter",
+  "cut": "beard",
+  "face": null,
+  "accent": "cca857",
+  "arts": [
+   "ward",
+   "guard"
+  ]
+ },
+ {
+  "raw": "tU26",
+  "name": "Border warden",
+  "index": 26,
+  "group": "city",
+  "gear": "bow",
+  "cut": "hood",
+  "face": null,
+  "accent": "737d85",
+  "arts": [
+   "heal",
+   "shot"
+  ]
+ },
+ {
+  "raw": "tU27",
+  "name": "Hill granary speaker",
+  "index": 27,
+  "group": "city",
+  "gear": "grain",
+  "cut": "beard",
+  "face": null,
+  "accent": "cca857",
+  "arts": [
+   "supply",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU28",
+  "name": "Canopy herbalist",
+  "index": 28,
+  "group": "city",
+  "gear": "herbs",
+  "cut": "braid",
+  "face": null,
+  "accent": "584034",
+  "arts": [
+   "heal",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU29",
+  "name": "Tina of Blue Rose",
+  "index": 29,
+  "group": "city",
+  "gear": "twin",
+  "cut": "bob",
+  "face": 22,
+  "accent": "a5b2c1",
+  "arts": [
+   "six",
+   "reveal"
+  ]
+ },
+ {
+  "raw": "tU30",
+  "name": "Tia of Blue Rose",
+  "index": 30,
+  "group": "city",
+  "gear": "twin",
+  "cut": "braid",
+  "face": 23,
+  "accent": "a5b2c1",
+  "arts": [
+   "slow",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU31",
+  "name": "Vesture Kloff Di Laufen",
+  "index": 31,
+  "group": "city",
+  "gear": "sword",
+  "cut": "beard",
+  "face": 24,
+  "accent": "eac063",
+  "arts": [
+   "strike",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU32",
+  "name": "Royal vanguard lieutenant",
+  "index": 32,
+  "group": "city",
+  "gear": "lance",
+  "cut": "crop",
+  "face": null,
+  "accent": "cca857",
+  "arts": [
+   "guard",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU33",
+  "name": "Imina of Foresight",
+  "index": 33,
+  "group": "city",
+  "gear": "bow",
+  "cut": "elf",
+  "face": 11,
+  "accent": "b3864e",
+  "arts": [
+   "shot",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU34",
+  "name": "Guild field marshal",
+  "index": 34,
+  "group": "city",
+  "gear": "sword",
+  "cut": "crop",
+  "face": null,
+  "accent": "737d85",
+  "arts": [
+   "guard",
+   "fan"
+  ]
+ },
+ {
+  "raw": "tU35",
+  "name": "Moknach",
+  "index": 35,
+  "group": "city",
+  "gear": "sword",
+  "cut": "loose",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "strike",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU36",
+  "name": "Roberdyck Goltron",
+  "index": 36,
+  "group": "city",
+  "gear": "mace",
+  "cut": "beard",
+  "face": 25,
+  "accent": "a5b2c1",
+  "arts": [
+   "heal",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU37",
+  "name": "Ainzach",
+  "index": 37,
+  "group": "city",
+  "gear": "seal",
+  "cut": "beard",
+  "face": 26,
+  "accent": "f0e4d3",
+  "arts": [
+   "supply",
+   "guard"
+  ]
+ },
+ {
+  "raw": "tU38",
+  "name": "Theo Rakesheer",
+  "index": 38,
+  "group": "city",
+  "gear": "staff",
+  "cut": "beard",
+  "face": 27,
+  "accent": "a5b2c1",
+  "arts": [
+   "reveal",
+   "volley"
+  ]
+ },
+ {
+  "raw": "tU39",
+  "name": "Gu, the Giant of the East",
+  "index": 39,
+  "group": "city",
+  "gear": "club",
+  "cut": "troll",
+  "face": null,
+  "accent": "737d85",
+  "arts": [
+   "heal",
+   "fan"
+  ]
+ },
+ {
+  "raw": "tU40",
+  "name": "Ryraryus, Demon Snake of the West",
+  "index": 40,
+  "group": "city",
+  "gear": "fang",
+  "cut": "serpent",
+  "face": null,
+  "accent": "eac063",
+  "arts": [
+   "slow",
+   "reveal"
+  ]
+ },
+ {
+  "raw": "tU41",
+  "name": "Eastern forest pack leader",
+  "index": 41,
+  "group": "city",
+  "gear": "axe",
+  "cut": "troll",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "guard",
+   "strike"
+  ]
+ },
+ {
+  "raw": "tU42",
+  "name": "Border Champion",
+  "index": 42,
+  "group": "city",
+  "gear": "lance",
+  "cut": "crop",
+  "face": null,
+  "accent": "eac063",
+  "arts": [
+   "volley",
+   "ward"
+  ]
+ },
+ {
+  "raw": "tU43",
+  "name": "Nimble Arc Dale Anoch",
+  "index": 43,
+  "group": "city",
+  "gear": "lance",
+  "cut": "crop",
+  "face": null,
+  "accent": "eac063",
+  "arts": [
+   "strike",
+   "guard"
+  ]
+ },
+ {
+  "raw": "tU44",
+  "name": "Leinas Rockbruise",
+  "index": 44,
+  "group": "city",
+  "gear": "lance",
+  "cut": "veil",
+  "face": null,
+  "accent": "cca857",
+  "arts": [
+   "fan",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU45",
+  "name": "Nazami Enec",
+  "index": 45,
+  "group": "city",
+  "gear": "sword",
+  "cut": "crop",
+  "face": null,
+  "accent": "cca857",
+  "arts": [
+   "ward",
+   "strike"
+  ]
+ },
+ {
+  "raw": "tU46",
+  "name": "Imperial academy adjutant",
+  "index": 46,
+  "group": "city",
+  "gear": "book",
+  "cut": "bob",
+  "face": null,
+  "accent": "eac063",
+  "arts": [
+   "volley",
+   "mana"
+  ]
+ },
+ {
+  "raw": "tU47",
+  "name": "Palisade blade 1",
+  "index": 47,
+  "group": "city",
+  "gear": "blade",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "six",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU48",
+  "name": "Palisade blade 2",
+  "index": 48,
+  "group": "city",
+  "gear": "blade",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "six",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU49",
+  "name": "Palisade blade 3",
+  "index": 49,
+  "group": "city",
+  "gear": "blade",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "six",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU50",
+  "name": "Palisade blade 4",
+  "index": 50,
+  "group": "city",
+  "gear": "blade",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "six",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU51",
+  "name": "Palisade blade 5",
+  "index": 51,
+  "group": "city",
+  "gear": "blade",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "six",
+   "field"
+  ]
+ },
+ {
+  "raw": "tU52",
+  "name": "Goblin outrider 1",
+  "index": 52,
+  "group": "city",
+  "gear": "rider",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "reveal",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU53",
+  "name": "Goblin outrider 2",
+  "index": 53,
+  "group": "city",
+  "gear": "rider",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "reveal",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU54",
+  "name": "Goblin outrider 3",
+  "index": 54,
+  "group": "city",
+  "gear": "rider",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "reveal",
+   "slow"
+  ]
+ },
+ {
+  "raw": "tU55",
+  "name": "Gate shield 1",
+  "index": 55,
+  "group": "city",
+  "gear": "shield",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "ward",
+   "strike"
+  ]
+ },
+ {
+  "raw": "tU56",
+  "name": "Gate shield 2",
+  "index": 56,
+  "group": "city",
+  "gear": "shield",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "ward",
+   "strike"
+  ]
+ },
+ {
+  "raw": "tU57",
+  "name": "Goblin field adept 1",
+  "index": 57,
+  "group": "city",
+  "gear": "staff",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "volley",
+   "heal"
+  ]
+ },
+ {
+  "raw": "tU58",
+  "name": "Goblin field adept 2",
+  "index": 58,
+  "group": "city",
+  "gear": "staff",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "volley",
+   "heal"
+  ]
+ },
+ {
+  "raw": "tU59",
+  "name": "Goblin field adept 3",
+  "index": 59,
+  "group": "city",
+  "gear": "staff",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "volley",
+   "heal"
+  ]
+ },
+ {
+  "raw": "tU60",
+  "name": "Goblin field adept 4",
+  "index": 60,
+  "group": "city",
+  "gear": "staff",
+  "cut": "goblin",
+  "face": null,
+  "accent": "b3864e",
+  "arts": [
+   "volley",
+   "heal"
+  ]
+ },
+ {
+  "raw": "nzB1",
+  "name": "Nigun Grid Luin",
+  "index": 61,
+  "group": "scene",
+  "gear": "scepter",
+  "cut": "crop",
+  "face": 30,
+  "accent": "be9e61",
+  "arts": []
+ },
+ {
+  "raw": "nzB2",
+  "name": "Clementine",
+  "index": 62,
+  "group": "scene",
+  "gear": "twin",
+  "cut": "bob",
+  "face": 28,
+  "accent": "bf9367",
+  "arts": []
+ },
+ {
+  "raw": "nzB3",
+  "name": "Khajiit Dale Badantel",
+  "index": 63,
+  "group": "scene",
+  "gear": "staff",
+  "cut": "bald",
+  "face": 29,
+  "accent": "b99a65",
+  "arts": []
+ },
+ {
+  "raw": "nzB6",
+  "name": "Jaldabaoth",
+  "index": 64,
+  "group": "scene",
+  "gear": "seal",
+  "cut": "mask",
+  "face": 31,
+  "accent": "d1ab72",
+  "arts": []
+ }
+]

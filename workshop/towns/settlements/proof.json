@@ -1,0 +1,1874 @@
+{
+  "visits": [
+    [
+      0,
+      1,
+      0,
+      "1",
+      "Enri sends a delegation to the well to hear the Overseer's terms."
+    ],
+    [
+      1,
+      1,
+      0,
+      "2",
+      "The gate captain insists on papers before receiving Albedo in the inner ward."
+    ],
+    [
+      6,
+      1,
+      0,
+      "2",
+      "The palace demands an audience under escort. Lower-ward petitioners wait at the steps."
+    ],
+    [
+      0,
+      2,
+      0,
+      "2",
+      "Jugem posts scouts on the forest road when Aura offers to range ahead."
+    ],
+    [
+      1,
+      2,
+      0,
+      "2",
+      "The guild sends its runner ahead of Aura to the cemetery patrol."
+    ],
+    [
+      6,
+      2,
+      0,
+      "2",
+      "Blue Rose assigns a courier to take Aura past the canal lookouts."
+    ],
+    [
+      0,
+      3,
+      0,
+      "1",
+      "The field hands bring Mare to the furrows to shore up the harvest lanes."
+    ],
+    [
+      1,
+      3,
+      0,
+      "1",
+      "The watch shows Mare the cracked paving along the burial road."
+    ],
+    [
+      6,
+      3,
+      0,
+      "1",
+      "The market porters show Mare the damaged approach to the relief cloister."
+    ],
+    [
+      0,
+      4,
+      0,
+      "2",
+      "The goblins muster for a drill while the farmers give Cocytus room."
+    ],
+    [
+      1,
+      4,
+      0,
+      "2",
+      "Cocytus draws a watch escort. The guild holds the east gate clear for his passage."
+    ],
+    [
+      6,
+      4,
+      0,
+      "2",
+      "Climb sets an honor guard on the palace road while Blue Rose observes the warrior."
+    ],
+    [
+      0,
+      5,
+      0,
+      "3",
+      "The horn watch doubles. No one takes the horn or the children outside to meet Demiurge."
+    ],
+    [
+      1,
+      5,
+      0,
+      "3",
+      "The cemetery keeper bars the burial road and the guild calls its runners back."
+    ],
+    [
+      6,
+      5,
+      0,
+      "3",
+      "Lookouts clear the canal depot. The shelter ward sounds the demon alarm."
+    ],
+    [
+      0,
+      6,
+      0,
+      "3",
+      "The sentries usher the herb gatherers indoors at the sight of Shalltear."
+    ],
+    [
+      1,
+      6,
+      0,
+      "3",
+      "Reports of a vampire bring the cemetery watch to the gate before sunset."
+    ],
+    [
+      6,
+      6,
+      0,
+      "3",
+      "Blue Rose sends a messenger to the palace and the relief doors close behind the families."
+    ],
+    [
+      0,
+      7,
+      0,
+      "1",
+      "The elders bring their injured to the common for Sebas."
+    ],
+    [
+      1,
+      7,
+      0,
+      "1",
+      "Wounded caravan hands line up outside the guild to see Sebas."
+    ],
+    [
+      6,
+      7,
+      0,
+      "1",
+      "Climb's escort brings Sebas to the shelter; a courier carries word to Blue Rose."
+    ],
+    [
+      0,
+      8,
+      0,
+      "2",
+      "The gate watch asks the uniformed envoy to show his seal before entering the common."
+    ],
+    [
+      1,
+      8,
+      0,
+      "2",
+      "The guild runner checks the visitor's credentials against the contract ledger."
+    ],
+    [
+      6,
+      8,
+      0,
+      "2",
+      "The chamberlain admits the uniformed envoy through the petitioners' entrance under escort."
+    ],
+    [
+      0,
+      9,
+      0,
+      "1",
+      "Yuri organizes a lifting party for the grain sacks and the farmers bring out a second cart."
+    ],
+    [
+      1,
+      9,
+      0,
+      "1",
+      "Carters ask the composed attendant to help with an injured porter outside the guild."
+    ],
+    [
+      6,
+      9,
+      0,
+      "1",
+      "The relief clerk leads Yuri to the shelter where a line of petitioners has formed."
+    ],
+    [
+      0,
+      10,
+      0,
+      "1",
+      "The watch recognizes Lupusregina. The herb runners come out to meet her."
+    ],
+    [
+      1,
+      10,
+      0,
+      "2",
+      "The apothecaries send a runner to identify the visitor and prepare clean draught bottles."
+    ],
+    [
+      6,
+      10,
+      0,
+      "1",
+      "The relief office asks Lupusregina to receive patients beneath the cloister."
+    ],
+    [
+      0,
+      11,
+      0,
+      "2",
+      "Brita asks the unfamiliar caster to wait while a runner goes to the village chief."
+    ],
+    [
+      1,
+      11,
+      0,
+      "1",
+      "The guild recognizes Nabe of Darkness. A runner brings the graveyard notices straight to her."
+    ],
+    [
+      6,
+      11,
+      0,
+      "2",
+      "Blue Rose asks for news of Momon while a courier checks the canal warehouses."
+    ],
+    [
+      0,
+      12,
+      0,
+      "2",
+      "The goblins lead the quiet markswoman past the sheep before inspecting her unfamiliar weapon."
+    ],
+    [
+      1,
+      12,
+      0,
+      "2",
+      "The gate watch clears her weapon and escorts her through the caravan lane."
+    ],
+    [
+      6,
+      12,
+      0,
+      "2",
+      "Blue Rose sends a lookout to watch the silent visitor's approach to the canal."
+    ],
+    [
+      0,
+      13,
+      0,
+      "2",
+      "The watch receives the well-dressed traveller at the gate and asks where her coach is bound."
+    ],
+    [
+      1,
+      13,
+      0,
+      "1",
+      "The guild runner takes the traveller for a merchant and brings the caravan ledger."
+    ],
+    [
+      6,
+      13,
+      0,
+      "2",
+      "The palace checks her merchant credentials before the canal clerk offers an audience."
+    ],
+    [
+      0,
+      14,
+      0,
+      "3",
+      "Jugem pulls the children back when the visitor's movements unsettle the watch."
+    ],
+    [
+      1,
+      14,
+      0,
+      "3",
+      "The burial-road sentries sound the alarm at an unfamiliar insect silhouette."
+    ],
+    [
+      6,
+      14,
+      0,
+      "3",
+      "The Blue Rose runner calls the lower-ward escort to cover the shelter doors."
+    ],
+    [
+      0,
+      15,
+      0,
+      "2",
+      "The villagers gather behind their watch while a runner asks the elders about the small winged visitor."
+    ],
+    [
+      1,
+      15,
+      0,
+      "2",
+      "The guild sends a witness to record the winged arrival before the burial gate opens."
+    ],
+    [
+      6,
+      15,
+      0,
+      "2",
+      "The palace assigns a herald to the winged envoy while the shelter waits for word."
+    ],
+    [
+      0,
+      16,
+      0,
+      "3",
+      "Jugem empties the lane before the giant's feet reach the first crop rows."
+    ],
+    [
+      1,
+      16,
+      0,
+      "3",
+      "The outer gate closes to carts. The watch clears the approach for the stone giant."
+    ],
+    [
+      6,
+      16,
+      0,
+      "3",
+      "The canal watch takes civilians off the bridges rather than risk their weight under a giant."
+    ],
+    [
+      0,
+      17,
+      0,
+      "1",
+      "The elders receive the shrine attendant at the common and bring the village petitions."
+    ],
+    [
+      1,
+      17,
+      0,
+      "2",
+      "The guild sends a recorder to witness the shrine attendant's commission."
+    ],
+    [
+      6,
+      17,
+      0,
+      "2",
+      "The chamberlain sends a Blue Rose courier to witness the shrine attendant's audience."
+    ],
+    [
+      0,
+      18,
+      0,
+      "3",
+      "The watch keeps the children out of sight until the unfamiliar veiled visitor has spoken."
+    ],
+    [
+      1,
+      18,
+      0,
+      "2",
+      "The guild asks its keeper to accompany the veiled stranger down the burial road."
+    ],
+    [
+      6,
+      18,
+      0,
+      "2",
+      "A shelter attendant asks the escort to hear the visitor's request away from the crowd."
+    ],
+    [
+      0,
+      19,
+      0,
+      "1",
+      "The herb apprentice leads the healer to the villagers waiting at the well."
+    ],
+    [
+      1,
+      19,
+      0,
+      "1",
+      "The apothecaries bring their injured caravan hands to the arriving healer."
+    ],
+    [
+      6,
+      19,
+      0,
+      "1",
+      "The shelter provisioner calls its sick into the cloister for the healer's rounds."
+    ],
+    [
+      0,
+      20,
+      0,
+      "2",
+      "A bemused goblin sergeant escorts the formally dressed bird around the grain carts."
+    ],
+    [
+      1,
+      20,
+      0,
+      "1",
+      "A guild runner clears a counter for the little steward to inspect the delivery accounts."
+    ],
+    [
+      6,
+      20,
+      0,
+      "2",
+      "A palace servant takes the unusual steward to the service entrance under escort."
+    ],
+    [
+      0,
+      21,
+      0,
+      "3",
+      "The watch hears the stranger's questions and puts the infirmary behind the stockade."
+    ],
+    [
+      1,
+      21,
+      0,
+      "3",
+      "The guild shutters the apothecary and moves its witnesses off the burial road."
+    ],
+    [
+      6,
+      21,
+      0,
+      "3",
+      "The shelter clerk gets petitioners out of the street before the interrogator's escort arrives."
+    ],
+    [
+      0,
+      22,
+      0,
+      "3",
+      "Grain carriers close the bins as the insect host approaches the common."
+    ],
+    [
+      1,
+      22,
+      0,
+      "3",
+      "The apothecaries seal their drawers and the guild withdraws its runner from the road."
+    ],
+    [
+      6,
+      22,
+      0,
+      "3",
+      "The canal porters shut the granary doors while the palace watches the approaching host."
+    ],
+    [
+      0,
+      23,
+      0,
+      "3",
+      "Herb gatherers carry water away from the fields when they feel the visitor's heat."
+    ],
+    [
+      1,
+      23,
+      0,
+      "3",
+      "The guild clears wooden carts and lamp oil from the approaching visitor's lane."
+    ],
+    [
+      6,
+      23,
+      0,
+      "3",
+      "The warehouse watch moves the pitch barrels and clears the canal for the heated visitor."
+    ],
+    [
+      0,
+      24,
+      0,
+      "2",
+      "The elders ask a goblin witness to attend the unfamiliar performer's meeting."
+    ],
+    [
+      1,
+      24,
+      0,
+      "2",
+      "The contract clerk assigns a witness before the masked visitor enters the guild."
+    ],
+    [
+      6,
+      24,
+      0,
+      "2",
+      "The chamberlain sends the masked visitor through the guarded service court."
+    ],
+    [
+      0,
+      25,
+      0,
+      "1",
+      "The goblins clear the forest road for the great beast while the farmhands come out to look."
+    ],
+    [
+      1,
+      25,
+      0,
+      "1",
+      "The guild runner recognizes Momon's mount and fetches the adventurers' notices."
+    ],
+    [
+      6,
+      25,
+      0,
+      "2",
+      "The palace sends a handler to take the great forest beast around the crowded market."
+    ],
+    [
+      0,
+      26,
+      0,
+      "2",
+      "The watch posts a speaker at the palisade to meet the new envoy before the fields open."
+    ],
+    [
+      1,
+      26,
+      0,
+      "2",
+      "The guild asks a caravan guard to witness Fenn's entry at the outer gate."
+    ],
+    [
+      6,
+      26,
+      0,
+      "2",
+      "The court assigns Fenn a guide from the quays to the petition hall."
+    ],
+    [
+      0,
+      27,
+      0,
+      "2",
+      "The goblins muster an escort to take Quadracile past the grain stores."
+    ],
+    [
+      1,
+      27,
+      0,
+      "2",
+      "The gate scribes make a place for Quadracile in the visitors' ledger."
+    ],
+    [
+      6,
+      27,
+      0,
+      "2",
+      "The palace guard sends a courier ahead to identify Quadracile's delegation."
+    ],
+    [
+      0,
+      28,
+      0,
+      "2",
+      "Jugem challenges the powerful lizardman to a friendly drill outside the palisade."
+    ],
+    [
+      1,
+      28,
+      0,
+      "2",
+      "The watch takes the warrior through the wide caravan gate under escort."
+    ],
+    [
+      6,
+      28,
+      0,
+      "2",
+      "Climb clears the palace approach for a formal reception of the lizardman warrior."
+    ],
+    [
+      0,
+      29,
+      0,
+      "1",
+      "The village chief sends someone to hear what the travelling lizardman knows of wet ground."
+    ],
+    [
+      1,
+      29,
+      0,
+      "1",
+      "The guild opens its route book for Zaryusu to discuss the roads toward the marsh."
+    ],
+    [
+      6,
+      29,
+      0,
+      "2",
+      "Blue Rose assigns a guide to the visiting lizardman and asks for news of the lake."
+    ],
+    [
+      0,
+      30,
+      0,
+      "1",
+      "The herb gatherers meet the white lizardwoman with a basket of samples from the gardens."
+    ],
+    [
+      1,
+      30,
+      0,
+      "1",
+      "The apothecaries bring Crusch a patient while the guild runner records her advice."
+    ],
+    [
+      6,
+      30,
+      0,
+      "1",
+      "The relief clerk invites the visiting priestess to the shelter to see its patients."
+    ],
+    [
+      0,
+      31,
+      0,
+      "2",
+      "The goblin watch forms ranks to receive the lizardman chief on equal terms."
+    ],
+    [
+      1,
+      31,
+      0,
+      "2",
+      "The gate watch escorts Shasuryu to the guild as the head of a foreign delegation."
+    ],
+    [
+      6,
+      31,
+      0,
+      "2",
+      "The palace prepares a formal audience for the visiting lizardman chief under escort."
+    ],
+    [
+      0,
+      32,
+      0,
+      "1",
+      "Jugem opens the watch line for Enri. The grain carrier brings the village accounts straight to her."
+    ],
+    [
+      1,
+      32,
+      0,
+      "1",
+      "Carne's deliveries earn Enri a place at the guild counter to report the harvest."
+    ],
+    [
+      6,
+      32,
+      0,
+      "2",
+      "The chamberlain assigns Carne's chief an escort to present the village petition."
+    ],
+    [
+      0,
+      33,
+      0,
+      "1",
+      "The herb runners recognize Nfirea and take the fresh cuttings straight to his workbench."
+    ],
+    [
+      1,
+      33,
+      0,
+      "1",
+      "The apothecaries recognize the Bareare name and send for their potion ledger."
+    ],
+    [
+      6,
+      33,
+      0,
+      "1",
+      "The shelter asks the visiting apothecary to inspect its medicine stores."
+    ],
+    [
+      0,
+      34,
+      0,
+      "1",
+      "The goblins escort Nemu to her sister at the common while the field hands wave her through."
+    ],
+    [
+      1,
+      34,
+      0,
+      "1",
+      "The apothecaries find Nemu a seat by the guild runner while he fetches the village mail."
+    ],
+    [
+      6,
+      34,
+      0,
+      "2",
+      "A shelter provisioner takes the young village visitor through the crowd under escort."
+    ],
+    [
+      0,
+      35,
+      0,
+      "1",
+      "The village elders find a place for Tsuare at the common and ask how its kitchens can help."
+    ],
+    [
+      1,
+      35,
+      0,
+      "1",
+      "The guild runner takes the visitor's request for shelter supplies without calling a guard."
+    ],
+    [
+      6,
+      35,
+      0,
+      "2",
+      "A clerk quietly takes Tsuare to the shelter under escort, away from the warehouse quarter."
+    ],
+    [
+      0,
+      36,
+      0,
+      "2",
+      "The watch requests a goblin witness before the imperial visitor inspects the herb plots."
+    ],
+    [
+      1,
+      36,
+      0,
+      "2",
+      "The guild summons a senior recorder to witness the imperial caster's visit."
+    ],
+    [
+      6,
+      36,
+      0,
+      "2",
+      "The royal guards receive the imperial caster under formal escort at the palace steps."
+    ],
+    [
+      0,
+      37,
+      0,
+      "2",
+      "The goblins clear a path and keep a careful escort with the unfamiliar warrior."
+    ],
+    [
+      1,
+      37,
+      0,
+      "2",
+      "The guild sends its watch captain to assess the stranger without challenging her."
+    ],
+    [
+      6,
+      37,
+      0,
+      "3",
+      "The palace clears the audience road and pulls the shelter petitioners back from the stranger."
+    ],
+    [
+      0,
+      38,
+      0,
+      "1",
+      "The elders unwrap their harvest tally for the visiting scholar to read."
+    ],
+    [
+      1,
+      38,
+      0,
+      "1",
+      "The guild librarian has a runner bring its burial registers to the scholar."
+    ],
+    [
+      6,
+      38,
+      0,
+      "1",
+      "The clerk opens the petition archive and invites the visiting librarian to compare its rolls."
+    ],
+    [
+      0,
+      39,
+      0,
+      "3",
+      "The watch seals the herb stores and pulls the curious children away from the insect visitor."
+    ],
+    [
+      1,
+      39,
+      0,
+      "3",
+      "The apothecaries seal their samples as the insect visitor draws a watch cordon."
+    ],
+    [
+      6,
+      39,
+      0,
+      "3",
+      "The lower ward bars its food stores and withdraws its petitioners from the insect visitor."
+    ],
+    [
+      0,
+      40,
+      0,
+      "1",
+      "The grain carrier brings the sous-chef flour and roots for the village kitchens."
+    ],
+    [
+      1,
+      40,
+      0,
+      "1",
+      "Caravan cooks lead the sous-chef to their ration counter at the guild."
+    ],
+    [
+      6,
+      40,
+      0,
+      "1",
+      "The shelter opens its back kitchen and sends a porter to meet the sous-chef."
+    ],
+    [
+      0,
+      41,
+      0,
+      "1",
+      "The farmers bring the head chef the best of their barley to plan the village meal."
+    ],
+    [
+      1,
+      41,
+      0,
+      "1",
+      "The head chef receives the caravan mess accounts and a runner with the day's provisions."
+    ],
+    [
+      6,
+      41,
+      0,
+      "1",
+      "The relief office puts its serving lines at the head chef's disposal."
+    ],
+    [
+      0,
+      42,
+      0,
+      "1",
+      "The gate watch recognizes its captain. Jugem receives the watch roll beside the village well."
+    ],
+    [
+      1,
+      42,
+      0,
+      "2",
+      "The outer watch asks Carne's goblin captain to advance with a guild witness."
+    ],
+    [
+      6,
+      42,
+      0,
+      "2",
+      "A royal escort accompanies the goblin captain while the court receives Carne's report."
+    ],
+    [
+      0,
+      43,
+      0,
+      "1",
+      "The goblins recognize Agu. A field hand brings him news from the edge of the forest."
+    ],
+    [
+      1,
+      43,
+      0,
+      "2",
+      "The caravan watch escorts the goblin visitor while a runner checks the forest route."
+    ],
+    [
+      6,
+      43,
+      0,
+      "2",
+      "The palace sends a Blue Rose courier to receive the goblin visitor away from the crowd."
+    ],
+    [
+      0,
+      44,
+      0,
+      "2",
+      "The grain carrier calls a witness before discussing supplies with the well-dressed visitor."
+    ],
+    [
+      1,
+      44,
+      0,
+      "2",
+      "The guild has a second clerk witness the merchant's request for warehouse access."
+    ],
+    [
+      6,
+      44,
+      0,
+      "3",
+      "The canal lookouts recognize Hilma. The shelter withdraws its petitioners and the depots close ranks."
+    ],
+    [
+      0,
+      1,
+      1,
+      "3",
+      "Albedo presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      1,
+      1,
+      "3",
+      "Albedo presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      1,
+      1,
+      "3",
+      "Albedo presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      2,
+      1,
+      "3",
+      "Aura Bella Fiora presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      2,
+      1,
+      "3",
+      "Aura Bella Fiora presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      2,
+      1,
+      "3",
+      "Aura Bella Fiora presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      3,
+      1,
+      "3",
+      "Mare Bello Fiore presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      3,
+      1,
+      "3",
+      "Mare Bello Fiore presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      3,
+      1,
+      "3",
+      "Mare Bello Fiore presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      4,
+      1,
+      "3",
+      "Cocytus presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      4,
+      1,
+      "3",
+      "Cocytus presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      4,
+      1,
+      "3",
+      "Cocytus presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      5,
+      1,
+      "3",
+      "Demiurge presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      5,
+      1,
+      "3",
+      "Demiurge presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      5,
+      1,
+      "3",
+      "Demiurge presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      6,
+      1,
+      "3",
+      "Shalltear Bloodfallen presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      6,
+      1,
+      "3",
+      "Shalltear Bloodfallen presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      6,
+      1,
+      "3",
+      "Shalltear Bloodfallen presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      7,
+      1,
+      "3",
+      "Sebas Tian presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      7,
+      1,
+      "3",
+      "Sebas Tian presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      7,
+      1,
+      "3",
+      "Sebas Tian presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      8,
+      1,
+      "3",
+      "Pandora's Actor presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      8,
+      1,
+      "3",
+      "Pandora's Actor presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      8,
+      1,
+      "3",
+      "Pandora's Actor presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      9,
+      1,
+      "3",
+      "Yuri Alpha presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      9,
+      1,
+      "3",
+      "Yuri Alpha presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      9,
+      1,
+      "3",
+      "Yuri Alpha presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      10,
+      1,
+      "3",
+      "Lupusregina Beta presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      10,
+      1,
+      "3",
+      "Lupusregina Beta presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      10,
+      1,
+      "3",
+      "Lupusregina Beta presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      11,
+      1,
+      "3",
+      "Narberal Gamma presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      11,
+      1,
+      "3",
+      "Narberal Gamma presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      11,
+      1,
+      "3",
+      "Narberal Gamma presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      12,
+      1,
+      "3",
+      "CZ2128 Delta presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      12,
+      1,
+      "3",
+      "CZ2128 Delta presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      12,
+      1,
+      "3",
+      "CZ2128 Delta presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      13,
+      1,
+      "3",
+      "Solution Epsilon presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      13,
+      1,
+      "3",
+      "Solution Epsilon presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      13,
+      1,
+      "3",
+      "Solution Epsilon presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      14,
+      1,
+      "3",
+      "Entoma Vasilissa Zeta presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      14,
+      1,
+      "3",
+      "Entoma Vasilissa Zeta presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      14,
+      1,
+      "3",
+      "Entoma Vasilissa Zeta presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      15,
+      1,
+      "3",
+      "Victim presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      15,
+      1,
+      "3",
+      "Victim presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      15,
+      1,
+      "3",
+      "Victim presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      16,
+      1,
+      "3",
+      "Gargantua presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      16,
+      1,
+      "3",
+      "Gargantua presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      16,
+      1,
+      "3",
+      "Gargantua presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      17,
+      1,
+      "3",
+      "Aureole Omega presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      17,
+      1,
+      "3",
+      "Aureole Omega presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      17,
+      1,
+      "3",
+      "Aureole Omega presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      18,
+      1,
+      "3",
+      "Nigredo presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      18,
+      1,
+      "3",
+      "Nigredo presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      18,
+      1,
+      "3",
+      "Nigredo presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      19,
+      1,
+      "3",
+      "Pestonya Shortcake Wanko presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      19,
+      1,
+      "3",
+      "Pestonya Shortcake Wanko presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      19,
+      1,
+      "3",
+      "Pestonya Shortcake Wanko presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      20,
+      1,
+      "3",
+      "Eclair Ecleir Eicler presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      20,
+      1,
+      "3",
+      "Eclair Ecleir Eicler presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      20,
+      1,
+      "3",
+      "Eclair Ecleir Eicler presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      21,
+      1,
+      "3",
+      "Neuronist Painkill presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      21,
+      1,
+      "3",
+      "Neuronist Painkill presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      21,
+      1,
+      "3",
+      "Neuronist Painkill presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      22,
+      1,
+      "3",
+      "Kyouhukou presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      22,
+      1,
+      "3",
+      "Kyouhukou presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      22,
+      1,
+      "3",
+      "Kyouhukou presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      23,
+      1,
+      "3",
+      "Guren presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      23,
+      1,
+      "3",
+      "Guren presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      23,
+      1,
+      "3",
+      "Guren presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      24,
+      1,
+      "3",
+      "Pulcinella presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      24,
+      1,
+      "3",
+      "Pulcinella presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      24,
+      1,
+      "3",
+      "Pulcinella presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      25,
+      1,
+      "3",
+      "Hamsuke presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      25,
+      1,
+      "3",
+      "Hamsuke presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      25,
+      1,
+      "3",
+      "Hamsuke presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      26,
+      1,
+      "3",
+      "Fenn presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      26,
+      1,
+      "3",
+      "Fenn presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      26,
+      1,
+      "3",
+      "Fenn presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      27,
+      1,
+      "3",
+      "Quadracile presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      27,
+      1,
+      "3",
+      "Quadracile presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      27,
+      1,
+      "3",
+      "Quadracile presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      28,
+      1,
+      "3",
+      "Zenberu Gugu presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      28,
+      1,
+      "3",
+      "Zenberu Gugu presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      28,
+      1,
+      "3",
+      "Zenberu Gugu presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      29,
+      1,
+      "3",
+      "Zaryusu Shasha presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      29,
+      1,
+      "3",
+      "Zaryusu Shasha presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      29,
+      1,
+      "3",
+      "Zaryusu Shasha presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      30,
+      1,
+      "3",
+      "Crusch Lulu presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      30,
+      1,
+      "3",
+      "Crusch Lulu presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      30,
+      1,
+      "3",
+      "Crusch Lulu presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      31,
+      1,
+      "3",
+      "Shasuryu Shasha presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      31,
+      1,
+      "3",
+      "Shasuryu Shasha presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      31,
+      1,
+      "3",
+      "Shasuryu Shasha presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      32,
+      1,
+      "3",
+      "Enri Emmot presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      32,
+      1,
+      "3",
+      "Enri Emmot presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      32,
+      1,
+      "3",
+      "Enri Emmot presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      33,
+      1,
+      "3",
+      "Nfirea Bareare presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      33,
+      1,
+      "3",
+      "Nfirea Bareare presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      33,
+      1,
+      "3",
+      "Nfirea Bareare presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      34,
+      1,
+      "3",
+      "Nemu Emmot presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      34,
+      1,
+      "3",
+      "Nemu Emmot presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      34,
+      1,
+      "3",
+      "Nemu Emmot presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      35,
+      1,
+      "3",
+      "Tsuare presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      35,
+      1,
+      "3",
+      "Tsuare presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      35,
+      1,
+      "3",
+      "Tsuare presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      36,
+      1,
+      "3",
+      "Fluder Paradyne presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      36,
+      1,
+      "3",
+      "Fluder Paradyne presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      36,
+      1,
+      "3",
+      "Fluder Paradyne presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      37,
+      1,
+      "3",
+      "Rubedo presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      37,
+      1,
+      "3",
+      "Rubedo presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      37,
+      1,
+      "3",
+      "Rubedo presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      38,
+      1,
+      "3",
+      "Titus Annaeus Secundus presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      38,
+      1,
+      "3",
+      "Titus Annaeus Secundus presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      38,
+      1,
+      "3",
+      "Titus Annaeus Secundus presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      39,
+      1,
+      "3",
+      "Gashokukochuuou presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      39,
+      1,
+      "3",
+      "Gashokukochuuou presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      39,
+      1,
+      "3",
+      "Gashokukochuuou presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      40,
+      1,
+      "3",
+      "Sous-Chef presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      40,
+      1,
+      "3",
+      "Sous-Chef presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      40,
+      1,
+      "3",
+      "Sous-Chef presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      41,
+      1,
+      "3",
+      "Head Chef Shihoutu Tokitu presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      41,
+      1,
+      "3",
+      "Head Chef Shihoutu Tokitu presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      41,
+      1,
+      "3",
+      "Head Chef Shihoutu Tokitu presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      42,
+      1,
+      "3",
+      "Jugem presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      42,
+      1,
+      "3",
+      "Jugem presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      42,
+      1,
+      "3",
+      "Jugem presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      43,
+      1,
+      "3",
+      "Agu presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      43,
+      1,
+      "3",
+      "Agu presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      43,
+      1,
+      "3",
+      "Agu presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ],
+    [
+      0,
+      44,
+      1,
+      "3",
+      "Hilma Cygnaeus presents a levy writ. The watch draws the villagers behind the palisade."
+    ],
+    [
+      1,
+      44,
+      1,
+      "3",
+      "Hilma Cygnaeus presents a levy writ. The outer watch inspects the road and the guild draws its runners inside."
+    ],
+    [
+      6,
+      44,
+      1,
+      "3",
+      "Hilma Cygnaeus presents a levy writ. The palace posts a cordon while the lower ward moves families to shelter."
+    ]
+  ],
+  "chapters": {
+    "0": "1|1|Lupusregina Beta | The village opens its infirmary ledger. The families have signed the watch roll themselves.",
+    "1": "1|1|Narberal Gamma | The guild circulates an independent survey of the cemetery. The guild puts Nazarick's seal on a public contract.",
+    "6": "1|1|Sebas Tian | The shelter quietly opens its doors to petitioners. A royal clerk grants the company access to the relief rolls."
+  },
+  "watch": "-5640.275|-2059.793|1|0.000|0.000",
+  "cleanup": "1",
+  "closed": "150.000|0.000",
+  "levy": "-1|1|1985163824|8",
+  "relay": "2|Climb's escort brings Sebas to the shelter; a courier carries word to Blue Rose. A levy report requires an escort to witness the delivery.",
+  "restock": "150.000",
+  "button": "61950.000|1",
+  "wagon": "10|1|0|1985163577",
+  "debit": "11|7",
+  "royal": "10|7|9",
+  "skins": "34|0",
+  "mandate": "0|3",
+  "denied": "1",
+  "bridge0": "-270.078|256.719|0.000|-8.281",
+  "bridge1": "-270.124|256.673|0.000|-8.327",
+  "done": "district services, court dispatch, watch, skins and quay crossings",
+  "sha256": "549fa9008d024cf7324eae918dfe5318d412e58982e06f04dfbce35a44f63860"
+}

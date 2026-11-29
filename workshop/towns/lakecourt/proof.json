@@ -1,0 +1,98 @@
+{
+  "sha256": "d9872e3c124049eeaed746be426e9be18e752d41281b05430992ee332dd6d134",
+  "tag": "LakeCourtLanding",
+  "arrivals": 176,
+  "receptions": 528,
+  "recalls": 176,
+  "chapter4": "1|1|Zaryusu Shasha | The elders share the reed paths. The tribal council offers warriors under its own colors.",
+  "chapter5": "1|1|Fluder Paradyne | The academy opens a procurement account. The chancellery issues an imperial travel warrant.",
+  "walkDistances": [
+    [
+      [
+        70,
+        18,
+        35
+      ],
+      [
+        49,
+        22,
+        33
+      ],
+      [
+        72,
+        29
+      ],
+      [
+        65,
+        19
+      ],
+      [
+        64,
+        21
+      ],
+      [
+        78,
+        36
+      ]
+    ],
+    [
+      [
+        70,
+        21,
+        41
+      ],
+      [
+        49,
+        23,
+        51
+      ],
+      [
+        59,
+        37
+      ],
+      [
+        67,
+        20
+      ],
+      [
+        64,
+        21
+      ],
+      [
+        78,
+        38
+      ]
+    ],
+    [
+      [
+        70,
+        46,
+        39
+      ],
+      [
+        49,
+        31,
+        51
+      ],
+      [
+        65,
+        37
+      ],
+      [
+        66,
+        30
+      ],
+      [
+        64,
+        21
+      ],
+      [
+        55,
+        23
+      ]
+    ]
+  ],
+  "fishTrade": "10|8",
+  "warrant": "10|6|1",
+  "embargo": "2|2|-1"
+}

@@ -1,0 +1,1 @@
+{"members": 4276, "changed": 72, "sha256": "380b6387f350e608cc1db05f39f58c0d25214f68b65d4565e86dbbd08fd95c34", "runs": [{"tag": "WardCircuitA", "route_max": 50, "gate_max": 15}, {"tag": "WardCircuitB", "route_max": 50, "gate_max": 15}]}

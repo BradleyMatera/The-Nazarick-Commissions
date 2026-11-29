@@ -1,0 +1,10 @@
+from native_source import *
+sources={'sorceress':'human/Sorceress/Sorceress','jaina':'human/Jaina/Jaina','priest':'human/Priest/Priest','spellbreaker':'human/BloodElfSpellThief/BloodElfSpellThief','captain':'human/TheCaptain/TheCaptain','footman':'human/Footman/Footman','arthas':'human/Arthas/Arthas','uther':'human/Uther/Uther','villager':'critters/VillagerMan/VillagerMan','woman':'critters/VillagerWoman/VillagerWoman','kid':'critters/VillagerKid/VillagerKid','sylvanas':'creeps/SylvanusWindrunner/SylvanusWindrunner','archer':'nightelf/Archer/Archer','warden':'nightelf/HeroWarden/HeroWarden','druid':'nightelf/DruidoftheTalon/DruidoftheTalon','dreadlord':'undead/HeroDreadLord/HeroDreadLord','lich':'undead/HeroLich/HeroLich','cryptlord':'undead/HeroCryptLord/HeroCryptLord','guard':'creeps/Bandit/Bandit','goblin':'creeps/GoblinSapper/GoblinSapper','kobold':'creeps/Kobold/Kobold','satyr':'creeps/Satyr/Satyr','lurker':'creeps/DragonSpawnGreen/DragonSpawnGreen','murloc':'creeps/Murloc/Murloc','hydra':'creeps/Hydra/Hydra','naga':'naga/NagaMyrmidon/NagaMyrmidon','wolf':'creeps/DireWolf/DireWolf','bear':'creeps/GrizzlyBear/GrizzlyBear','golem':'creeps/RockGolem/RockGolem','flame':'creeps/FireLord/FireLord','spider':'creeps/SpiderBlack/SpiderBlack','penguin':'critters/Penguin/Penguin','paladin':'human/HeroPaladin/HeroPaladin','rifle':'human/Rifleman/Rifleman','angel':'human/Phoenix/Phoenix','dryad':'nightelf/Dryad/Dryad','peasant':'human/Peasant/Peasant','hunter':'nightelf/Huntress/Huntress','acolyte':'undead/Acolyte/Acolyte','myrmidon':'naga/NagaMyrmidon/NagaMyrmidon','ogre':'creeps/Ogre/Ogre','rider':'orc/Wolfrider/Wolfrider','sheep':'critters/Sheep/Sheep','blademaster':'orc/HeroBladeMaster/HeroBladeMaster','archmage':'human/HeroBloodElf/HeroBloodElf'}
+donors=S/'references';donors.mkdir(exist_ok=True)
+if __name__=='__main__':
+ for k,v in sources.items():
+  b=get('war3.w3mod:_hd.w3mod:units\\'+v.replace('/','\\')+'.mdx')
+  if b:(donors/(k+'.mdx')).write_bytes(b)
+  else:print('no model',k)
+ print('Loaded',len(list(donors.glob('*.mdx'))),'native HD references')
+

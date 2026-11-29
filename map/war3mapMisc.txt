@@ -1,0 +1,12 @@
+[Misc]
+MaxHeroLevel=100
+MaxUnitLevel=100
+GrantNormalXPFormulaC=20.0
+GrantNormalXPFormulaB=20.0
+SummonedKillFactor=2.0
+AgiMoveBonus=2.0
+IntRegenBonus=5.0
+IntManaBonus=30.0
+AgiAttackSpeedBonus=2.0
+StrAttackBonus=2.0
+

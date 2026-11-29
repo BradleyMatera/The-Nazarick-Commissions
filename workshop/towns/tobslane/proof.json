@@ -1,0 +1,13 @@
+{
+  "sha256": "221aa9650cf920cdd5f91f5f714019a827765931f6e25ea9544ccf4a2cf05c8f",
+  "tag": "ForestScriptureWatch",
+  "dispatches": 176,
+  "responses": 528,
+  "recalls": 176,
+  "walking": 36,
+  "completed": [
+    "1|1|Hamsuke | The gatherers mark a safe approach. The hunters share their trail signs with the company.",
+    "1|1|Nfirea Bareare | The examiner files testimony on the lost detachment. Witnesses persuade the examiner to hear the company's petition."
+  ],
+  "maximum_distance": 76
+}

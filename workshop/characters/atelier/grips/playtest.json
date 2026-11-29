@@ -1,0 +1,2046 @@
+{
+  "N000": {
+    "trial": "GripFinal",
+    "actor": 0,
+    "walk": 101.953,
+    "model": "49f5a1b39c9c8f381ea00b03c0c6453fceaaf327760f75e9874dc84764be9890",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\0_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\1_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\0_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\1_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\2_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\2_stand.png"
+    ]
+  },
+  "N001": {
+    "trial": "GripFinal",
+    "actor": 1,
+    "walk": 70.895,
+    "model": "3ae2a047d8cf844a7736c9bec0ddd0e863b5751d31e4fef4ba7b30a7f4ef2c4f",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\3_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\4_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\3_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\4_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\5_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\5_stand.png"
+    ]
+  },
+  "E000": {
+    "trial": "GripFinal",
+    "actor": 2,
+    "walk": 96.438,
+    "model": "0355aef4d2825d9e4fb142fe01a8900bb940905ece08f5b98c28b8b74c233319",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\6_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\7_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\6_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\7_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\8_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\8_stand.png"
+    ]
+  },
+  "E001": {
+    "trial": "GripFinal",
+    "actor": 3,
+    "walk": 93.016,
+    "model": "f34838c6f9964d451000e252ff6f9bbd9952fda90f5c2afdb5ab730cf2f39758",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\9_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\10_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\9_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\10_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\11_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\11_stand.png"
+    ]
+  },
+  "E003": {
+    "trial": "GripFinal",
+    "actor": 4,
+    "walk": 89.594,
+    "model": "f250d158f88ff9420b2b1199ebf0e8f3978f83c0aed5b6f46533010538c52bee",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\12_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\13_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\12_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\13_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\14_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\14_stand.png"
+    ]
+  },
+  "EM01": {
+    "trial": "GripFinal",
+    "actor": 5,
+    "walk": 96.438,
+    "model": "6fd0501868a7e14e521aed9a27556b7f5fba2578a42dc2beb76149080bee28c5",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\15_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\16_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\15_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\16_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\17_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\17_stand.png"
+    ]
+  },
+  "EM02": {
+    "trial": "GripFinal",
+    "actor": 6,
+    "walk": 92.98,
+    "model": "3eaf70064dfac94f1dc7f608f23f16d2ab265d3ef8ab0135be3375a2cad2e2f5",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\18_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\19_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\18_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\19_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\20_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\20_stand.png"
+    ]
+  },
+  "EM03": {
+    "trial": "GripFinal",
+    "actor": 7,
+    "walk": 89.559,
+    "model": "7653a39d49f202939531e1518ffc9e4ffc0a761368f434739260dbd9fd1bf825",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\21_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\22_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\21_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\22_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\23_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\23_stand.png"
+    ]
+  },
+  "EM04": {
+    "trial": "GripFinal",
+    "actor": 8,
+    "walk": 96.398,
+    "model": "17ddc136ce9dadf8c2d3e6df517d55c383a0a09e7dc86e81da13fd4271d48c53",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\24_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\25_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\24_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\25_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\26_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\26_stand.png"
+    ]
+  },
+  "NZ04": {
+    "trial": "GripFinal",
+    "actor": 9,
+    "walk": 78.164,
+    "model": "57a29bde6c0576c905bc5afea73641885ba5b4f2b0c7b37b0ff8c0863970cc9b",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\27_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\28_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\27_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\28_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\29_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\29_stand.png"
+    ]
+  },
+  "NZ05": {
+    "trial": "GripFinal",
+    "actor": 10,
+    "walk": 75.559,
+    "model": "83e8c063964535a88161d21a923e7550e324f7b0d0bcd306734ec70f48a690f8",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\30_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\31_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\30_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\31_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\32_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\32_stand.png"
+    ]
+  },
+  "NZ06": {
+    "trial": "GripFinal",
+    "actor": 11,
+    "walk": 29.918,
+    "model": "996b25c33db05990eae3c9b620edda531e255740c8d6dce2bbd94834fb68e1c5",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\33_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\34_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\33_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\34_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\35_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\35_stand.png"
+    ]
+  },
+  "NZ07": {
+    "trial": "GripFinal",
+    "actor": 12,
+    "walk": 69.453,
+    "model": "fb6288ffc979561ae1f4f55a086ec758736306509ce5976ba5ae186335bebbd5",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\36_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\37_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\36_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\37_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\38_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\38_stand.png"
+    ]
+  },
+  "NZ22": {
+    "trial": "GripFinal",
+    "actor": 13,
+    "walk": 54.0,
+    "model": "4ae6e26a91d84e357c71d14dfe0d0688d3c1ca073223f7e8b9987db93570fc68",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\39_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\40_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\39_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\40_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\41_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\41_stand.png"
+    ]
+  },
+  "E005": {
+    "trial": "GripFinalDetail",
+    "actor": 1,
+    "walk": 89.594,
+    "model": "83408aaa889244f4b478d21d6cd61c1d4deab4bc01aee8b7ac8cab5e8240bb26",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\3_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\4_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\3_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\4_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\5_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\5_stand.png"
+    ]
+  },
+  "EM00": {
+    "trial": "GripFinal",
+    "actor": 16,
+    "walk": 89.559,
+    "model": "4e8762f7e4468d4ab57a3db9b6d46135290f63f2483ae2d841e79c24bac004d1",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\48_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\49_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\48_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\49_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\50_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\50_stand.png"
+    ]
+  },
+  "EM05": {
+    "trial": "GripFinal",
+    "actor": 17,
+    "walk": 98.109,
+    "model": "9646b7433082d83e42c73724d3641b82892930a130b258cc32f0811064f897d7",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\51_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\52_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\51_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\52_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\53_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\53_stand.png"
+    ]
+  },
+  "NZ03": {
+    "trial": "GripFinal",
+    "actor": 18,
+    "walk": 78.164,
+    "model": "16f5c748e8c6d976d5c7d3fdda37338be62ea3425937be3213675cd69a4ceddb",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\54_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\55_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\54_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\55_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\56_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\56_stand.png"
+    ]
+  },
+  "NZ15": {
+    "trial": "GripFinal",
+    "actor": 19,
+    "walk": 76.602,
+    "model": "4871bfba2fb9967d99be479329dd4d88e087cec8f35d651903be2f3985bae44c",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\57_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\58_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\57_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\58_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\59_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\59_stand.png"
+    ]
+  },
+  "NZ16": {
+    "trial": "GripFinal",
+    "actor": 20,
+    "walk": 80.77,
+    "model": "416bdebe57616c207c5f9dd373145077179cceb06a3739405124bb821494f43f",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\60_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\61_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\60_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\61_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\62_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\62_stand.png"
+    ]
+  },
+  "NZ17": {
+    "trial": "GripFinal",
+    "actor": 21,
+    "walk": 92.215,
+    "model": "eacd95758abab0b0aa6a7e7742c663d34582fea3c6ae34f6415a5631d24d407a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\63_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\64_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\63_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\64_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\65_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\65_stand.png"
+    ]
+  },
+  "NZ18": {
+    "trial": "GripFinal",
+    "actor": 22,
+    "walk": 54.0,
+    "model": "db2dac971c583d152644bfeb1b78891bc94ea3d4129e22bba8a1359191542f22",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\66_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\67_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\66_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\67_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\68_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\68_stand.png"
+    ]
+  },
+  "NZ19": {
+    "trial": "GripFinal",
+    "actor": 23,
+    "walk": 80.77,
+    "model": "ed62fb6a689a2ec65280ffad9e49c3e72e70dca260aa4ed43b3338d1f0dbb15c",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\69_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\70_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\69_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\70_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\71_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\71_stand.png"
+    ]
+  },
+  "NZ20": {
+    "trial": "GripFinal",
+    "actor": 24,
+    "walk": 55.82,
+    "model": "d8342f35dadca688af0893e0cd856965f878a567d18e9236f936ecb26c934017",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\72_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\73_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\72_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\73_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\74_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\74_stand.png"
+    ]
+  },
+  "NZ24": {
+    "trial": "GripFinal",
+    "actor": 25,
+    "walk": 75.559,
+    "model": "75697919f958926aac6f1241a1805c20d7cb9c09d682b37c9c02055d61b665cf",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\75_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\76_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\75_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\76_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\77_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\77_stand.png"
+    ]
+  },
+  "NZ26": {
+    "trial": "GripFinal",
+    "actor": 26,
+    "walk": 82.07,
+    "model": "7181aea114f7494cce00ad2f464d092b41d41a5d36a4291e4581f2e035b49145",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\78_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\79_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\78_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\79_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\80_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\80_stand.png"
+    ]
+  },
+  "NZ28": {
+    "trial": "GripFinal",
+    "actor": 27,
+    "walk": 28.957,
+    "model": "e1cc55fa34649286cf60e812d918dd40b7d372f14938851538f41884e27cb953",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\81_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\82_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\81_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\82_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\83_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\83_stand.png"
+    ]
+  },
+  "NZ29": {
+    "trial": "GripFinal",
+    "actor": 28,
+    "walk": 75.445,
+    "model": "ff4da4465bc2c53882209dde649b85360333db97d079c900aaa00d731e8dccbc",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\84_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\85_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\84_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\85_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\86_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\86_stand.png"
+    ]
+  },
+  "NZ31": {
+    "trial": "GripFinal",
+    "actor": 29,
+    "walk": 81.648,
+    "model": "7bd27a8410403decec613e20e7a1c6490d974f85922346ba647b5154ccf99608",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\87_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\88_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\87_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\88_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\89_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\89_stand.png"
+    ]
+  },
+  "tU01": {
+    "trial": "GripFinal",
+    "actor": 30,
+    "walk": 72.0,
+    "model": "f5b66e45eec47653341d0c039a33a98f666b5c11705ab90678007b07362505f1",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\90_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\91_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\90_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\91_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\92_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\92_stand.png"
+    ]
+  },
+  "tU02": {
+    "trial": "GripFinal",
+    "actor": 31,
+    "walk": 68.457,
+    "model": "f5c2c8ef3a196fe44c115c2c41abe0944d14bb3677c470254838d9fe8014abf5",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\93_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\94_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\93_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\94_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\95_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\95_stand.png"
+    ]
+  },
+  "tU03": {
+    "trial": "GripFinal",
+    "actor": 32,
+    "walk": 73.18,
+    "model": "d84e5b32f2970b99c8a3aea6ee0419c4e66c72d7e5ce085c222c4c1394f40b5d",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\96_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\97_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\96_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\97_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\98_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\98_stand.png"
+    ]
+  },
+  "tU04": {
+    "trial": "GripFinal",
+    "actor": 33,
+    "walk": 70.82,
+    "model": "806ff9bdb82bc4862e3db957a03b189d5d6e1dde34c1842662481f1c7e13a85f",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\99_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\100_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\99_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\100_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\101_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\101_stand.png"
+    ]
+  },
+  "tU05": {
+    "trial": "GripFinal",
+    "actor": 34,
+    "walk": 69.637,
+    "model": "98822fc5a8140af05f3d7c6b685aa89191439507b322dbd71f6d12872f32548e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\102_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\103_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\102_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\103_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\104_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\104_stand.png"
+    ]
+  },
+  "tU06": {
+    "trial": "GripFinal",
+    "actor": 35,
+    "walk": 74.359,
+    "model": "0030f9d8572e104bfc584537d2af757df185d05b40cd62325c235427c178e03e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\105_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\106_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\105_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\106_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\107_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\107_stand.png"
+    ]
+  },
+  "tU08": {
+    "trial": "GripFinal",
+    "actor": 37,
+    "walk": 68.457,
+    "model": "0462158756afb4f24722a058089b941147625ad120f23f3f4bbc319776d63237",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\111_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\112_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\111_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\112_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\113_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\113_stand.png"
+    ]
+  },
+  "tU09": {
+    "trial": "GripFinal",
+    "actor": 38,
+    "walk": 74.359,
+    "model": "78070c3b03ac2017c8b2a60fff93a82d8f973f57257733795d1b16f63a56c606",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\114_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\115_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\114_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\115_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\116_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\116_stand.png"
+    ]
+  },
+  "tU10": {
+    "trial": "GripFinal",
+    "actor": 39,
+    "walk": 72.0,
+    "model": "e13226f8c02ea2a57810292ec7b0a00e8d96a5a75dcb3be44570b7230adeb5c3",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\117_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\118_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\117_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\118_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\119_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\119_stand.png"
+    ]
+  },
+  "tU11": {
+    "trial": "GripFinal",
+    "actor": 40,
+    "walk": 68.457,
+    "model": "811ca24995727efcd0dca2f8dec3d018ce07be29862b30d03d1af0ff99a3f77f",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\120_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\121_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\120_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\121_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\122_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\122_stand.png"
+    ]
+  },
+  "tU12": {
+    "trial": "GripFinal",
+    "actor": 41,
+    "walk": 73.18,
+    "model": "d271899cf6490632cb00b3e70d66af27c679e10290d3e9ad841b818df1fe22f6",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\123_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\124_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\123_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\124_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\125_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\125_stand.png"
+    ]
+  },
+  "tU13": {
+    "trial": "GripFinal",
+    "actor": 42,
+    "walk": 70.82,
+    "model": "2a1b375889263e25138e34647082a084948922a1e0fa237757f10ecbad59b147",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\126_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\127_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\126_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\127_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\128_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\128_stand.png"
+    ]
+  },
+  "tU14": {
+    "trial": "GripFinal",
+    "actor": 43,
+    "walk": 69.637,
+    "model": "142b08b83eddba892c3f5826fb67995d9378f9877fb995252898a4a37857b09f",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\129_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\130_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\129_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\130_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\131_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\131_stand.png"
+    ]
+  },
+  "tU15": {
+    "trial": "GripFinal",
+    "actor": 44,
+    "walk": 74.359,
+    "model": "d17bfcc156d426c0303c8f4921e32985d4d6efc7d42aa00c9b5ab2b165d5572a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\132_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\133_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\132_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\133_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\134_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\134_stand.png"
+    ]
+  },
+  "tU16": {
+    "trial": "GripFinal",
+    "actor": 45,
+    "walk": 70.82,
+    "model": "c0dd908a64b49917d725002964b9d3b318de86063d274bed74c047707a25109d",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\135_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\136_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\135_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\136_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\137_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\137_stand.png"
+    ]
+  },
+  "tU17": {
+    "trial": "GripFinal",
+    "actor": 46,
+    "walk": 68.457,
+    "model": "dde421d2c77125cf599196dc786649cdc12ea8f59a9066f9d127bda490ccf8cf",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\138_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\139_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\138_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\139_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\140_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\140_stand.png"
+    ]
+  },
+  "tU18": {
+    "trial": "GripFinal",
+    "actor": 47,
+    "walk": 73.18,
+    "model": "9b693b8b4a98c9f9073fcce3cb33632b0229d835a790502fdc54261f6c427c3e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\141_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\142_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\141_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\142_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\143_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\143_stand.png"
+    ]
+  },
+  "tU19": {
+    "trial": "GripFinal",
+    "actor": 48,
+    "walk": 72.0,
+    "model": "b74e12c6bc005b22b75e01bac746def0e954b6c6a292020372711e1bf2a00151",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\144_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\145_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\144_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\145_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\146_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\146_stand.png"
+    ]
+  },
+  "tU21": {
+    "trial": "GripFinal",
+    "actor": 49,
+    "walk": 68.457,
+    "model": "de92ea495764c1bf49b97a5be1f9d83049582be600e7bd87b088a7a97046f24a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\147_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\148_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\147_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\148_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\149_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\149_stand.png"
+    ]
+  },
+  "tU22": {
+    "trial": "GripFinal",
+    "actor": 50,
+    "walk": 73.18,
+    "model": "d2dbf0ce06e0be0f29bc4380ec9194da84e4fcdc9ff97821e2e68af14877e7cc",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\150_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\151_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\150_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\151_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\152_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\152_stand.png"
+    ]
+  },
+  "tU23": {
+    "trial": "GripFinal",
+    "actor": 51,
+    "walk": 70.82,
+    "model": "3f6c4d1b2f82b3ce25ba498cf1314ba6ad247ee57531499964f488f745e6c9b6",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\153_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\154_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\153_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\154_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\155_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\155_stand.png"
+    ]
+  },
+  "tU24": {
+    "trial": "GripFinal",
+    "actor": 52,
+    "walk": 75.539,
+    "model": "2a2664523ae53504091626a42c1ef75ab5f85e85c9bc0af81d09f7bc21b3934c",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\156_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\157_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\156_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\157_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\158_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\158_stand.png"
+    ]
+  },
+  "tU25": {
+    "trial": "GripFinal",
+    "actor": 53,
+    "walk": 73.18,
+    "model": "8d1541ca3a92ca625dcf18cfda022e9505b9e4e8d11fccafcf918aa376e8a5f2",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\159_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\160_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\159_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\160_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\161_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\161_stand.png"
+    ]
+  },
+  "tU27": {
+    "trial": "GripFinal",
+    "actor": 55,
+    "walk": 75.539,
+    "model": "f329ba70893e97777c690267f02b418a3ad3a98aa5ca3a205ff0cd733d388265",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\165_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\166_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\165_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\166_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\167_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\167_stand.png"
+    ]
+  },
+  "tU28": {
+    "trial": "GripFinal",
+    "actor": 56,
+    "walk": 73.18,
+    "model": "02a3dfdd6b46c196e7140c8e200d98f16d9f1796810555075a33872461a8ed23",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\168_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\169_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\168_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\169_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\170_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\170_stand.png"
+    ]
+  },
+  "tU29": {
+    "trial": "GripFinal",
+    "actor": 57,
+    "walk": 70.586,
+    "model": "788fff120820664d6db7ef587eba83046eb43f614fff3c4e389ea6128d9cfd02",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\171_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\172_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\171_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\172_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\173_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\173_stand.png"
+    ]
+  },
+  "tU30": {
+    "trial": "GripFinal",
+    "actor": 58,
+    "walk": 68.234,
+    "model": "2a8670bac7fe455122ede5043857cb817b3a49cf98a60779d1d1b98cc2b0ff3c",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\174_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\175_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\174_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\175_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\176_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\176_stand.png"
+    ]
+  },
+  "tU31": {
+    "trial": "GripFinal",
+    "actor": 59,
+    "walk": 72.938,
+    "model": "8a07d5fbecf222fae3a583907f4f2b0b4f8c993ca236e1e7c5a15857a1b3a4d6",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\177_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\178_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\177_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\178_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\179_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\179_stand.png"
+    ]
+  },
+  "tU32": {
+    "trial": "GripFinal",
+    "actor": 60,
+    "walk": 70.586,
+    "model": "b4f795199016c16839b412386fc59391051ec98aa0e733a4a71aa1fb9364edca",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\180_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\181_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\180_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\181_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\182_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\182_stand.png"
+    ]
+  },
+  "tU34": {
+    "trial": "GripFinal",
+    "actor": 62,
+    "walk": 71.762,
+    "model": "becd54c40cdf3b2b5dd204ae4ed1313867e8421944989911507fdea04cb54394",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\186_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\187_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\186_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\187_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\188_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\188_stand.png"
+    ]
+  },
+  "tU35": {
+    "trial": "GripFinal",
+    "actor": 63,
+    "walk": 70.586,
+    "model": "ea4f0fde8ac50b5a9b1252d1b16fe6a236b9e64aba156ffb12d444679aaca250",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\189_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\190_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\189_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\190_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\191_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\191_stand.png"
+    ]
+  },
+  "tU36": {
+    "trial": "GripFinal",
+    "actor": 64,
+    "walk": 74.113,
+    "model": "19814390868255906a8585ac6a8f0bbf11048d8cd2827d6af869c1d6510af135",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\192_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\193_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\192_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\193_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\194_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\194_stand.png"
+    ]
+  },
+  "tU37": {
+    "trial": "GripFinal",
+    "actor": 65,
+    "walk": 72.938,
+    "model": "179a120b5650ddfe8bd27f0e9ceb43bad7a232f9d9712dcf0f50ab666dc49d89",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\195_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\196_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\195_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\196_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\197_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\197_stand.png"
+    ]
+  },
+  "tU38": {
+    "trial": "GripFinal",
+    "actor": 66,
+    "walk": 69.41,
+    "model": "4af23f1eb61a71056f9b15e916271d210c3c746e413997b021975a86f4625a72",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\198_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\199_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\198_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\199_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\200_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\200_stand.png"
+    ]
+  },
+  "tU39": {
+    "trial": "GripFinal",
+    "actor": 67,
+    "walk": 75.668,
+    "model": "82ca78066bfe4850158a9f797a4a51da11f236f994ad8017c94f9f82ca76472b",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\201_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\202_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\201_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\202_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\203_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\203_stand.png"
+    ]
+  },
+  "tU41": {
+    "trial": "GripFinal",
+    "actor": 68,
+    "walk": 72.117,
+    "model": "3fd1aba14b1067efced9f312cb882b85fd8109e3831ec11f1cbd3bbce5bc46cf",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\204_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\205_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\204_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\205_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\206_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\206_stand.png"
+    ]
+  },
+  "tU42": {
+    "trial": "GripFinal",
+    "actor": 69,
+    "walk": 69.754,
+    "model": "cc4912d9bb1847193a657c4d5029d31241d8f830998ae9587591f0177a6a86bf",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\207_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\208_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\207_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\208_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\209_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\209_stand.png"
+    ]
+  },
+  "tU43": {
+    "trial": "GripFinal",
+    "actor": 70,
+    "walk": 74.484,
+    "model": "327d89789ba8de26f3e0e02234f0eb6144358d539fb7ee90bfd6e47bdc1bc691",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\210_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\211_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\210_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\211_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\212_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\212_stand.png"
+    ]
+  },
+  "tU44": {
+    "trial": "GripFinal",
+    "actor": 71,
+    "walk": 72.117,
+    "model": "bcfd2d7fd54b988373deb0495bc9ae3b64cef4722bb4426f6f89fa0f66160dd6",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\213_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\214_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\213_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\214_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\215_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\215_stand.png"
+    ]
+  },
+  "tU45": {
+    "trial": "GripFinal",
+    "actor": 72,
+    "walk": 69.754,
+    "model": "0279f14e7aee000231aca125613c33df2030cfd88a87e004d9861ecf62b89689",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\216_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\217_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\216_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\217_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\218_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\218_stand.png"
+    ]
+  },
+  "tU46": {
+    "trial": "GripFinal",
+    "actor": 73,
+    "walk": 74.484,
+    "model": "938a0062402c70fc57ebc04e6c8b4750d5433dd772706200fe5edc2ecb87ee2b",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\219_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\220_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\219_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\220_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\221_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\221_stand.png"
+    ]
+  },
+  "tU47": {
+    "trial": "GripFinal",
+    "actor": 74,
+    "walk": 70.91,
+    "model": "1fac29ad3760a99e76a554ebcf25cbe37777861c79bb1859b4108305c5e597b0",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\222_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\223_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\222_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\223_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\224_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\224_stand.png"
+    ]
+  },
+  "tU48": {
+    "trial": "GripFinal",
+    "actor": 75,
+    "walk": 69.719,
+    "model": "f9001da56869fd4a975f0aeda2fc1079ef99b5916c608aaef78c5d7ff465b15f",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\225_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\226_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\225_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\226_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\227_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\227_stand.png"
+    ]
+  },
+  "tU49": {
+    "trial": "GripFinal",
+    "actor": 76,
+    "walk": 73.262,
+    "model": "9ab84ae9a1c5733c5b94159b27e3b18cd5830b74df1c310d7e910255f9bb2c49",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\228_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\229_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\228_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\229_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\230_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\230_stand.png"
+    ]
+  },
+  "tU50": {
+    "trial": "GripFinal",
+    "actor": 77,
+    "walk": 72.078,
+    "model": "4e21ac43bd916aaa2a6d28a82df19781c4aa43c9b57b1dabd0c813472f411813",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\231_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\232_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\231_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\232_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\233_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\233_stand.png"
+    ]
+  },
+  "tU51": {
+    "trial": "GripFinal",
+    "actor": 78,
+    "walk": 68.535,
+    "model": "8741c12553f84f1f7e3b5b47a8f838c2af9eb16b080f0c6f589a3be43e1b6fba",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\234_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\235_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\234_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\235_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\236_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\236_stand.png"
+    ]
+  },
+  "tU52": {
+    "trial": "GripFinal",
+    "actor": 79,
+    "walk": 74.441,
+    "model": "d5437fddba06ad5a766f8b528714d2ac9a9aceb698209b2818c0ac5110cc71d1",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\237_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\238_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\237_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\238_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\239_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\239_stand.png"
+    ]
+  },
+  "tU53": {
+    "trial": "GripFinal",
+    "actor": 80,
+    "walk": 70.898,
+    "model": "f9212e40cde4f21e45a50ff810bcfa8948a0e84fe4d4729a596d400e983391f5",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\240_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\241_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\240_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\241_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\242_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\242_stand.png"
+    ]
+  },
+  "tU54": {
+    "trial": "GripFinal",
+    "actor": 81,
+    "walk": 75.625,
+    "model": "4d92eb80cb34e8f531592da731a96c804b0ae9a5844b198684a41b2cdc29730c",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\243_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\244_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\243_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\244_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\245_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\245_stand.png"
+    ]
+  },
+  "tU55": {
+    "trial": "GripFinal",
+    "actor": 82,
+    "walk": 73.262,
+    "model": "49089ced22ddfcd9fa4dad364f2246e5130e83a377aa09fcd6af9c372345d174",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\246_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\247_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\246_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\247_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\248_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\248_stand.png"
+    ]
+  },
+  "tU56": {
+    "trial": "GripFinal",
+    "actor": 83,
+    "walk": 70.898,
+    "model": "b7665a96d4ffff6a2b1cc84e2f49b7133a17c3f3dbc8629bcf74289c4cad759a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\249_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\250_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\249_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\250_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\251_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\251_stand.png"
+    ]
+  },
+  "tU57": {
+    "trial": "GripFinal",
+    "actor": 84,
+    "walk": 75.625,
+    "model": "7d8949dc59f661680ea93d8122397133b54462562b0a054cece45509786f6bfa",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\252_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\253_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\252_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\253_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\254_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\254_stand.png"
+    ]
+  },
+  "tU58": {
+    "trial": "GripFinal",
+    "actor": 85,
+    "walk": 73.262,
+    "model": "d5688d8d0a507760fba2de76fe0b364f3f2c7b9079d672dbf1a88efbac23250e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\255_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\256_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\255_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\256_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\257_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\257_stand.png"
+    ]
+  },
+  "tU59": {
+    "trial": "GripFinal",
+    "actor": 86,
+    "walk": 69.719,
+    "model": "8810b30ed679a946556749c7f096a121e73e1b78436e2a911e6383067a3603fe",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\258_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\259_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\258_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\259_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\260_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\260_stand.png"
+    ]
+  },
+  "tU60": {
+    "trial": "GripFinal",
+    "actor": 87,
+    "walk": 75.625,
+    "model": "beef0a97f65fdbb91c62469c64302c5f2dc3fa6a83d900862e53f37273f3d3fb",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\261_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\262_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\261_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\262_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\263_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\263_stand.png"
+    ]
+  },
+  "nzB1": {
+    "trial": "GripFinal",
+    "actor": 88,
+    "walk": 79.465,
+    "model": "65b12e5bb48f1c8560caf824998ce2086f1f292df0728468c92e4a56a779e05a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\264_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\265_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\264_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\265_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\266_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\266_stand.png"
+    ]
+  },
+  "nzB2": {
+    "trial": "GripFinal",
+    "actor": 89,
+    "walk": 86.484,
+    "model": "d0e7b1d85c131bfeed46158fc7789a492aaa093b1e3f71a7f754fb36beccc10e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\267_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\268_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\267_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\268_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\269_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\269_stand.png"
+    ]
+  },
+  "nzB3": {
+    "trial": "GripFinal",
+    "actor": 90,
+    "walk": 82.07,
+    "model": "6c9f74ca40b29d205965a72e49e03131afcbc44e5c5a3dd07b39343dd8bf19c8",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\270_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\271_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\270_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\271_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\272_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\272_stand.png"
+    ]
+  },
+  "sE00": {
+    "trial": "GripFinal",
+    "actor": 91,
+    "walk": 80.77,
+    "model": "2d69bc3e5b3b7255f447c483bc724f0626ca0e6b7f3406db5101241778a13b50",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\273_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\274_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\273_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\274_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\275_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\275_stand.png"
+    ]
+  },
+  "sE01": {
+    "trial": "GripFinal",
+    "actor": 92,
+    "walk": 76.859,
+    "model": "af53f78b52983f3d20f492493341557e5bf50d625269739640b6607f899e2f65",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\276_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\277_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\276_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\277_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\278_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\278_stand.png"
+    ]
+  },
+  "sE02": {
+    "trial": "GripFinal",
+    "actor": 93,
+    "walk": 82.07,
+    "model": "1a208034e41c85a8b33718003522a6ad8ce33219abd13eb17f9ac6f692c49573",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\279_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\280_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\279_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\280_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\281_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\281_stand.png"
+    ]
+  },
+  "sE03": {
+    "trial": "GripFinal",
+    "actor": 94,
+    "walk": 79.465,
+    "model": "f98976630d834cf898d84b00edcbaffe3f8732592ce1e84f76fd37d46f5e0e17",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\282_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\283_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\282_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\283_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\284_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\284_stand.png"
+    ]
+  },
+  "sE04": {
+    "trial": "GripFinal",
+    "actor": 95,
+    "walk": 76.859,
+    "model": "5d0d1099e65d558c7918b333ade7919cf567a84f0de13b123f5f967b7d15a8d9",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\285_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\286_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\285_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\286_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\287_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\287_stand.png"
+    ]
+  },
+  "sE06": {
+    "trial": "GripFinal",
+    "actor": 96,
+    "walk": 81.949,
+    "model": "6dafb662e68c42a09315e68a25547480286ee5e95812569185b5f7c04264bba7",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\288_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\289_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\288_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\289_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\290_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\290_stand.png"
+    ]
+  },
+  "sE07": {
+    "trial": "GripFinal",
+    "actor": 97,
+    "walk": 79.348,
+    "model": "4b5deb237cff87f5e410ef8d6006524deb9a8e66a57c270c3930a63d0149eee4",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\291_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\292_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\291_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\292_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\293_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\293_stand.png"
+    ]
+  },
+  "sE08": {
+    "trial": "GripFinal",
+    "actor": 98,
+    "walk": 75.445,
+    "model": "d968331fd7355be9f9ed19d3e9768222ecd7847aa96dfdcad214ec258e239af1",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\294_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\295_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\294_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\295_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\296_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\296_stand.png"
+    ]
+  },
+  "sE09": {
+    "trial": "GripFinal",
+    "actor": 99,
+    "walk": 81.949,
+    "model": "ae8f5697bc7462b0219acc5d34e1e57c32b05a08c1f0a3a27698ccf370add6af",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\297_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\298_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\297_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\298_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\299_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\299_stand.png"
+    ]
+  },
+  "sE10": {
+    "trial": "GripFinal",
+    "actor": 100,
+    "walk": 78.047,
+    "model": "bee6f071fe280f670c7110d262d10d773f7a9971c3c3c40162ef767bc409838a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\300_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\301_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\300_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\301_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\302_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\302_stand.png"
+    ]
+  },
+  "sE12": {
+    "trial": "GripFinal",
+    "actor": 101,
+    "walk": 76.746,
+    "model": "76ef1b19ae0d0765b5119ae4f21fe8de676dcde7a649e3b6ac614449688cc965",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\303_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\304_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\303_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\304_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\305_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\305_stand.png"
+    ]
+  },
+  "sE13": {
+    "trial": "GripFinal",
+    "actor": 102,
+    "walk": 80.355,
+    "model": "1160aeba7015d4ab5d536f8da5a69b17f2c0c704cd833dd0c1fba774dabfa22e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\306_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\307_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\306_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\307_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\308_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\308_stand.png"
+    ]
+  },
+  "sE14": {
+    "trial": "GripFinal",
+    "actor": 103,
+    "walk": 79.063,
+    "model": "26758520c608331753f1212212275c2d5bec92b5b013eb8d86c380b49c7927c4",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\309_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\310_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\309_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\310_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\311_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\311_stand.png"
+    ]
+  },
+  "sE15": {
+    "trial": "GripFinal",
+    "actor": 104,
+    "walk": 75.445,
+    "model": "351339d3ebd0d9ac6a06f3cdfe86e8a1c70ad04db6f55c0fc7155356c6c21474",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\312_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\313_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\312_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\313_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\314_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\314_stand.png"
+    ]
+  },
+  "sE29": {
+    "trial": "GripFinal",
+    "actor": 105,
+    "walk": 80.355,
+    "model": "2e5bcdf0c103cac9e534c525b28966698216b05e9a7ff34cb3284554b0ac21f2",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\315_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\316_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\315_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\316_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\317_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\317_stand.png"
+    ]
+  },
+  "sE30": {
+    "trial": "GripFinal",
+    "actor": 106,
+    "walk": 77.773,
+    "model": "60fad54eed83b90574a7cd9f1d2ca492206245f45b64016daaa4c55bc0527b68",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\318_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\319_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\318_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\319_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\320_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\320_stand.png"
+    ]
+  },
+  "sE32": {
+    "trial": "GripFinal",
+    "actor": 107,
+    "walk": 82.941,
+    "model": "df8dfe2949dc1628e9caf53ef24019dd14aee5681d7678cc29eee642aa031152",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\321_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\322_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\321_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\322_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\323_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\323_stand.png"
+    ]
+  },
+  "sE33": {
+    "trial": "GripFinal",
+    "actor": 108,
+    "walk": 80.648,
+    "model": "d3dee59b23637eb24e56607777a353473bb33abde22ab36d19d43197e871e9c6",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\324_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\325_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\324_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\325_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\326_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\326_stand.png"
+    ]
+  },
+  "sE17": {
+    "trial": "GripFinal",
+    "actor": 109,
+    "walk": 78.047,
+    "model": "6b3a1e2a7f22e11809a18e1b9167d2ba22d3011ffba0044ccab09292942c1286",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\327_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\328_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\327_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\328_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\329_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\329_stand.png"
+    ]
+  },
+  "sE18": {
+    "trial": "GripFinal",
+    "actor": 110,
+    "walk": 81.949,
+    "model": "2ce9af1a018c94a29977a23787c48964b1657a7a0117f878b64ece1fe65bd430",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\330_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\331_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\330_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\331_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\332_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\332_stand.png"
+    ]
+  },
+  "sE19": {
+    "trial": "GripFinal",
+    "actor": 111,
+    "walk": 80.648,
+    "model": "a737dc4e5dc58f944b18410667dadc85fd9b60855f64b8bdb6e41ba79a22d65c",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\333_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\334_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\333_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\334_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\335_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\335_stand.png"
+    ]
+  },
+  "sE20": {
+    "trial": "GripFinal",
+    "actor": 112,
+    "walk": 76.746,
+    "model": "8cbab4c37154ddab8e11b4c0ba2cd9955f43402f11f94a6fdc4989a85e7c31aa",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\336_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\337_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\336_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\337_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\338_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\338_stand.png"
+    ]
+  },
+  "sE21": {
+    "trial": "GripFinal",
+    "actor": 113,
+    "walk": 83.25,
+    "model": "ebea194c9be0d24bebf7a1d879066e7ae3318c125391d434d6c2cb7547bece00",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\339_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\340_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\339_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\340_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\341_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\341_stand.png"
+    ]
+  },
+  "sE22": {
+    "trial": "GripFinal",
+    "actor": 114,
+    "walk": 79.348,
+    "model": "55f8cccd5b304673eeee1cc6cd0b8ab2fd73881480a9284a827c14a83dffb329",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\342_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\343_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\342_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\343_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\344_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\344_stand.png"
+    ]
+  },
+  "sE23": {
+    "trial": "GripFinal",
+    "actor": 115,
+    "walk": 78.047,
+    "model": "5e6a0b04f04ef35b44166e0b41052058f59a20634725ab11162f2a2bd4389ae3",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\345_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\346_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\345_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\346_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\347_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\347_stand.png"
+    ]
+  },
+  "sE24": {
+    "trial": "GripFinal",
+    "actor": 116,
+    "walk": 84.551,
+    "model": "aabe80dfa5bfaf982333810b58cb257e332027fc30d7bd28bd021fe0af349d78",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\348_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\349_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\348_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\349_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\350_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\350_stand.png"
+    ]
+  },
+  "sE26": {
+    "trial": "GripFinal",
+    "actor": 118,
+    "walk": 81.949,
+    "model": "cf9bdcce6c41d9e667c5d26a7bea2d600e84e67ad715f3d2012b696406dd5fed",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\354_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\355_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\354_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\355_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\356_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\356_stand.png"
+    ]
+  },
+  "sE27": {
+    "trial": "GripFinal",
+    "actor": 119,
+    "walk": 80.648,
+    "model": "711951ac90a36a31774ca315a4f4cd15dc335b09f4967883f52027c229b4a03b",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\357_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\358_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\357_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\358_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\359_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\359_stand.png"
+    ]
+  },
+  "sE28": {
+    "trial": "GripFinal",
+    "actor": 120,
+    "walk": 76.746,
+    "model": "71d143632ef2d0d4331faabe5f67240491f28c9dbecdc4c37eafb51dcc277d3e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\360_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\361_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\360_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\361_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\362_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\362_stand.png"
+    ]
+  },
+  "sE31": {
+    "trial": "GripFinal",
+    "actor": 121,
+    "walk": 75.445,
+    "model": "2ef724dcdde9e876de3ae030c5d6ab38612f14be1252be1af9d3633adb3b58ff",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\363_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\364_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\363_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\364_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\365_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\365_stand.png"
+    ]
+  },
+  "wC00": {
+    "trial": "GripFinal",
+    "actor": 122,
+    "walk": 57.563,
+    "model": "ada29415a3d75d4eb1cf936ebf893cfecebcba939706b468e688e85a91eb4567",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\366_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\367_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\366_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\367_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\368_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\368_stand.png"
+    ]
+  },
+  "wC01": {
+    "trial": "GripFinal",
+    "actor": 123,
+    "walk": 56.652,
+    "model": "7c01dcf3f0383b2a732ba6938be431918834686db6dd7f3fb5e92cc594a6d07e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\369_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\370_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\369_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\370_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\371_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\371_stand.png"
+    ]
+  },
+  "wC03": {
+    "trial": "GripFinal",
+    "actor": 125,
+    "walk": 54.672,
+    "model": "3b584c6c9f4768b92dcf00c3686ad44e753086063c1f4d6a37fa945ed0a573d4",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\375_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\376_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\375_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\376_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\377_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\377_stand.png"
+    ]
+  },
+  "wC04": {
+    "trial": "GripFinal",
+    "actor": 126,
+    "walk": 53.762,
+    "model": "bf773506c73443fb2b1139f90d726207444529dff5f1255912769607c915be1a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\378_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\379_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\378_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\379_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\380_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\380_stand.png"
+    ]
+  },
+  "wC05": {
+    "trial": "GripFinal",
+    "actor": 127,
+    "walk": 58.305,
+    "model": "09ee52bba0c171aff47267ec08b4a0f022bc11070716edcf6b99bfc98aa44a46",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\381_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\382_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\381_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\382_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\383_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\383_stand.png"
+    ]
+  },
+  "wC07": {
+    "trial": "GripFinal",
+    "actor": 128,
+    "walk": 56.488,
+    "model": "5a2901c9537dc40b143f48fb89919f9c1df7d35aa9c3365c9a6bfb6940c6f4e9",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\384_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\385_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\384_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\385_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\386_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\386_stand.png"
+    ]
+  },
+  "wC08": {
+    "trial": "GripFinal",
+    "actor": 129,
+    "walk": 55.582,
+    "model": "58cb2059282b48db324585ec295fe787562fcf45442b1fa57902057da77f6fde",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\387_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\388_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\387_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\388_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\389_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\389_stand.png"
+    ]
+  },
+  "wC11": {
+    "trial": "GripFinal",
+    "actor": 130,
+    "walk": 54.672,
+    "model": "5eddfaa472e1c265cabb1ace2b631cd75f842424662df8641afb4cd93bd18a03",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\390_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\391_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\390_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\391_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\392_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\392_stand.png"
+    ]
+  },
+  "wC12": {
+    "trial": "GripFinal",
+    "actor": 131,
+    "walk": 53.766,
+    "model": "8c8765545d86267adaab11fbf0729b68598fdedb0faa292eb9f86fe093529e14",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\393_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\394_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\393_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\394_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\395_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\395_stand.png"
+    ]
+  },
+  "wC13": {
+    "trial": "GripFinal",
+    "actor": 132,
+    "walk": 58.305,
+    "model": "a44d62643be825c0c0392e2b0b4d10ba2d4a13214ef69cb04b4dde2df4f3713e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\396_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\397_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\396_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\397_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\398_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\398_stand.png"
+    ]
+  },
+  "wC14": {
+    "trial": "GripFinal",
+    "actor": 133,
+    "walk": 57.398,
+    "model": "006d030fee8a39b530f9f68308b4da38a118ed6b62d031ef86f5f073207aecc7",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\399_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\400_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\399_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\400_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\401_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\401_stand.png"
+    ]
+  },
+  "NZMM": {
+    "trial": "GripFinal",
+    "actor": 134,
+    "walk": 52.582,
+    "model": "106509d49ba38965fb4f79f03c4fc956df592ddc464f71df0d08dc7ce3faf832",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\402_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\403_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\402_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\403_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\404_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\404_stand.png"
+    ]
+  },
+  "nzD1": {
+    "trial": "GripFinal",
+    "actor": 135,
+    "walk": 70.039,
+    "model": "3354cdcc490c68a02867866fce4f8c524e3eb2802fc075311e7a7d8a5342a782",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\405_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\406_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\405_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\406_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\407_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\407_stand.png"
+    ]
+  },
+  "nzD2": {
+    "trial": "GripFinal",
+    "actor": 136,
+    "walk": 75.344,
+    "model": "08bc24ba3e9a681d47fa0300401e91e06828b718ed201db3490e02d98b92e9d5",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\408_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\409_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\408_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\409_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\410_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\410_stand.png"
+    ]
+  },
+  "nzD3": {
+    "trial": "GripFinal",
+    "actor": 137,
+    "walk": 82.07,
+    "model": "c830b6a909be593a87eda0398ec46b3978ad52269361c4f89682af6848237b18",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\411_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\412_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\411_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\412_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\413_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\413_stand.png"
+    ]
+  },
+  "nzD6": {
+    "trial": "GripFinal",
+    "actor": 139,
+    "walk": 71.297,
+    "model": "d344ad7badd096c43ba3e4fd43937da0a26cf724dfc526abed20e480a4f98c7d",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\417_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\418_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\417_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\418_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\419_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\419_stand.png"
+    ]
+  },
+  "nzD9": {
+    "trial": "GripFinal",
+    "actor": 140,
+    "walk": 77.93,
+    "model": "cb3794cc0806fd47d507a0549db9d564f1831645d8f660a37706f619da9a064e",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\420_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\421_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\420_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\421_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\422_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\422_stand.png"
+    ]
+  },
+  "nzDB": {
+    "trial": "GripFinal",
+    "actor": 141,
+    "walk": 76.637,
+    "model": "1c366770f674f1b2cfc57a6038f3930cb5e93be89f1b82c3c0ddb022a4899600",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\423_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\424_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\423_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\424_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\425_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\425_stand.png"
+    ]
+  },
+  "nzDD": {
+    "trial": "GripFinal",
+    "actor": 142,
+    "walk": 83.07,
+    "model": "7530b0c05a71728d3634b5502bac1cb853811e2fc00c94f9fd5cc911c6c21314",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\426_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\427_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\426_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\427_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\428_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\428_stand.png"
+    ]
+  },
+  "nzB8": {
+    "trial": "GripFinal",
+    "actor": 144,
+    "walk": 79.191,
+    "model": "d62a32fdb839ed9892b9fc511fea2456dd3e63628a5682993b06441c71fbbada",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\432_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\433_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\432_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\433_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\434_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\434_stand.png"
+    ]
+  },
+  "rvEC": {
+    "trial": "GripFinal",
+    "actor": 145,
+    "walk": 100.801,
+    "model": "6e016a920cf5ffe1c09374aed12862ff0bc2af878a0cdba45cc630c7e4aa60b3",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\435_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\436_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\435_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\436_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\437_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinal\\437_stand.png"
+    ]
+  },
+  "U000": {
+    "trial": "GripFinalDetail",
+    "actor": 0,
+    "walk": 85.973,
+    "model": "9d39b9fd8767720f8857fa8e08c61ddda5cc54b0ca9a9e9c6e5ed0e259b6c743",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\0_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\1_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\0_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\1_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\2_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\2_stand.png"
+    ]
+  },
+  "tU07": {
+    "trial": "GripFinalDetail",
+    "actor": 2,
+    "walk": 73.301,
+    "model": "f6fcd528657038ce7e53f7cfe2e86f6c06ef65fba482050b43b562681080495f",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\6_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\7_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\6_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\7_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\8_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\8_stand.png"
+    ]
+  },
+  "tU26": {
+    "trial": "GripFinalDetail",
+    "actor": 3,
+    "walk": 70.938,
+    "model": "26dfcd67303438d3e66cc4b89b06a43581cdcd5eba73c4601dc71d39e6c85d61",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\9_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\10_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\9_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\10_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\11_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\11_stand.png"
+    ]
+  },
+  "tU33": {
+    "trial": "GripFinalDetail",
+    "actor": 4,
+    "walk": 68.574,
+    "model": "7e8ec2945b324eab8e6ac4ed01c473c642d31f161b5872aef0059aa532c9b85a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\12_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\13_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\12_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\13_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\14_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\14_stand.png"
+    ]
+  },
+  "sE25": {
+    "trial": "GripFinalDetail",
+    "actor": 5,
+    "walk": 104.188,
+    "model": "fe9bfd6f8c73b9ed9aeec91ad824ea68b8092e1c1d0fc8b7ebdea69926c7b065",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\15_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\16_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\15_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\16_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\17_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\17_stand.png"
+    ]
+  },
+  "wC02": {
+    "trial": "GripFinalDetail",
+    "actor": 6,
+    "walk": 54.91,
+    "model": "7b79f919b465dc3dd09e8ad031f47343fdd17d898ca711ef855d7c4c481eb60a",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\18_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\19_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\18_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\19_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\20_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\20_stand.png"
+    ]
+  },
+  "nzD4": {
+    "trial": "GripFinalDetail",
+    "actor": 7,
+    "walk": 75.309,
+    "model": "62d45fe16b998df4ead73ca1d5bf8bd354a0d3a605c042735476a7109a62aba2",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\21_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\22_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\21_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\22_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\23_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\23_stand.png"
+    ]
+  },
+  "nzDE": {
+    "trial": "GripFinalDetail",
+    "actor": 8,
+    "walk": 104.148,
+    "model": "86a6ad63667e887ab8079751491242e87b5c646568cac716702dab0813aecb6c",
+    "photos": [
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\24_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\25_stand.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\24_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\25_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\26_cast.png",
+      "F:\\Scratch\\Temp\\nazarick-overhaul-build\\characters\\GripFinalDetail\\26_stand.png"
+    ]
+  }
+}

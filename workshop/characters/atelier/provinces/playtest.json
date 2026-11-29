@@ -1,0 +1,1087 @@
+{
+  "NZ10": {
+    "trial": "ProvincialFinalCast",
+    "actor": 0,
+    "walk": 148.242,
+    "actions": 2,
+    "modelSha256": "d495420dda3aeccdd98c08646770d5fef9a03155dc66b72d924704ef7115b02f"
+  },
+  "NZ11": {
+    "trial": "ProvincialFinalCast",
+    "actor": 1,
+    "walk": 167.703,
+    "actions": 2,
+    "modelSha256": "30104156b0a7e20760549a2131a8cde89755b5071210def5aedf89a745826040"
+  },
+  "NZ12": {
+    "trial": "ProvincialFinalCast",
+    "actor": 2,
+    "walk": 112.555,
+    "actions": 2,
+    "modelSha256": "f27f0fd1a28774d002b7f1f2537a4acc10daaf6db67d1b86cf17a6185660c317"
+  },
+  "NZ13": {
+    "trial": "ProvincialFinalCast",
+    "actor": 3,
+    "walk": 81.41,
+    "actions": 2,
+    "modelSha256": "5782e96da5b99086481e610d06860029cf6ba1254f4422cc61903a0524b58920"
+  },
+  "NZ14": {
+    "trial": "ProvincialFinalCast",
+    "actor": 4,
+    "walk": 128.91,
+    "actions": 2,
+    "modelSha256": "c1005a086824bddf0b5bf2c1437e5715eb061cf549602cd1d1f0683a28cdc23e"
+  },
+  "NZ15": {
+    "trial": "ProvincialFinalCast",
+    "actor": 5,
+    "walk": 126.215,
+    "actions": 2,
+    "modelSha256": "5871af559f2b42f96a6b75e87a2838565f9782856ecba1493b23d7182a1559df"
+  },
+  "NZ16": {
+    "trial": "ProvincialFinalCast",
+    "actor": 6,
+    "walk": 149.516,
+    "actions": 2,
+    "modelSha256": "b00fe17cb7f54900d77bf230add67c0070003980d49951159610ced010558420"
+  },
+  "NZ17": {
+    "trial": "ProvincialFinalCast",
+    "actor": 7,
+    "walk": 152.715,
+    "actions": 2,
+    "modelSha256": "b237291f1a4262278a2c4882fdc3f93dff6253bf16884e1c76266000599a5fca"
+  },
+  "NZ18": {
+    "trial": "ProvincialFinalCast",
+    "actor": 8,
+    "walk": 89.777,
+    "actions": 2,
+    "modelSha256": "3f0f06b3092a5feb73893b95a937bd7bc037d80af85df12a3953d66f6e209a36"
+  },
+  "NZ19": {
+    "trial": "ProvincialFinalCast",
+    "actor": 9,
+    "walk": 148.168,
+    "actions": 2,
+    "modelSha256": "c1ab2e71ff37a0f31188185369a2f9a9bf25472414d68b54b53d76320e40b8ec"
+  },
+  "NZ20": {
+    "trial": "ProvincialFinalCast",
+    "actor": 10,
+    "walk": 91.672,
+    "actions": 2,
+    "modelSha256": "e8f1cf6933c9ecdef360f02b6c4c66c47ae06940e8a5a6921455cd1770f17012"
+  },
+  "NZ24": {
+    "trial": "ProvincialFinalCast",
+    "actor": 11,
+    "walk": 142.781,
+    "actions": 2,
+    "modelSha256": "9c86daa4add8162295e509666777d4aae5ae8ca731c7e45f9091678b28f819f2"
+  },
+  "NZ26": {
+    "trial": "ProvincialFinalCast",
+    "actor": 12,
+    "walk": 149.516,
+    "actions": 2,
+    "modelSha256": "bad6c2169b7e5056c16e649be20281f1cb2ad96173fded09ff8ed9705da738f9"
+  },
+  "NZ28": {
+    "trial": "ProvincialFinalCast",
+    "actor": 13,
+    "walk": 47.762,
+    "actions": 2,
+    "modelSha256": "617a50f58feae92ffcb2844d76385f2992ebb0a301632c39852b009dfab731b3"
+  },
+  "NZ29": {
+    "trial": "ProvincialFinalCast",
+    "actor": 14,
+    "walk": 127.977,
+    "actions": 2,
+    "modelSha256": "11e08e7dae45b876d463bf15a39f77c5a8a696ccbf1ff5ea3a02634e22ece3f2"
+  },
+  "NZ31": {
+    "trial": "ProvincialFinalCast",
+    "actor": 15,
+    "walk": 131.582,
+    "actions": 2,
+    "modelSha256": "2205e32d30bfd42df94023668b42905f5d2b78ed66979831b5b75a482b2f9bca"
+  },
+  "NZ32": {
+    "trial": "ProvincialFinalCast",
+    "actor": 16,
+    "walk": 146.82,
+    "actions": 2,
+    "modelSha256": "15982f1f30c4f830fcfb01782fd69f96df729e2b291b6589e37c62462d910a86"
+  },
+  "NZ33": {
+    "trial": "ProvincialFinalCast",
+    "actor": 17,
+    "walk": 126.629,
+    "actions": 2,
+    "modelSha256": "a1a1dfa8add410dfa55defde4889061f66bab1be053accd80346e2b5a1bddf21"
+  },
+  "tU01": {
+    "trial": "ProvincialFinalCast",
+    "actor": 18,
+    "walk": 120.988,
+    "actions": 2,
+    "modelSha256": "26737245decdff13ffcdf2e4b114617ad4f9776caaa32eabbf8c714d32f6e238"
+  },
+  "tU02": {
+    "trial": "ProvincialFinalCast",
+    "actor": 19,
+    "walk": 117.324,
+    "actions": 2,
+    "modelSha256": "a23187d6e762633a00b43939970218a570f26b2918e1802a2aa9b8bdba9fb9e8"
+  },
+  "tU03": {
+    "trial": "ProvincialFinalCast",
+    "actor": 20,
+    "walk": 116.102,
+    "actions": 2,
+    "modelSha256": "f802887c733e1b033a2da7a674b67703ee05a27ad1a045cefbd3e068bb3f6553"
+  },
+  "tU04": {
+    "trial": "ProvincialFinalCast",
+    "actor": 21,
+    "walk": 119.766,
+    "actions": 2,
+    "modelSha256": "6b1c29d1adc75e69a2a72f7caac87ddbfb80c4ab14537ffb38be1cf563aa21c1"
+  },
+  "tU05": {
+    "trial": "ProvincialFinalCast",
+    "actor": 22,
+    "walk": 118.543,
+    "actions": 2,
+    "modelSha256": "45d710f465aac491f52abcd2f07493762fdb6ddc87a5d3ea50f5ab6bd3a81166"
+  },
+  "tU06": {
+    "trial": "ProvincialFinalCast",
+    "actor": 23,
+    "walk": 116.102,
+    "actions": 2,
+    "modelSha256": "1ca2c6b5a64394e5aebda7033cefdf8e46e1c44a6627ff89321faf4d45aa9d96"
+  },
+  "tU07": {
+    "trial": "ProvincialFinalCast",
+    "actor": 24,
+    "walk": 120.988,
+    "actions": 2,
+    "modelSha256": "741b1f1cf29f7891902b93ad0e733781a2d602e834b085dbac628f834d7d2c60"
+  },
+  "tU08": {
+    "trial": "ProvincialFinalCast",
+    "actor": 25,
+    "walk": 118.543,
+    "actions": 2,
+    "modelSha256": "08fff724ff46e7b958edbd2385c5d2a44b64713f8e1f22f95ab57ecdccc84367"
+  },
+  "tU09": {
+    "trial": "ProvincialFinalCast",
+    "actor": 26,
+    "walk": 115.918,
+    "actions": 2,
+    "modelSha256": "99b9c8fe04b92c699c9b7bdfdf9a8a5039bb989aed6f086559cea734d6800fa1"
+  },
+  "tU10": {
+    "trial": "ProvincialFinalCast",
+    "actor": 27,
+    "walk": 120.797,
+    "actions": 2,
+    "modelSha256": "f373a4101cbcabdcf78a0c10b1b849fc4463c2f1472ab89e48403c778ac1ad75"
+  },
+  "tU11": {
+    "trial": "ProvincialFinalCast",
+    "actor": 28,
+    "walk": 118.355,
+    "actions": 2,
+    "modelSha256": "4f739a4f59323b7e9ed3aae3359724da3a9aedb821bb7a7a990ea9fbae8c6599"
+  },
+  "tU12": {
+    "trial": "ProvincialFinalCast",
+    "actor": 29,
+    "walk": 115.918,
+    "actions": 2,
+    "modelSha256": "39ca0e9d31c8bcac35b34b59608e7e580339d4a219ca33d92a288217081f8da8"
+  },
+  "tU13": {
+    "trial": "ProvincialFinalCast",
+    "actor": 30,
+    "walk": 122.02,
+    "actions": 2,
+    "modelSha256": "eed37457b33b455853e09e51fa130fd470f2782481f0b3d74750a97d3f937ea2"
+  },
+  "tU14": {
+    "trial": "ProvincialFinalCast",
+    "actor": 31,
+    "walk": 119.578,
+    "actions": 2,
+    "modelSha256": "2e07464764612339f9fd0636278121ae1679b8f8a02402a1c4d90a761073b658"
+  },
+  "tU15": {
+    "trial": "ProvincialFinalCast",
+    "actor": 32,
+    "walk": 117.141,
+    "actions": 2,
+    "modelSha256": "23c66282535de1abb7be1540d689eae1064e08f981c26dda314d2d685df74c9e"
+  },
+  "tU16": {
+    "trial": "ProvincialFinalCast",
+    "actor": 33,
+    "walk": 122.016,
+    "actions": 2,
+    "modelSha256": "b7afa2dbf5ea636a57a24e2d9b976018b24146529e34a13f3d4b973f95822da7"
+  },
+  "tU17": {
+    "trial": "ProvincialFinalCast",
+    "actor": 34,
+    "walk": 119.574,
+    "actions": 2,
+    "modelSha256": "52f42ac2c60da78bc94a51c28352f9da590a99a3f6c732a31973788c12056e84"
+  },
+  "tU18": {
+    "trial": "ProvincialFinalCast",
+    "actor": 35,
+    "walk": 117.137,
+    "actions": 2,
+    "modelSha256": "542c2248ec463b37ed083bb73d8f10f59621143461ae72c3cb0338be68a3f4c0"
+  },
+  "tU19": {
+    "trial": "ProvincialFinalCast",
+    "actor": 36,
+    "walk": 122.016,
+    "actions": 2,
+    "modelSha256": "22d7d5068f2fe2557108020b2963c437f72a4c12999493d53da343522bfcdcce"
+  },
+  "tU20": {
+    "trial": "ProvincialFinalCast",
+    "actor": 37,
+    "walk": 118.355,
+    "actions": 2,
+    "modelSha256": "37c46a10347ca666e1f6ad0fa2f2e7ac4173c1ebac912d77426125a45e313891"
+  },
+  "tU21": {
+    "trial": "ProvincialFinalCast",
+    "actor": 38,
+    "walk": 115.918,
+    "actions": 2,
+    "modelSha256": "6f2951bc5dc9c1e8587d9fb6786c0ebdb6d13a2f545dca68af01812c580e3151"
+  },
+  "tU22": {
+    "trial": "ProvincialFinalCast",
+    "actor": 39,
+    "walk": 120.797,
+    "actions": 2,
+    "modelSha256": "f583138bdfa2297817b2dd531ec0ed4240ce6ec93b8d24eddb9f02ff67927eaf"
+  },
+  "tU23": {
+    "trial": "ProvincialFinalCast",
+    "actor": 40,
+    "walk": 118.355,
+    "actions": 2,
+    "modelSha256": "fb70a91c55cab90c85ad901d9c265ae01bdded609493bbfbf61125d4e523d8a3"
+  },
+  "tU24": {
+    "trial": "ProvincialFinalCast",
+    "actor": 41,
+    "walk": 115.918,
+    "actions": 2,
+    "modelSha256": "9a90f8ee610523c5e2796099dbfa0a4473c2d33d69d7d3dfc787bb9c87fe8938"
+  },
+  "tU25": {
+    "trial": "ProvincialFinalCast",
+    "actor": 42,
+    "walk": 120.797,
+    "actions": 2,
+    "modelSha256": "05407726a0b829b19f712654874f7ceabbe65a2ec345178b52e2a67649b95ad6"
+  },
+  "tU26": {
+    "trial": "ProvincialFinalCast",
+    "actor": 43,
+    "walk": 118.355,
+    "actions": 2,
+    "modelSha256": "59887753dcf8b87df26d13e74f2c9502e53c11d71d5e4394c30bf9a9b0389a3a"
+  },
+  "tU27": {
+    "trial": "ProvincialFinalCast",
+    "actor": 44,
+    "walk": 115.918,
+    "actions": 2,
+    "modelSha256": "f476defac0ae4f54d92869b69f7d8e8ffe1597746ff43b23d61651bbf5e61c88"
+  },
+  "tU28": {
+    "trial": "ProvincialFinalCast",
+    "actor": 45,
+    "walk": 120.797,
+    "actions": 2,
+    "modelSha256": "9b88ec9f3a9dd0598f990995f2c448aa5278fb26b40bea33106a917bb96704e4"
+  },
+  "tU29": {
+    "trial": "ProvincialFinalCast",
+    "actor": 46,
+    "walk": 118.355,
+    "actions": 2,
+    "modelSha256": "f02092dad4a1661f98c27090c87f1c7aea2342ea7a4fed2b67d0af09302d1789"
+  },
+  "tU30": {
+    "trial": "ProvincialFinalCast",
+    "actor": 47,
+    "walk": 117.141,
+    "actions": 2,
+    "modelSha256": "fec463072610217a74771c4d7ab51a761591542878bf60576da46ddb4b42268a"
+  },
+  "tU31": {
+    "trial": "ProvincialFinalCast",
+    "actor": 48,
+    "walk": 122.02,
+    "actions": 2,
+    "modelSha256": "6ec86aff941360540b9ee3492957d0866dc968a02a4282f8a9431661b8653f2f"
+  },
+  "tU32": {
+    "trial": "ProvincialFinalCast",
+    "actor": 49,
+    "walk": 119.578,
+    "actions": 2,
+    "modelSha256": "3190d3d12a9a9366eec20ac13c88b49c7bd2203e8e3cf42790b544b7eb8b6b58"
+  },
+  "tU33": {
+    "trial": "ProvincialFinalCast",
+    "actor": 50,
+    "walk": 117.137,
+    "actions": 2,
+    "modelSha256": "7754e3bd28aef1f5f802e6e31a2c64a8453b205e2997f729be1c5109ff8f5dc5"
+  },
+  "tU34": {
+    "trial": "ProvincialFinalCast",
+    "actor": 51,
+    "walk": 122.016,
+    "actions": 2,
+    "modelSha256": "5ae27c52f3fbdf34e59324d9e3776ba83cda922e27d728967fc0dc8070086055"
+  },
+  "tU35": {
+    "trial": "ProvincialFinalCast",
+    "actor": 52,
+    "walk": 119.574,
+    "actions": 2,
+    "modelSha256": "e4a7c9071f9faa211f46ad67a2e6b70ec0736472377bbc33fc2d4d58bcbfde8e"
+  },
+  "tU36": {
+    "trial": "ProvincialFinalCast",
+    "actor": 53,
+    "walk": 117.98,
+    "actions": 2,
+    "modelSha256": "b77f7161946b42e946bf983629f3618276211886e66241d50a6a783d88c71268"
+  },
+  "tU37": {
+    "trial": "ProvincialFinalCast",
+    "actor": 54,
+    "walk": 122.844,
+    "actions": 2,
+    "modelSha256": "48d4eecf2d7048202c376dc737f98507a9dd059084c805aba57de1a1e5a1ec12"
+  },
+  "tU38": {
+    "trial": "ProvincialFinalCast",
+    "actor": 55,
+    "walk": 120.41,
+    "actions": 2,
+    "modelSha256": "da35a3bea0e94b44f2d211668aa5cb453afd207311bf3499a94e2c6409b664fe"
+  },
+  "tU39": {
+    "trial": "ProvincialFinalCast",
+    "actor": 56,
+    "walk": 116.766,
+    "actions": 2,
+    "modelSha256": "401cb9718d18fff3add175ff5377fbf52345b03cfc55c208c1dc175131768173"
+  },
+  "tU40": {
+    "trial": "ProvincialFinalCast",
+    "actor": 57,
+    "walk": 121.625,
+    "actions": 2,
+    "modelSha256": "fbaa8fb7da96349414b4e0473fde84360eb9f57cdfc2f9c3ecf3a6c598f42a60"
+  },
+  "tU41": {
+    "trial": "ProvincialFinalCast",
+    "actor": 58,
+    "walk": 119.191,
+    "actions": 2,
+    "modelSha256": "e224e3bcddd960af1a937a069f6c23b5c844498afa8a600569bfb4cf361ae10f"
+  },
+  "tU42": {
+    "trial": "ProvincialFinalCast",
+    "actor": 59,
+    "walk": 116.762,
+    "actions": 2,
+    "modelSha256": "9043ec78ae83a572d8be2072f717924449b9ddacda81b02a579507e36fb6733c"
+  },
+  "tU43": {
+    "trial": "ProvincialFinalCast",
+    "actor": 60,
+    "walk": 114.328,
+    "actions": 2,
+    "modelSha256": "d3e24626db3fce726c8e1851922b50fa2ec06c3d68e2a60ce0235ec6e0b53091"
+  },
+  "tU44": {
+    "trial": "ProvincialFinalCast",
+    "actor": 61,
+    "walk": 120.41,
+    "actions": 2,
+    "modelSha256": "a92a4ed57df12b170f5dbf85e1d44c43c36c50034de2f574d2ab2fc2e4e9516d"
+  },
+  "tU45": {
+    "trial": "ProvincialFinalCast",
+    "actor": 62,
+    "walk": 118.609,
+    "actions": 2,
+    "modelSha256": "1e509d47dbccbd357e917ccf17bd0759fe8756d5b0c454c6561f1d6e9ca5a50c"
+  },
+  "tU46": {
+    "trial": "ProvincialFinalCast",
+    "actor": 63,
+    "walk": 116.164,
+    "actions": 2,
+    "modelSha256": "331f62059d340bff0afd86078499d94d14e3cf18c1a21124418e06b8ddcd44c6"
+  },
+  "tU47": {
+    "trial": "ProvincialFinalCast",
+    "actor": 64,
+    "walk": 121.051,
+    "actions": 2,
+    "modelSha256": "a38112e22f27607686b2b9fc614d17fcaeb7325310bc176ca551bcbaeeb99b5e"
+  },
+  "tU48": {
+    "trial": "ProvincialFinalCast",
+    "actor": 65,
+    "walk": 118.605,
+    "actions": 2,
+    "modelSha256": "91b18cc06bc42f6ca641d860c39e6acda4cb54aa6c054a8a9127f61d272eb9bc"
+  },
+  "tU49": {
+    "trial": "ProvincialFinalCast",
+    "actor": 66,
+    "walk": 114.938,
+    "actions": 2,
+    "modelSha256": "a5e9dfd0469efd78e0455c1b335d1bdb7c72f6a024e7c6eda6f330889b8a3291"
+  },
+  "tU50": {
+    "trial": "ProvincialFinalCast",
+    "actor": 67,
+    "walk": 119.828,
+    "actions": 2,
+    "modelSha256": "92a1d523d6b0b1e0e19d2d2f1fc299b52f2bcc5fedcb9e2f7efc0b8f53e85055"
+  },
+  "tU52": {
+    "trial": "ProvincialFinalCast",
+    "actor": 69,
+    "walk": 116.102,
+    "actions": 2,
+    "modelSha256": "c61277a75f05f4eb4727e5a7e8ebe15a940cf63712c04b4eafa15c31e4ed361e"
+  },
+  "tU53": {
+    "trial": "ProvincialFinalCast",
+    "actor": 70,
+    "walk": 120.988,
+    "actions": 2,
+    "modelSha256": "a3b93996dc6c4789147f728cdea8f552d81d4d35b7a7435dcb248c3b6db1f773"
+  },
+  "tU54": {
+    "trial": "ProvincialFinalCast",
+    "actor": 71,
+    "walk": 118.547,
+    "actions": 2,
+    "modelSha256": "94a6fdfb1979eded418ed083061d4c14b6c5199174350a41a9b7f22ab75912be"
+  },
+  "tU55": {
+    "trial": "ProvincialFinalCast",
+    "actor": 72,
+    "walk": 116.102,
+    "actions": 2,
+    "modelSha256": "aadd5c56e4086502b30123e7cd8d7b38bb551410cf3cddaff5fcfc85353182de"
+  },
+  "tU56": {
+    "trial": "ProvincialFinalCast",
+    "actor": 73,
+    "walk": 120.988,
+    "actions": 2,
+    "modelSha256": "0283e6196ab97a2d48a708adc8fcc2c540829d3790950e9804eb9bdc1f8d4096"
+  },
+  "tU57": {
+    "trial": "ProvincialFinalCast",
+    "actor": 74,
+    "walk": 118.543,
+    "actions": 2,
+    "modelSha256": "0a70e89d0fd453b6047aa81a597c320f11ba93d410169fe4bef7ec52fa05cf3e"
+  },
+  "tU58": {
+    "trial": "ProvincialFinalCast",
+    "actor": 75,
+    "walk": 116.102,
+    "actions": 2,
+    "modelSha256": "9119bfeac8feb6410476a850a7f23b22618956084306075965b1e954f162ea01"
+  },
+  "tU59": {
+    "trial": "ProvincialFinalCast",
+    "actor": 76,
+    "walk": 122.211,
+    "actions": 2,
+    "modelSha256": "625ffd0bc41b5b5bce93c3e33e77dcf7c1d1ab078d506f8dc4e31e98fe23fca8"
+  },
+  "tU60": {
+    "trial": "ProvincialFinalCast",
+    "actor": 77,
+    "walk": 118.547,
+    "actions": 2,
+    "modelSha256": "7e42587a0f2a1d98d272b3a95f4ec29b8f2058d3f075f83d1359964709b00102"
+  },
+  "nzB1": {
+    "trial": "ProvincialFinalCast",
+    "actor": 78,
+    "walk": 144.129,
+    "actions": 2,
+    "modelSha256": "a594bb0b817dd74a8fd8ea1953c6ca82cf73afff665b99a924181d1be46cbe1e"
+  },
+  "nzB2": {
+    "trial": "ProvincialFinalCast",
+    "actor": 79,
+    "walk": 166.137,
+    "actions": 2,
+    "modelSha256": "0f602a54bc7f6785f95862129f95ff7c8f3ef9921f8ad61084a10086fab9710b"
+  },
+  "nzB3": {
+    "trial": "ProvincialFinalCast",
+    "actor": 80,
+    "walk": 146.82,
+    "actions": 2,
+    "modelSha256": "1b57b150bb3840bec779feba869cdfa7333d6c76b4bc166763a2d8add13c38f7"
+  },
+  "nzB6": {
+    "trial": "ProvincialFinalCast",
+    "actor": 81,
+    "walk": 126.156,
+    "actions": 2,
+    "modelSha256": "2c72ac8f2ff504e4755981cfc48787c00c9f651e0815201c5d1e0732f98257a4"
+  },
+  "sE00": {
+    "trial": "ProvincialFinalCast",
+    "actor": 82,
+    "walk": 133.363,
+    "actions": 2,
+    "modelSha256": "5cc506d5269f8409c5472da54d9b7f59b9c523809d5a8bf46fb96802ea38006b"
+  },
+  "sE01": {
+    "trial": "ProvincialFinalCast",
+    "actor": 83,
+    "walk": 130.668,
+    "actions": 2,
+    "modelSha256": "8bb914971a6a65b78d335c5afef5bbee0564537b809313d2b548ac98dcbf3296"
+  },
+  "sE02": {
+    "trial": "ProvincialFinalCast",
+    "actor": 84,
+    "walk": 129.32,
+    "actions": 2,
+    "modelSha256": "73fb0c1f2811634e84a4bc070b6983b4f0e64ca521e8e58ce97ea0c150710dd5"
+  },
+  "sE03": {
+    "trial": "ProvincialFinalCast",
+    "actor": 85,
+    "walk": 134.707,
+    "actions": 2,
+    "modelSha256": "f73cf8e37830cd355916d1b4595c7ec1a04bfe1f1b87da1c847322d7670a7232"
+  },
+  "sE04": {
+    "trial": "ProvincialFinalCast",
+    "actor": 86,
+    "walk": 132.012,
+    "actions": 2,
+    "modelSha256": "ea88425be0041b54308b4622fc6e492149c75cf9a06f5f0d25f3c00a5cabc8c7"
+  },
+  "sE05": {
+    "trial": "ProvincialFinalCast",
+    "actor": 87,
+    "walk": 127.977,
+    "actions": 2,
+    "modelSha256": "d5b2cf9306627a62851b0c90b479d3d2e4ca1483ff03cf6c8be61039073ca7aa"
+  },
+  "sE07": {
+    "trial": "ProvincialFinalCast",
+    "actor": 89,
+    "walk": 130.418,
+    "actions": 2,
+    "modelSha256": "c4d83e4609a7c0ba25d3617b07a9c613fea32812f74006f58ee7473103524e69"
+  },
+  "sE08": {
+    "trial": "ProvincialFinalCast",
+    "actor": 90,
+    "walk": 143.918,
+    "actions": 2,
+    "modelSha256": "94068f71b2ccae24759244ae552bce260354dcdb06b9537c88a24e5a22cf979a"
+  },
+  "sE09": {
+    "trial": "ProvincialFinalCast",
+    "actor": 91,
+    "walk": 134.453,
+    "actions": 2,
+    "modelSha256": "de4c2c4175c40df6c11ea7ccfa88cf990a11b8782f52e0a5b2eea9184f808612"
+  },
+  "sE10": {
+    "trial": "ProvincialFinalCast",
+    "actor": 92,
+    "walk": 131.766,
+    "actions": 2,
+    "modelSha256": "d8059400784f259d23a94bfdadfbcdce27f52691a91e1eeeb0d0a686c5f60a55"
+  },
+  "sE11": {
+    "trial": "ProvincialFinalCast",
+    "actor": 93,
+    "walk": 129.078,
+    "actions": 2,
+    "modelSha256": "dd987709d3543eec918d5dc9613db47b4592a5a80e60d34b7566a1dbbfdd37ca"
+  },
+  "sE12": {
+    "trial": "ProvincialFinalCast",
+    "actor": 94,
+    "walk": 150.645,
+    "actions": 2,
+    "modelSha256": "908cebf0f7a733f20b217e7fdcdb9d0cee65cbe08532e08d5d1e9e9d0f05a147"
+  },
+  "sE13": {
+    "trial": "ProvincialFinalCast",
+    "actor": 95,
+    "walk": 131.391,
+    "actions": 2,
+    "modelSha256": "10f09e5d839c6cd519c7bb255986de625718980392c88e3a4da1d299e9be4f19"
+  },
+  "sE14": {
+    "trial": "ProvincialFinalCast",
+    "actor": 96,
+    "walk": 128.703,
+    "actions": 2,
+    "modelSha256": "c658124f69557a40919d60e914f3c43b7fa3db211984e1fd633e58c429c87817"
+  },
+  "sE15": {
+    "trial": "ProvincialFinalCast",
+    "actor": 97,
+    "walk": 149.301,
+    "actions": 2,
+    "modelSha256": "32a81428e3c2da2df498e06ae5842ef50475c3b9dc1eb25e31d737c8e2a7558a"
+  },
+  "sE16": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 26,
+    "walk": 165.848,
+    "actions": 2,
+    "modelSha256": "f6bf6f0877dfcfb9ee514aec531965f4f58d42fb0fb2b84d2a3b145761868e02"
+  },
+  "sE29": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 0,
+    "walk": 128.91,
+    "actions": 2,
+    "modelSha256": "54457814d88a3b5975609aa58fa9fc2fe8fa40c0e6a56039ffc88ce96e5c1ab1"
+  },
+  "sE30": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 1,
+    "walk": 126.215,
+    "actions": 2,
+    "modelSha256": "24164d2640e0551c2a1b0b53382c4d3eeec2cc1f55247d69a1ff9876fa1169f5"
+  },
+  "sE32": {
+    "trial": "ProvincialFinalCast",
+    "actor": 101,
+    "walk": 147.953,
+    "actions": 2,
+    "modelSha256": "27aa2dd07f277837914ed80065a5a6413d11bb404e6d4e521c9127216fa678db"
+  },
+  "sE33": {
+    "trial": "ProvincialFinalCast",
+    "actor": 102,
+    "walk": 129.074,
+    "actions": 2,
+    "modelSha256": "7cee788b61a0f4773ca404e979680c229ee8ecd80356f1c703af95d77cf0ceed"
+  },
+  "sE17": {
+    "trial": "ProvincialFinalCast",
+    "actor": 103,
+    "walk": 134.453,
+    "actions": 2,
+    "modelSha256": "2f946087503f47d059943a5eb02e379bafdfe5c87ddd212f04116e3595a41471"
+  },
+  "sE18": {
+    "trial": "ProvincialFinalCast",
+    "actor": 104,
+    "walk": 131.762,
+    "actions": 2,
+    "modelSha256": "7c05ec6da2176d6366a9d596bf9cd04bcd3e9b0abf7bae3de23b3a8d5acb0c16"
+  },
+  "sE19": {
+    "trial": "ProvincialFinalCast",
+    "actor": 105,
+    "walk": 129.074,
+    "actions": 2,
+    "modelSha256": "3c20f470de37ca85136ed7bd385c34851b1081d6205124f6a48273950db7dddb"
+  },
+  "sE20": {
+    "trial": "ProvincialFinalCast",
+    "actor": 106,
+    "walk": 135.801,
+    "actions": 2,
+    "modelSha256": "5a94855a132d24c449fddebb08b569eacb4d6ec945692527dd9f0f24469af4fa"
+  },
+  "sE21": {
+    "trial": "ProvincialFinalCast",
+    "actor": 107,
+    "walk": 133.109,
+    "actions": 2,
+    "modelSha256": "0fb78a33a5332592b621df61eea4a23e30b85534e271397c57196f905609aeba"
+  },
+  "sE22": {
+    "trial": "ProvincialFinalCast",
+    "actor": 108,
+    "walk": 131.766,
+    "actions": 2,
+    "modelSha256": "db23e2a50ae94bbc765c8fc0d55418e2d6c962510f7dae6fb8abba38486e43f0"
+  },
+  "sE23": {
+    "trial": "ProvincialFinalCast",
+    "actor": 109,
+    "walk": 130.422,
+    "actions": 2,
+    "modelSha256": "503867ed77f45cf912735bef2628681543fbe60a24c3a90a1dff21c139350f7f"
+  },
+  "sE24": {
+    "trial": "ProvincialFinalCast",
+    "actor": 110,
+    "walk": 129.078,
+    "actions": 2,
+    "modelSha256": "05c4d0783d132bc28847be616df394d548a0ed8ff3206f013ceb76979129addc"
+  },
+  "sE25": {
+    "trial": "ProvincialFinalCast",
+    "actor": 111,
+    "walk": 169.117,
+    "actions": 2,
+    "modelSha256": "3007137a36dabbbda464da4ddf2cf30e34f2506d3381ba7c1a69ab52037dc030"
+  },
+  "sE26": {
+    "trial": "ProvincialFinalCast",
+    "actor": 112,
+    "walk": 134.453,
+    "actions": 2,
+    "modelSha256": "5cc34d76e6eee290f22bbf0dfc6a2c73e41e8fd66433ee342a0d512ca58f462e"
+  },
+  "sE27": {
+    "trial": "ProvincialFinalCast",
+    "actor": 113,
+    "walk": 131.766,
+    "actions": 2,
+    "modelSha256": "38dc092a9705fa37320fffb86be4d787ca83f38b2d7329e7e56b2e8a517f63f3"
+  },
+  "sE28": {
+    "trial": "ProvincialFinalCast",
+    "actor": 114,
+    "walk": 131.766,
+    "actions": 2,
+    "modelSha256": "bb67f27c4c3331cc7d59eaf80987b08fabb96cd4a7b805e4ba7622ecc0af6708"
+  },
+  "sE31": {
+    "trial": "ProvincialFinalCast",
+    "actor": 115,
+    "walk": 130.422,
+    "actions": 2,
+    "modelSha256": "42f88ea97db5373f8d23996252ab222e2ee6948b47b8c5382a2a1dfaa176ab88"
+  },
+  "wC00": {
+    "trial": "ProvincialFinalCast",
+    "actor": 116,
+    "walk": 89.348,
+    "actions": 2,
+    "modelSha256": "3ee4bba565be7e6840b13eb0ae79de8a59f951218c4e6070ec90f0a4e932e785"
+  },
+  "wC01": {
+    "trial": "ProvincialFinalCast",
+    "actor": 117,
+    "walk": 94.063,
+    "actions": 2,
+    "modelSha256": "2ca89e31c80941dc9fe9077dee8e3773c44d0f8dc2426b5d9ee810d7742eac5c"
+  },
+  "wC02": {
+    "trial": "ProvincialFinalCast",
+    "actor": 118,
+    "walk": 93.117,
+    "actions": 2,
+    "modelSha256": "84ccd941fa687548c2df2fc78cf05247e0345a2b86f383af0761f373b6d19c18"
+  },
+  "wC03": {
+    "trial": "ProvincialFinalCast",
+    "actor": 119,
+    "walk": 93.117,
+    "actions": 2,
+    "modelSha256": "9c72147747a1502bdd6c8460e090dce299b74e3f1285b7b70f9b8efda439e9a1"
+  },
+  "wC04": {
+    "trial": "ProvincialFinalCast",
+    "actor": 120,
+    "walk": 91.234,
+    "actions": 2,
+    "modelSha256": "b358ae355d5d0114adf5e102cedb9d9a1709e9a537fc4779bbf3d2e904bba6fd"
+  },
+  "wC05": {
+    "trial": "ProvincialFinalCast",
+    "actor": 121,
+    "walk": 90.293,
+    "actions": 2,
+    "modelSha256": "a3de87e1731f4626308b5e6c90e7983febe051c2afe42a9989174207aeb9dc24"
+  },
+  "wC06": {
+    "trial": "ProvincialFinalCast",
+    "actor": 122,
+    "walk": 95.004,
+    "actions": 2,
+    "modelSha256": "406b017d84e5f9e30ae5d5c4bb16aa82d0e1607807225f5747ca9acf3115c742"
+  },
+  "wC07": {
+    "trial": "ProvincialFinalCast",
+    "actor": 123,
+    "walk": 93.117,
+    "actions": 2,
+    "modelSha256": "229f6ab001980cd2bc3191886201550bf6847c62f32e9c1a0c7af7d8524766fa"
+  },
+  "wC08": {
+    "trial": "ProvincialFinalCast",
+    "actor": 124,
+    "walk": 93.117,
+    "actions": 2,
+    "modelSha256": "6b50e6adb085cabc215b90f65e35c21799bca4728bd3e91e7b58279c3bcba730"
+  },
+  "wC09": {
+    "trial": "ProvincialFinalCast",
+    "actor": 125,
+    "walk": 92.625,
+    "actions": 2,
+    "modelSha256": "d175c77c1614912ec9afdc8d3577dc50abb8e30bebbe227b01c0edacfe2b788c"
+  },
+  "wC10": {
+    "trial": "ProvincialFinalCast",
+    "actor": 126,
+    "walk": 90.734,
+    "actions": 2,
+    "modelSha256": "9fed838550d9d9d13d91be02f3bc35f374ad1280c5cf8f60b4b14b1a3e65ca01"
+  },
+  "wC11": {
+    "trial": "ProvincialFinalCast",
+    "actor": 127,
+    "walk": 89.785,
+    "actions": 2,
+    "modelSha256": "3da6ff42809108b70aee8bb9cb855d0d3867c62191c73aaff10128ff99cdd66c"
+  },
+  "wC12": {
+    "trial": "ProvincialFinalCast",
+    "actor": 128,
+    "walk": 94.52,
+    "actions": 2,
+    "modelSha256": "5ec20eb50e9e27a7df80cd44c8380a12bcb85224460d00653f8f1959965b5296"
+  },
+  "wC13": {
+    "trial": "ProvincialFinalCast",
+    "actor": 129,
+    "walk": 94.52,
+    "actions": 2,
+    "modelSha256": "f8a137412e96603fb46c6ea6ec73978a1f847638d15b61691452458a3adad1a0"
+  },
+  "wC14": {
+    "trial": "ProvincialFinalCast",
+    "actor": 130,
+    "walk": 92.625,
+    "actions": 2,
+    "modelSha256": "1ff2e05d84012b1c6e54cad76f689ff0208736bdf406fc4fc954631646e3efcc"
+  },
+  "sE06": {
+    "trial": "ProvincialFinalCast",
+    "actor": 88,
+    "walk": 133.363,
+    "actions": 2,
+    "modelSha256": "09abac95f1e71a6098cde7de2aefd0134fb239d4a9a94dc1a418cda22a169cd3"
+  },
+  "tU51": {
+    "trial": "ProvincialFinalCast",
+    "actor": 68,
+    "walk": 118.609,
+    "actions": 2,
+    "modelSha256": "bca22fe9a57f78e4d57fd5591b306b30223d0675fa4b76940269f446f23e8c72"
+  },
+  "NZMM": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 2,
+    "walk": 144.715,
+    "actions": 2,
+    "modelSha256": "c6d6ea4d3f5d43b898b5698850fa7bd862908ca3de8eb66c52bf8f26f4afd6f2"
+  },
+  "nzD1": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 3,
+    "walk": 127.496,
+    "actions": 2,
+    "modelSha256": "c6b7cdefaced79bd01c4181d037526e4788f1551806561bf40bac4f802d8190e"
+  },
+  "nzD2": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 4,
+    "walk": 126.199,
+    "actions": 2,
+    "modelSha256": "c35350084a285cb0c72f51ec009df9dc5867306f8e3bad99bcb161f108e2ebaf"
+  },
+  "nzD3": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 5,
+    "walk": 148.168,
+    "actions": 2,
+    "modelSha256": "15a6f87202efc8972b0b1e8d4858b3b7163173df04fba3d94df4538885881b0d"
+  },
+  "nzD4": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 6,
+    "walk": 145.477,
+    "actions": 2,
+    "modelSha256": "91e01bf3a683c868f0962d0924b8d8ef70c014ef6389605acecc6623a33ec81e"
+  },
+  "nzD5": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 7,
+    "walk": 169.211,
+    "actions": 2,
+    "modelSha256": "4324488b0bc989d9965bdabea2cf37fece8f6a6bcbebf73b769d8b085818a510"
+  },
+  "nzD6": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 8,
+    "walk": 131.523,
+    "actions": 2,
+    "modelSha256": "42aec6feb6d02929a5187abef6a8390b53d77fd2d249ebf593c0a22688381242"
+  },
+  "nzD7": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 9,
+    "walk": 145.477,
+    "actions": 2,
+    "modelSha256": "f45f9b6835be33910662163078f6c635adcbb43dd884ba7bf1c1af2c23f1af66"
+  },
+  "nzD8": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 10,
+    "walk": 103.914,
+    "actions": 2,
+    "modelSha256": "245cc554df3b57586b8420a29e943c347feba7e1fd9c8344bcaece41af3a5328"
+  },
+  "nzD9": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 11,
+    "walk": 131.582,
+    "actions": 2,
+    "modelSha256": "14dcd02dbbc35ba1297af9fa68c2daa9e92ed8411761dc937300306ea74bc441"
+  },
+  "nzDA": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 12,
+    "walk": 144.664,
+    "actions": 2,
+    "modelSha256": "b86b86cb3e44218f974554acdcecdf8d7e591046be75060d4052ac6fb7f33c98"
+  },
+  "nzDB": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 13,
+    "walk": 127.543,
+    "actions": 2,
+    "modelSha256": "4b9c88a3eb5b9e72974894f7411bd1e4e2479a283a8a3aa3a3a0ec29373dfd1e"
+  },
+  "nzDC": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 14,
+    "walk": 149.516,
+    "actions": 2,
+    "modelSha256": "84d4aa3264cea1b385cc7462e495518851c477fdb65fe1a2cc68b647a9378861"
+  },
+  "nzDD": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 15,
+    "walk": 146.82,
+    "actions": 2,
+    "modelSha256": "2f6e0b63aad27057180a6be0620962509d6c4eb0dbec5ed230e32e24fb675cd2"
+  },
+  "nzDE": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 16,
+    "walk": 167.625,
+    "actions": 2,
+    "modelSha256": "b37d977f26bbca596d071112a61900fe4dfc4a43bc568fd5682c3335fb81f2a5"
+  },
+  "nzDF": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 17,
+    "walk": 167.633,
+    "actions": 2,
+    "modelSha256": "79329a18da5801db9515629691f431edc028d903fc348415a8a55c7338bec20b"
+  },
+  "nzB8": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 18,
+    "walk": 130.234,
+    "actions": 2,
+    "modelSha256": "b1d344df83bdc8cda34f72f6d1695758f9907f09cd6ac5b437269caeadbc9751"
+  },
+  "nzB9": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 19,
+    "walk": 160.148,
+    "actions": 2,
+    "modelSha256": "84a111830005e402c8a09a52fa54d5ffa05df29a42269d0535228d2d8f0aeca2"
+  },
+  "Dw00": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 20,
+    "walk": 120.645,
+    "actions": 2,
+    "modelSha256": "1e4d57c962f00055e8f122b6099f0ecef42e54b0a38728d8b98d2d8812115a61"
+  },
+  "Dw01": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 21,
+    "walk": 127.781,
+    "actions": 2,
+    "modelSha256": "ce4d3c1dee467c637a031b03e6ad6584fd336c31d0476a367ef35b4b37fce50d"
+  },
+  "Dw02": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 22,
+    "walk": 134.398,
+    "actions": 2,
+    "modelSha256": "81264d09c956af34273fb477ae6e8007ddd07c9d0895729a963843df236389da"
+  },
+  "rvOF": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 23,
+    "walk": 108.48,
+    "actions": 2,
+    "modelSha256": "c5d5b06018dc0d541de412624708057701c5ce6249b0b4e308e886639c03e55b"
+  },
+  "rvEC": {
+    "trial": "ProvincialFinalWorld",
+    "actor": 24,
+    "walk": 166.746,
+    "actions": 2,
+    "modelSha256": "09ef8421be7ac8ea65b980951faef91f70bc60d71565047c858f40baf4acc932"
+  },
+  "E006": {
+    "trial": "ProvincialFinalGhost",
+    "actor": 0,
+    "walk": 167.688,
+    "actions": 2,
+    "modelSha256": "f3b6a6705a3e6ff8792dbab231edd518510a2a723637a6f4ad8bc8763c5c8a69"
+  }
+}

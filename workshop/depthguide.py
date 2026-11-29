@@ -1,0 +1,26 @@
+from depthdata import *
+from guide3 import embed, cities, codex
+from html import escape
+from PIL import ImageOps
+def build():
+ rows=json.loads(codex())
+ for idx,title in enumerate(['Tomb invocations','Tomb covenants']):
+  rows[0][2].append([title,[[n,desc,cd,4800 if n=='Processional Gate' else 1800] for n,shape,cd,desc in spells[idx*4:idx*4+4]]])
+ template=Path('guide3.template').read_text(encoding='utf-8-sig')
+ template=template.replace('<title>The New World · Field Guide','<title>Depths of Nazarick · Field Guide').replace('<h1>The New World</h1>','<h1>Depths of Nazarick</h1>').replace('Ainz has thirteen pages.','Ainz has fifteen pages.').replace('-book 13','-book 15').replace('covers 52 actions','covers 60 actions')
+ template=template.replace('<nav><a href="#atlas">','<nav><a href="#depths">Inside Nazarick</a><a href="#atlas">')
+ desc=['The ossuary lectern holds a funerary register. Carry it to the Treasury and file it with -work.','Take a shipment of cooling pearls from the cistern to the Blazing Temple. A successful delivery adds three stores to Nazarick.','At the rime obelisk, test a ward that shields nearby allies against 8,000 damage for eight seconds.','Start the three-beacon route or choose a duel. Ice arrests movement, fire leaves a second strike, and the gilded champion heals after its telegraph.','Receive the lake shipment at the furnace. The black basalt chambers and lit braziers mark Demiurge’s domain.','Collect supplies at the household desk and take them to Carne Village square. The village gains four stores and its alarm drops by eight.','Assemble the court in the audience hall, or review its commissions and seals. The ring arrives in the approach to the throne.','File the funerary register here. Spend two seals to commission two permanent Death Knights and four skeletal archers.']
+ labels=['Floors I–III','Floor IV','Floor V','Floor VI','Floor VII','Floor IX','Floor X','Ring destination']
+ atlas=Image.open(Path.home()/'.codex/generated_images/01a22091-95fb-7662-911a-461b3a0648ba/exec-959cdb3f-fe1d-4b6a-a921-da6a7c4aaccf.png').convert('RGB')
+ def tile(j):
+  x=j%4;y=j//4
+  return atlas.crop((atlas.width*x//4+1,atlas.height*y//4+1,atlas.width*(x+1)//4-1,atlas.height*(y+1)//4-1)).resize((112,112),Image.Resampling.LANCZOS)
+ tiles=''.join(f'<details><summary>{n}<small>{labels[j]} · {stations[j]}</small></summary><p>{desc[j]}</p></details>' for j,n in enumerate(rooms))
+ extra=f'''<section id="depths"><h2>Inside the Great Tomb</h2><p>Choose orange. Type <code>-tomb</code> or visit the surface mausoleum to open the ring. Ainz and nearby troops travel together. Select the floor landmark or use <code>-floor</code>. The surface economy continues while you are underground. <code>-return</code> brings the party back to the mausoleum.</p><div class="regions">{tiles}</div><h3>A first circuit</h3><p>Start in the Catacomb Galleries. Collect the register with <code>-work</code>, ring to the Sealed Treasury and type <code>-work</code> again. Your household pays 300 gold and one seal. Then visit the Forest Amphitheater for the route drill. Reach three marked beacons in order within 38 seconds to earn a second seal. Return to the Treasury for your first retinue. <code>-seals</code> shows the ledger.</p><h3>Optional duels</h3><p>Pick one of the three challengers in the Forest Amphitheater. Move out of the marked ground during the two-second windup. Victories award one, two or three seals. Leaving the floor or losing Ainz dismisses the challenger. The named guardians remain available to your court.</p></section>'''
+ template=template.replace('<section id="atlas">',extra+'<section id="atlas">')
+ footer='''<h3>Design notes and sources</h3><p>The anime’s guide places the floor guardians in distinct environments, describes the royal apartments and throne hall, and explains the ring restrictions. Here the ring puts the party in each playable approach. The eighth floor stays off the route. Household commissions, floor plans, challenge constructs and the new spell effects are original adaptations. <a href="https://overlord-anime.com/_season1/special/">Official anime world guide</a>.</p><p>Jobs that send a player back into a city informed the household deliveries. A dedicated training destination informed the timed beacon route. Optional champion fights make the arena worth revisiting between trips. <a href="https://www.hiveworkshop.com/threads/life-of-a-peasant.321954/">Life of a Peasant restoration</a> · <a href="https://www.hiveworkshop.com/threads/dbz-tribute-ultra-v9-3.76504/">DBZ Tribute Ultra</a> · <a href="https://www.youtube.com/watch?v=V4YtXNHlovs">DBZ Tribute training gameplay</a> · <a href="https://www.hiveworkshop.com/threads/blokkades-angel-arena-allstars-2-2-1b.331664/">Blokkade’s Angel Arena Allstars</a>.</p>'''
+ template=template.replace('<footer><h3>', '<footer>'+footer+'<h3>')
+ surface=Image.open('court/New World Atlas.png');template=template.replace('href="New%20World%20Atlas.png"','href="../Overlord%20-%20The%20New%20World/New%20World%20Atlas.png"').replace('__ATLAS__',embed(surface)).replace('__CITIES__',cities()).replace('__DATA__',json.dumps(rows,ensure_ascii=False).replace('</','<\\/'))
+ (depth/'Depths of Nazarick Field Guide.html').write_text(template,encoding='utf8')
+if __name__=='__main__':build()
+
