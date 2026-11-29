@@ -44,6 +44,10 @@ css="""
 .reader-lesson {margin:2rem 0 2.4rem}.reader-lesson li,.character-page li {margin:.55em 0}.reader-check {padding:.75em 1em;border-left:4px solid #b19253;background:rgba(168,147,95,.13)}.shotframe {position:relative}.shotframe img {display:block;width:100%;height:auto}.sight{position:absolute;pointer-events:none;border:3px solid #ffe068;border-radius:5px;box-shadow:0 0 0 2px #382608;box-sizing:border-box}.castpic img{max-height:440px;object-fit:contain}.castpic:has(img[data-copy^="art-p"]) img{background:#d9d4c5}.who-list,.booklinks{columns:2;column-gap:2rem}.who-list li,.booklinks li{break-inside:avoid;margin:.5em 0}.who-list small{display:block}.back-index{display:inline-block;margin:0 0 1rem}#char-query{display:block;width:min(100%,32rem);font:inherit;padding:.65em;margin:.55em 0}#who-count{min-height:1.5em}.who-group[hidden],.who-list li[hidden]{display:none!important}@media(max-width:630px){.who-list,.booklinks{columns:1}.sight{border-width:2px}}"""
 from first_play_lessons import update
 update(s,lesson,after)
+from spell_card_art import attach as attach_spell_art
+attach_spell_art(s)
+from guide_portraits import attach as attach_portraits
+attach_portraits(s)
 for node in s.find_all(string=True):
  if node.parent.name in ('script','style'):continue
  old=str(node)
